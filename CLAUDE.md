@@ -406,6 +406,15 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-01 (72-hour upgrade): the card's headline counts what it
+  prints.** The 2026-11-30 card opened "Selections changed: 6 added, 3
+  dropped" above a "What changed" naming one and one: `card_notification.
+  decide` counted passes and zero-stake leans, which the list stopped naming
+  on 2026-11-17. It now counts the list's own lines. The props footnote said
+  props carry "the smallest stake the card uses", false since the 1u ladder
+  (props run 0.4u to 1.5u); it now says they are on the same ladder. No
+  model, bar, stake or market moved.
+  `tests/test_the_card_headline_counts_what_the_card_shows.py`.
 - **2026-11-24 (weekly upgrade): a Pages deploy that cannot see its own
   artifact is retried once.** Four Publish Board runs 2026-11-21..24 (of
   about 25) failed at "Deploy to GitHub Pages": `github-pages` was

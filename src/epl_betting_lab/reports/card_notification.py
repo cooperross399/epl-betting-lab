@@ -124,9 +124,7 @@ def decide(
     card_ready = bool(card.get("card_ready", False)) and bool(
         generated.get("card_generated", False)
     )
-    added = list(comparison.get("added") or [])
     removed = list(comparison.get("removed") or [])
-    moved = list(comparison.get("moved_section") or [])
 
     if not card_ready:
         # A card that existed and now does not is worth knowing about. A run
@@ -140,15 +138,22 @@ def decide(
         return True, "First card with nothing to compare against."
 
 
-    changes = len(added) + len(removed) + len(moved)
-    if changes:
+    # Counted as "What changed" names them: only rows the card prints. Until
+    # 2026-12-01 this counted passes and zero-stake leans too, so the
+    # 2026-11-30 card said "6 added, 3 dropped" above a list of one and one.
+    named = what_changed(comparison)
+    counts = {
+        word: sum(1 for line in named if line.startswith(f"**{word}:**"))
+        for word in ("Added", "Dropped", "Moved")
+    }
+    if any(counts.values()):
         parts = []
-        if added:
-            parts.append(f"{len(added)} added")
-        if removed:
-            parts.append(f"{len(removed)} dropped")
-        if moved:
-            parts.append(f"{len(moved)} moved section")
+        if counts["Added"]:
+            parts.append(f"{counts['Added']} added")
+        if counts["Dropped"]:
+            parts.append(f"{counts['Dropped']} dropped")
+        if counts["Moved"]:
+            parts.append(f"{counts['Moved']} moved section")
         return True, "Selections changed: " + ", ".join(parts) + "."
 
     # Nothing changed. Send anyway if nothing has gone out today.
@@ -357,9 +362,10 @@ def build_notification(
                 )
             lines += [
                 "",
-                "_Props carry the smallest stake the card uses: the standing "
-                "measurement demonstrates no edge, and books reprice on the "
-                "team sheet after this card is built._",
+                "_Props are staked on the same ladder as every other pick "
+                "(1u, or to win 1u on a minus price, less from +200). The "
+                "standing measurement demonstrates no edge, and books reprice "
+                "on the team sheet after this card is built._",
                 "",
             ]
 

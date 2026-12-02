@@ -1,8 +1,8 @@
-## Tuesday 01 December, 23:04 UTC — scheduled run
+## Wednesday 02 December, 06:22 UTC — scheduled run
 
-Selections changed: 1 added, 1 dropped.
+Selections changed: 2 added, 2 dropped.
 
-Provider quota: 4990877 (about 1386 days at the observed burn)
+Provider quota: 4988713 (about 1385 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -10,13 +10,13 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Brentford v Arsenal | `corners_1x2` | away | C | -148 | +6.8% | -129 | BetRivers | 1.29 |
+| Hull v Nott'm Forest | `team_total_away_1_5` | under | C | -147 | +7.4% | -125 | Bovada | 1.25 |
+| Bournemouth v Brighton | `team_total_home_1_5` | over | C | -125 | +7.1% | -108 | Bovada | 1.08 |
 | Newcastle v Man United | `team_total_home_1_5` | over | C | -133 | +6.1% | -120 | Bovada | 1.2 |
-| Hull v Nott'm Forest | `team_total_away_1_5` | under | C | -129 | +5.3% | -120 | Bovada | 1.2 |
+| Brentford v Arsenal | `team_total_away_1_5` | under | C | -124 | +5.6% | -114 | BetRivers | 1.14 |
+| Tottenham v Fulham | `team_total_home_1_5` | under | C | -105 | +6.0% | +105 | Bovada | 1.0 |
 | Chelsea v Crystal Palace | `team_total_home_1_5` | under | C | +146 | +6.5% | +165 | BetRivers | 1.0 |
-| Bournemouth v Brighton | `team_total_home_2_5` | over | C | +257 | +6.8% | +305 | Bovada | 0.6 |
-| Tottenham v Fulham | `team_total_home_1_5` | under | C | -106 | +5.4% | +102 | Bovada | 1.0 |
-| Liverpool v Sunderland | `team_total_home_1_5` | under | C | +187 | +6.1% | +210 | Bovada | 0.6 |
+| Liverpool v Sunderland | `team_total_home_1_5` | under | C | +185 | +5.8% | +205 | BetRivers | 0.6 |
 | Aston Villa v Everton | `1x2` | home | C | -100 | +3.6% | +100 | Fanatics | 1.0 |
 
 ### Leans
@@ -29,22 +29,24 @@ _Priced but not on the fixture slate yet, so not rated on this card: Aston Villa
 
 - Brentford v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +1100 (DraftKings), bet down to +427, 0.4u
 - Newcastle v Man United — **Kobbie Mainoo** `player_shots` Over@0.5 at +100 (BetRivers), bet down to -121, 1.0u
+- Chelsea v Crystal Palace — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1200 (Fanatics), bet down to +757, 0.4u
 - Aston Villa v Everton — **Vitaliy Mykolenko** `player_to_receive_card` Yes at +500 (DraftKings), bet down to +391, 0.6u
-- Chelsea v Crystal Palace — **Tyrick Mitchell** `player_shots` Over@1.5 at +750 (FanDuel), bet down to +567, 0.4u
-- Brentford v Arsenal — **Vitaly Janelt** `player_goal_scorer_anytime` Yes at +1400 (Fanatics), bet down to +926, 0.4u
+- Brentford v Arsenal — **Vitaly Janelt** `player_goal_scorer_anytime` Yes at +1300 (Fanatics), bet down to +926, 0.4u
+- Chelsea v Crystal Palace — **Tyrick Mitchell** `player_shots` Over@1.5 at +700 (FanDuel), bet down to +567, 0.4u
 - Brentford v Man City — **Vitaly Janelt** `player_goal_scorer_anytime` Yes at +1100 (Fanatics), bet down to +832, 0.4u
 - Aston Villa v Everton — **Boubacar Kamara** `player_shots` Over@0.5 at +105 (BetRivers), bet down to -104, 1.0u
-- Chelsea v Liverpool — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1300 (Fanatics), bet down to +1024, 0.4u
-- Chelsea v Crystal Palace — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +900 (Fanatics), bet down to +757, 0.4u
 - Hull v Nott'm Forest — **Nott'm Forest goalkeeper** `player_goalie_saves_alternate` Over@2.5 at +100 (Bovada), bet down to -105, 1.0u
+- Chelsea v Liverpool — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1200 (Fanatics), bet down to +1024, 0.4u
 - Chelsea v Crystal Palace — **Adam Wharton** `player_shots_on_target` Over@0.5 at +400 (BetRivers), bet down to +382, 0.6u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 ### What changed
 
-- **Dropped:** Bournemouth v Brighton team_total_home_1_5 over
-- **Added:** Bournemouth v Brighton team_total_home_2_5 over
+- **Dropped:** Brentford v Arsenal corners_1x2 away
+- **Added:** Bournemouth v Brighton team_total_home_1_5 over
+- **Dropped:** Bournemouth v Brighton team_total_home_2_5 over
+- **Added:** Brentford v Arsenal team_total_away_1_5 under
 
 
 ### Due List · goals and assists
@@ -58,8 +60,8 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Harry Wilson | Leeds United | Manchester City | 2026-12-02 19:30 | 10 goals, 28% of apps | 17 (8) | 1 in 253 | — | not posted |
-| Danny Welbeck | Chelsea | Crystal Palace | 2026-12-02 19:30 | 13 goals, 27% of apps | 14 (8) | 1 in 82 | — | +230 (Fanatics) |
-| Viktor Gyökeres | Arsenal | Brentford | 2026-12-02 20:15 | 14 goals, 28% of apps | 12 (8) | 1 in 50 | — | +250 (DraftKings) |
+| Danny Welbeck | Chelsea | Crystal Palace | 2026-12-02 19:30 | 13 goals, 27% of apps | 14 (8) | 1 in 82 | — | +220 (Fanatics) |
+| Viktor Gyökeres | Arsenal | Brentford | 2026-12-02 20:15 | 14 goals, 28% of apps | 12 (8) | 1 in 50 | — | +255 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -109,4 +111,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/46765352785)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/46823666504)

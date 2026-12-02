@@ -140,16 +140,23 @@ def restake(row: dict) -> dict:
 # ---------- the settled record ----------
 
 def settled_nights(hist: Path) -> list[tuple[str, dict]]:
-    """Every kept night, oldest first: (day, night)."""
-    out = []
-    for p in sorted((hist / "settled").glob("????-??-??.json")):
-        try:
-            night = json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, json.JSONDecodeError):
-            continue
-        if isinstance(night, dict):
-            out.append((p.stem, night))
-    return out
+    """Every kept night, oldest first: (day, night).
+
+    A night settled but still waiting on something unread is kept under
+    `history/pending/` until `history/settled/` holds it (2026-12-02), and
+    is read from there, so one ungraded prop does not keep a whole round's
+    graded picks off the pages for a fortnight. The kept copy wins.
+    """
+    found: dict[str, dict] = {}
+    for folder in ("pending", "settled"):
+        for p in sorted((hist / folder).glob("????-??-??.json")):
+            try:
+                night = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            if isinstance(night, dict):
+                found[p.stem] = night
+    return sorted(found.items())
 
 
 def _buckets(rows: list[tuple[float, bool]], edges) -> list[dict]:

@@ -781,6 +781,21 @@ Use the repo, the reports, and GitHub.
   published price still wins. Props and Due List picks on fixtures played
   before this cannot be recovered: they were never on a frozen board.
   `tests/test_late_props_and_due_prices_reach_the_frozen_board.py`.
+- **A round with one ungraded prop still reaches All results (2026-12-02,
+  Cooper: "make sure our props are being graded and recorded on the
+  website").** tracker.json and record.json read only nights kept under
+  `history/settled/`, and a night is kept only once nothing on it is unread
+  or it is 14 days old. Declan Rice's shots prop on 29 Nov (Rice not in
+  Arsenal's squad) and "Florentino Luis" on 28 Nov (ESPN: "Florentino") each
+  left one prop ungraded, so every graded pick and prop after 27 Nov was
+  missing from the pages while the board's season line counted them. A
+  waiting night is now written to `history/pending/<day>.json` and read
+  until the kept copy replaces it (`settle_results._write_pending`,
+  `build_site_pages.settled_nights`), and a prop matches the one player on
+  his side whose name words are a subset of the feed's or the other way
+  round (`settle_results.find_player`; two candidates match none). A player
+  the feed does not name stays ungraded, never void.
+  `tests/test_a_night_with_an_ungraded_prop_still_reaches_the_record.py`.
 - **Every tracked bet on the site is counted at 0.25u, or to win 0.25u on a
   minus price (2026-11-04, Cooper: "Make it so every bet weve tracked on the
   website in records and stuff is all .25u or to win .25u for -odds").** Site

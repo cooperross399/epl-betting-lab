@@ -687,6 +687,24 @@ def published_props(boards: list[dict], playing: dict) -> list[dict]:
     return list(seen.values())
 
 
+def find_player(squad: list, want: str) -> dict | None:
+    """The squad member a props feed name means, or None.
+
+    The exact name first. Failing that, the one player on that side, and
+    only one, whose words are all among the feed's words or the other way
+    round: the props feed writes "Florentino Luis" where ESPN writes
+    "Florentino" (2026-11-28). Two candidates is a guess, so none is taken;
+    a player the feed does not name at all is never matched.
+    """
+    exact = next((p for p in squad if _plain_key(p["name"]) == want), None)
+    if exact is not None or not want:
+        return exact
+    words = set(want.split())
+    near = [p for p in squad
+            if (w := set(_plain_key(p["name"]).split())) and (w <= words or words <= w)]
+    return near[0] if len(near) == 1 else None
+
+
 def grade_prop(row: dict, g: dict, teams: dict, lines: dict | None, fpl: dict, day: date) -> dict:
     """One published prop, graded against what the player did.
 
@@ -702,7 +720,7 @@ def grade_prop(row: dict, g: dict, teams: dict, lines: dict | None, fpl: dict, d
     if side is None or lines is None or not isinstance(line, (int, float)):
         return out
     want = _plain_key(row.get("player"))
-    found = next((p for p in lines.get(side) or [] if _plain_key(p["name"]) == want), None)
+    found = find_player(lines.get(side) or [], want)
     if found is None:
         return out
     appeared = _stat_value(found["stats"], "appearances")
@@ -1179,6 +1197,7 @@ def season_record(sport: str, day: date, hist: Path, boards: list[dict],
                             cached.write_text(json.dumps({"resultsDate": d.isoformat(), **night}, indent=1), encoding="utf-8")
                         waiting = waiting and patient
         write_graded(hist, d, night)
+        _write_pending(hist, d, night, kept_now=cached.is_file())
         night_due = night.get("dueList") if isinstance(night.get("dueList"), dict) else None
         if night_due and sum(int(night_due.get(k) or 0) for k in ("w", "l", "p", "void")):
             due["nights"] += 1
@@ -1258,6 +1277,22 @@ def season_record(sport: str, day: date, hist: Path, boards: list[dict],
 
 
 GRADED_DIR = "graded"
+
+#: A night settled but still waiting on something unread (a prop on a player
+#: not in the squad, a Due List entry, a final): kept here until
+#: `history/settled/` holds it, so All results and the Track record show
+#: what IS graded instead of nothing for up to PATIENCE_DAYS (2026-12-02).
+PENDING_DIR = "pending"
+
+
+def _write_pending(hist: Path, d: date, night: dict, kept_now: bool) -> None:
+    path = hist / PENDING_DIR / f"{d.isoformat()}.json"
+    if kept_now or not isinstance(night, dict) or not night.get("games"):
+        if kept_now and path.is_file():
+            path.unlink()
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"resultsDate": d.isoformat(), "pending": True, **night}, indent=1), encoding="utf-8")
 
 
 def write_graded(hist: Path, d: date, night: dict) -> None:

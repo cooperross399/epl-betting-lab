@@ -1,8 +1,8 @@
-## Thursday 03 December, 01:13 UTC — scheduled run
+## Thursday 03 December, 04:11 UTC — scheduled run
 
-Selections changed: 7 dropped.
+Already sent today; same selections (7 price move(s)).
 
-Provider quota: 4975147 (about 1381 days at the observed burn)
+Provider quota: 4974427 (about 1381 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -10,7 +10,7 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Tottenham v Fulham | `team_total_home_1_5` | under | C | -105 | +6.0% | +105 | Bovada | 1.0 |
+| Tottenham v Fulham | `team_total_home_1_5` | under | C | -105 | +5.3% | +102 | Bovada | 1.0 |
 
 ### Leans
 
@@ -21,22 +21,12 @@ _Priced but not on the fixture slate yet, so not rated on this card: Aston Villa
 ### Player props
 
 - Tottenham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +800 (DraftKings), bet down to +406, 0.4u
-- Brentford v Man City — **Vitaly Janelt** `player_goal_scorer_anytime` Yes at +1200 (Fanatics), bet down to +901, 0.4u
 - Chelsea v Liverpool — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1500 (Fanatics), bet down to +1200, 0.4u
+- Brentford v Man City — **Vitaly Janelt** `player_goal_scorer_anytime` Yes at +1000 (Fanatics), bet down to +901, 0.4u
 - Aston Villa v Crystal Palace — **Matty Cash** `player_to_receive_card` Yes at +425 (DraftKings), bet down to +407, 0.6u
 - Leeds v Ipswich — **Leeds goalkeeper** `player_goalie_saves_alternate` Over@2.5 at +135 (DraftKings), bet down to +133, 1.0u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
-
-### What changed
-
-- **Dropped:** Aston Villa v Everton 1x2 home
-- **Dropped:** Bournemouth v Brighton team_total_home_1_5 over
-- **Dropped:** Brentford v Arsenal team_total_away_1_5 under
-- **Dropped:** Chelsea v Crystal Palace team_total_home_1_5 under
-- **Dropped:** Hull v Nott'm Forest team_total_away_1_5 under
-- **Dropped:** Liverpool v Sunderland team_total_home_1_5 under
-- **Dropped:** Newcastle v Man United team_total_home_1_5 over
 
 
 ### Due List · goals and assists
@@ -102,4 +92,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47009174476)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47032888824)

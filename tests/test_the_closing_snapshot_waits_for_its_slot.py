@@ -33,7 +33,12 @@ SCRIPT = PROJECT_ROOT / "scripts" / "wait_for_round.py"
 #: The slots, twenty minutes before each kick-off (UTC, UK summer time), as
 #: (cron weekday, hour, minute). Saturday 12:30 and 15:00 UK, Sunday 14:00 UK,
 #: Friday and Monday 20:00 UK.
-SLOTS = {(6, 11, 10), (6, 13, 40), (0, 12, 40), (5, 18, 40), (1, 18, 40)}
+SLOTS = {
+    (6, 11, 10), (6, 13, 40), (0, 12, 40), (5, 18, 40), (1, 18, 40),
+    # Midweek rounds (2026-12-04): Tuesday, Wednesday and Thursday 19:30 UK,
+    # twenty minutes early in summer time and eighty in winter.
+    (2, 18, 10), (3, 18, 10), (4, 18, 10),
+}
 
 
 def _script():

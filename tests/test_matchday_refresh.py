@@ -813,7 +813,7 @@ def test_the_snapshot_states_its_own_cost_and_states_it_right() -> None:
     assert f"roughly {monthly:,.0f} a month" in text
     # Both spellings are generated from the constant, so the comment cannot
     # drift from it either way; the `or` buys prose, not slack.
-    words = {4: "four", 5: "five", 6: "six", 7: "seven"}
+    words = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
     assert (
         f"{CLOSING_SNAPSHOTS_PER_WEEK} runs a week" in text
         or f"{words[CLOSING_SNAPSHOTS_PER_WEEK]} runs a week" in text
@@ -841,8 +841,8 @@ def test_the_stated_credit_cost_matches_the_schedule() -> None:
 
     # The comment should state a figure within a reasonable distance of truth,
     # and it has to be the WHOLE bill — the snapshot spends the same allowance.
-    assert "about 22,000 a month against an allowance of 100,000" in text
-    assert 21_500 < monthly < 22_500, f"schedule now costs ~{monthly:.0f}"
+    assert "about 28,500 a month against an allowance of 5,000,000" in text
+    assert 28_000 < monthly < 29_000, f"schedule now costs ~{monthly:.0f}"
     assert monthly < MONTHLY_REQUEST_ALLOWANCE
 
 

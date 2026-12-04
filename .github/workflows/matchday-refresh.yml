@@ -27,9 +27,9 @@ name: Matchday Refresh
 # This was briefly Thursday-only, when 500 credits a month meant a second run
 # cost more than an extra market was worth. That trade is gone, but the
 # allowance is not roomy either: at 122 requests a run this workflow costs
-# about 11,145 a month, and with the Closing Snapshot's five firings the
-# scheduled total is about 22,000 against a 100,000 plan. The plan was 20,000
-# until October 2026; the counter read 99,673 on 2026-10-10.
+# about 11,145 a month, and with the Closing Snapshot's eight firings the
+# scheduled total is about 28,500 against a 5,000,000 plan (from 2026-11-11).
+# The plan was 20,000 until October 2026, then 100,000.
 #
 # Every figure in this header was wrong until 2026-09-29, and all of them in
 # the direction that makes adding a market look free: one run a day against
@@ -95,16 +95,17 @@ on:
     # invisible unless it has something new to say.
     #
     # COST. Twenty-one runs a week at about 122 requests each, measured from
-    # the counter across consecutive runs. With the Closing Snapshot's five at
-    # about 500 each, the two scheduled workflows come to
-    # about 22,000 a month against an allowance of 100,000.
+    # the counter across consecutive runs. With the Closing Snapshot's eight at
+    # about 500 each (five until the midweek slots of 2026-12-04), the two
+    # scheduled workflows come to about 28,500 a month against an allowance
+    # of 5,000,000.
     #
     # The snapshot fired seven times a week until 2026-09-29, which put the
     # scheduled total at 23,200 and over the plan. Cooper chose to lose two
     # near-kickoff observations rather than the cadence here.
     #
     # The counter itself said about 1,000 a day while that was still true, and
-    # about 3,600 a day between 2026-10-10 and 10-19, so 22,000 is a floor
+    # about 3,600 a day between 2026-10-10 and 10-19, so 28,500 is a floor
     # either way: manual dispatches and runs from a laptop
     # spend from the same account and no model of this file will ever see them.
     #

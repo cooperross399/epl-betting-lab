@@ -52,6 +52,23 @@ feed_fetch() {
   return 1
 }
 
+# One sentence for the run's degraded list when the private feed cannot be
+# reached, nothing when it can. From 2026-12-01 the token was refused on
+# every run, the restore and publish steps failed quietly, every run stayed
+# green, and three days of closing prices were never saved.
+feed_health() {
+  local remote
+  remote=$(feed_remote)
+  if [ -z "$remote" ]; then
+    echo "EPL_PRICE_FEED_TOKEN is not set, so this run's prices were not saved and live closing-line value cannot be measured."
+    return 0
+  fi
+  if ! git ls-remote --exit-code "$remote" "refs/heads/${FEED_BRANCH}" >/dev/null 2>&1; then
+    echo "The private price feed (${PRICE_FEED_REPO}) refused EPL_PRICE_FEED_TOKEN (expired or revoked?), so this run's prices were not saved and live closing-line value cannot be measured. Cooper: create a new fine-grained token (Contents read and write on ${PRICE_FEED_REPO}) and replace the secret."
+  fi
+  return 0
+}
+
 feed_push() {
   local remote
   remote=$(feed_remote)

@@ -51,7 +51,7 @@ REQUESTS_PER_CLOSING_SNAPSHOT = 500
 #: How often each fires. Pinned to the workflow files by
 #: `test_the_cost_model_matches_the_schedule_it_models`.
 MATCHDAY_RUNS_PER_WEEK = 21
-CLOSING_SNAPSHOTS_PER_WEEK = 5
+CLOSING_SNAPSHOTS_PER_WEEK = 8
 
 #: The whole account's burn, straight off the counter: 16,439 requests between
 #: 2026-09-12 07:23 and 2026-09-28 18:17 UTC, 16.45 days, 999 a day. The last

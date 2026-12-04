@@ -415,9 +415,19 @@ Use the repo, the reports, and GitHub.
   prints the token) and writes the refusal, or a missing token, into
   `run_degraded.txt`, so the run is marked degraded until Cooper replaces the
   secret (fine-grained, Contents read and write on that repository only).
-  Not fixed here: the Closing Snapshot has no midweek cron, so a Tuesday to
-  Thursday round gets no near-kick-off reading. No model, bar, stake or
-  market moved. `tests/test_a_refused_price_feed_token_degrades_the_run.py`.
+  No model, bar, stake or market moved.
+  `tests/test_a_refused_price_feed_token_degrades_the_run.py`. Cooper
+  replaced the secret the same day.
+  **Later the same day: midweek rounds get a closing price.** The Closing
+  Snapshot fired only Friday, Saturday, Sunday and Monday (cut to five a week
+  for the old 100,000 plan), so a Tuesday to Thursday round's picks had no
+  observation nearer than that morning's Matchday Refresh and no live CLV.
+  Three crons (`10 10 * * 2/3/4`) hold for an 18:10 UTC slot, twenty minutes
+  before a 19:30 UK kick-off in summer time and eighty in winter; a 20:00 or
+  20:15 kick-off reads the same firing. Eight runs a week at about 500
+  requests: about 28,500 a month scheduled against 5,000,000
+  (`request_budget.CLOSING_SNAPSHOTS_PER_WEEK = 8`).
+  `tests/test_the_closing_snapshot_waits_for_its_slot.py`.
 - **2026-12-01 (72-hour upgrade): the card's headline counts what it
   prints.** The 2026-11-30 card opened "Selections changed: 6 added, 3
   dropped" above a "What changed" naming one and one: `card_notification.

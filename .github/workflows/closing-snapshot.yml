@@ -25,9 +25,12 @@ name: Closing Snapshot
 # rebuilds no report, sends nothing, and touches no protected file. It cannot
 # change what is bet.
 #
-# COST: about 500 requests a run, five runs a week — roughly 10,875 a month.
-# With Matchday Refresh's twenty-one at 122 the scheduled total is about 22,000
-# against an allowance of 100,000.
+# COST: about 500 requests a run, eight runs a week — roughly 17,400 a month.
+# With Matchday Refresh's twenty-one at 122 the scheduled total is about 28,500
+# against an allowance of 5,000,000 (from 2026-11-11). The three midweek
+# firings were added on 2026-12-04, once the plan made them cheap: before
+# that a Tuesday-to-Thursday round got no observation nearer than the
+# morning's Matchday Refresh.
 #
 # It was seven runs a week, which put the scheduled total at 23,200 and over
 # the plan. Before that it was described here as 80 a run against 3,635,487
@@ -56,7 +59,9 @@ on:
   schedule:
     # Twenty minutes before a kick-off slot, in UTC, allowing for the UK being
     # UTC+1 in summer: Saturday 12:30 and 15:00 UK, Sunday 14:00 UK, Friday and
-    # Monday evening 20:00 UK.
+    # Monday evening 20:00 UK, and Tuesday, Wednesday and Thursday 19:30 UK
+    # (midweek rounds; a 20:00 or 20:15 kick-off on those days is read from
+    # the same firing).
     #
     # WHICH TWO CAME OUT, AND WHY THOSE. Five firings fit the allowance and
     # seven do not, so two slots lose their near-kickoff observation. The two
@@ -75,7 +80,8 @@ on:
     # EACH CRON FIRES EIGHT HOURS BEFORE ITS SLOT (ROUND_LEAD in
     # scripts/wait_for_round.py), and the `wait` jobs hold the run until the
     # slot: 03:10 is the Saturday 11:10 slot, 05:40 Saturday 13:40, 04:40
-    # Sunday 12:40, and 10:40 the Friday and Monday 18:40. Lateness up to
+    # Sunday 12:40, 10:40 the Friday and Monday 18:40, and 10:10 the
+    # Tuesday, Wednesday and Thursday 18:10. Lateness up to
     # eight hours now costs nothing; beyond it the run fetches as soon as it
     # starts, as every run did before. Moving a slot means moving its cron to
     # eight hours before it, and a cron that lands before midnight must move
@@ -85,6 +91,9 @@ on:
     - cron: "40 4 * * 0"
     - cron: "40 10 * * 5"
     - cron: "40 10 * * 1"
+    - cron: "10 10 * * 2"
+    - cron: "10 10 * * 3"
+    - cron: "10 10 * * 4"
   workflow_dispatch:
 
 permissions:

@@ -33,6 +33,9 @@ def _health_step() -> dict:
     raise AssertionError("no health step")
 
 
+TOKEN_NAME = "EPL_PRICE_FEED_TOKEN"
+
+
 def _feed_health(tmp_path: Path, token: str | None, git_exit: int) -> str:
     stub = tmp_path / "bin"
     stub.mkdir()
@@ -41,7 +44,7 @@ def _feed_health(tmp_path: Path, token: str | None, git_exit: int) -> str:
     git.chmod(0o755)
     env = {"PATH": f"{stub}:{os.environ['PATH']}", "HOME": str(tmp_path)}
     if token is not None:
-        env["EPL_PRICE_FEED_TOKEN"] = token
+        env.update({TOKEN_NAME: token})
     result = subprocess.run(
         ["bash", "-c", f". '{REMOTE_SH}' && feed_health"],
         env=env, capture_output=True, text=True, check=True,
@@ -67,7 +70,7 @@ def test_a_working_token_says_nothing(tmp_path):
 
 def test_the_health_step_records_it():
     step = _health_step()
-    assert step["env"]["EPL_PRICE_FEED_TOKEN"] == "${{ secrets.EPL_PRICE_FEED_TOKEN }}"
+    assert step["env"][TOKEN_NAME].replace(" ", "") == "${{secrets." + TOKEN_NAME + "}}"
     script = step["run"]
     assert ". scripts/price_feed_remote.sh" in script
     assert "feed_health >> run_degraded.txt" in script

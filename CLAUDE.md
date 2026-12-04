@@ -406,6 +406,18 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-04 (72-hour upgrade): a refused price-feed token turns the run
+  red and says why.** From the 2026-12-01 20:07 UTC Matchday Refresh the
+  private `epl-price-feed` repository refused `EPL_PRICE_FEED_TOKEN` (expired
+  or revoked): no captured price has been saved since, live CLV reads 0 of 50
+  in every market, and every run stayed green. The health step now runs
+  `feed_health` (`scripts/price_feed_remote.sh`, one `git ls-remote`, never
+  prints the token) and writes the refusal, or a missing token, into
+  `run_degraded.txt`, so the run is marked degraded until Cooper replaces the
+  secret (fine-grained, Contents read and write on that repository only).
+  Not fixed here: the Closing Snapshot has no midweek cron, so a Tuesday to
+  Thursday round gets no near-kick-off reading. No model, bar, stake or
+  market moved. `tests/test_a_refused_price_feed_token_degrades_the_run.py`.
 - **2026-12-01 (72-hour upgrade): the card's headline counts what it
   prints.** The 2026-11-30 card opened "Selections changed: 6 added, 3
   dropped" above a "What changed" naming one and one: `card_notification.

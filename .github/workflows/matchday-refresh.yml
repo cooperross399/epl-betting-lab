@@ -506,10 +506,16 @@ jobs:
         # the email, and the exit status cannot disagree about it.
         id: health
         if: always()
+        env:
+          EPL_PRICE_FEED_TOKEN: ${{ secrets.EPL_PRICE_FEED_TOKEN }}
         run: |
           set -u
           # Created by the schedule-health step; appended to, never cleared.
           touch run_degraded.txt
+          # The private price feed: a refused or missing token loses every
+          # closing price this run captures (2026-12-01..04, silently).
+          . scripts/price_feed_remote.sh
+          feed_health >> run_degraded.txt
           if [ ! -f data/processed/epl_historical_matches.csv ]; then
             echo "No match dataset: the model cannot be fitted, so no card can be built. Football-Data could not be reached and no previous copy was restored." >> run_degraded.txt
           elif [ "${{ steps.results.outcome }}" = "failure" ]; then
@@ -608,7 +614,7 @@ jobs:
           if [ -s data/processed/price_feed.csv ]; then
             wc -l < data/processed/price_feed.csv | xargs echo "price feed rows restored:"
           else
-            echo "No price feed yet; live CLV will report zero coverage, which is true."
+            echo "No price feed restored; live CLV will report zero coverage. If the token was refused, the health step has already named it."
           fi
 
       - name: Build the cup and European section

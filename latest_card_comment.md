@@ -1,10 +1,10 @@
-## Saturday 05 December, 11:20 UTC — scheduled run
+## Saturday 05 December, 13:37 UTC — scheduled run
 
-Selections changed: 1 added, 2 dropped.
+Selections changed: 1 added, 3 dropped.
 
-Provider quota: 4956261 (about 1376 days at the observed burn)
+Provider quota: 4950212 (about 1375 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: team_total_home_0_5)
 
 ### Best bets
 
@@ -12,11 +12,9 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
 | Tottenham v Arsenal | `team_total_away_1_5` | under | C | -118 | +7.1% | -118 | Bovada | 1.18 |
 | Newcastle v Sunderland | `1x2` | home | C | -138 | +6.6% | -122 | Bovada | 1.22 |
-| Aston Villa v Crystal Palace | `team_total_away_1_5` | over | C | +210 | +7.2% | +212 | Bovada | 0.6 |
-| Nott'm Forest v Brighton | `1x2` | away | C | +126 | +5.4% | +136 | BetOnline.ag | 1.0 |
+| Nott'm Forest v Brighton | `corners_1x2` | away | C | -101 | +5.1% | +105 | FanDuel | 1.0 |
 | Brentford v Man City | `team_total_away_1_5` | under | C | +110 | +5.2% | +118 | Bovada | 1.0 |
-| Bournemouth v Hull | `team_total_home_1_5` | under | C | +160 | +5.4% | +173 | Bovada | 1.0 |
-| Chelsea v Liverpool | `1x2` | away | C | +111 | +3.8% | +112 | BetOnline.ag | 1.0 |
+| Bournemouth v Hull | `team_total_home_1_5` | under | C | +159 | +5.0% | +170 | BetRivers | 1.0 |
 
 ### Leans
 
@@ -26,7 +24,6 @@ _None._
 
 - Tottenham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +800 (DraftKings), bet down to +407, 0.4u
 - Leeds v Ipswich — **Leeds goalkeeper** `player_goalie_saves_alternate` Over@2.5 at +150 (Fanatics), bet down to +132, 1.0u
-- Chelsea v Liverpool — **Jordan Henderson** `player_shots_on_target` Over@0.5 at +360 (BetRivers), bet down to +317, 0.6u
 - Brentford v Man City — **Vitaly Janelt** `player_shots` Over@0.5 at +107 (BetRivers), bet down to -101, 1.0u
 - Nott'm Forest v Brighton — **Xaver Schlager** `player_shots` Over@1.5 at +310 (FanDuel), bet down to +296, 0.6u
 - Man United v Coventry — **Kobbie Mainoo** `player_shots` Over@1.5 at +250 (BetRivers), bet down to +245, 0.6u
@@ -35,9 +32,10 @@ _Props are staked on the same ladder as every other pick (1u, or to win 1u on a 
 
 ### What changed
 
-- **Added:** Brentford v Man City team_total_away_1_5 under
-- **Dropped:** Brentford v Man City team_total_home_1_5 under
-- **Dropped:** Everton v Fulham corners_1x2 away
+- **Dropped:** Chelsea v Liverpool 1x2 away
+- **Dropped:** Aston Villa v Crystal Palace team_total_away_1_5 over
+- **Dropped:** Nott'm Forest v Brighton 1x2 away
+- **Added:** Nott'm Forest v Brighton corners_1x2 away
 
 
 ## Beyond the Premier League
@@ -104,8 +102,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Ipswich Town | 2026-12-05 15:00 | 10 goals, 28% of apps | 18 (8) | 1 in 350 | — | +260 (DraftKings) |
-| Danny Welbeck | Chelsea | Liverpool | 2026-12-05 12:30 | 13 goals, 27% of apps | 15 (8) | 1 in 113 | — | +240 (BetMGM) |
+| Harry Wilson | Leeds United | Ipswich Town | 2026-12-05 15:00 | 10 goals, 28% of apps | 18 (8) | 1 in 350 | — | +265 (DraftKings) |
 | Viktor Gyökeres | Arsenal | Tottenham Hotspur | 2026-12-06 16:30 | 14 goals, 28% of apps | 13 (8) | 1 in 69 | — | +260 (DraftKings) |
 | Matheus Cunha | Manchester United | Coventry City | 2026-12-05 15:00 | 10 goals, 30% of apps | 8 (8) | 1 in 18 | — | +185 (DraftKings) |
 
@@ -115,7 +112,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +420 (FanDuel) |
+| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +410 (FanDuel) |
 | Erling Haaland | Manchester City | Brentford | 2026-12-05 20:00 | 8 assists, 20% of apps | 14 (13) | 1 in 23 | — | not posted |
 | Rayan Cherki | Manchester City | Brentford | 2026-12-05 20:00 | 12 assists, 27% of apps | 9 (8) | 1 in 18 | — | +200 (FanDuel) |
 
@@ -124,7 +121,8 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 - Settled: **224** selections, 96 won, 8 returned the stake
 - Staked: 226.91 units
 - Profit: **+1.10 units** (+0.5% on turnover)
-- Still pending: 13
+- Still pending: 12
+- Played, waiting on results data: **1** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -143,8 +141,8 @@ Consensus CLV on each market's picks, judged once it has 50 with a closing price
 - `corners_total_10_5`: 19 of 50 picks needed, not judged yet.
 - `corners_total_9_5`: 19 of 50 picks needed, not judged yet.
 - `team_total_away_1_5`: 19 of 50 picks needed, not judged yet.
+- `1x2`: 18 of 50 picks needed, not judged yet.
 - `draw_no_bet`: 18 of 50 picks needed, not judged yet.
-- `1x2`: 17 of 50 picks needed, not judged yet.
 - `double_chance`: 11 of 50 picks needed, not judged yet.
 - `btts`: 4 of 50 picks needed, not judged yet.
 - `team_total_away_0_5`: 3 of 50 picks needed, not judged yet.
@@ -159,4 +157,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47513480156)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47525485388)

@@ -1,10 +1,8 @@
-## Friday 04 December, 21:58 UTC — manual run
+## Saturday 05 December, 11:20 UTC — scheduled run
 
-Selections changed: 1 added, 1 dropped.
+Selections changed: 1 added, 2 dropped.
 
-_This run was started by hand, not by the schedule. If you did not start it, someone was testing._
-
-Provider quota: 4959234 (about 1377 days at the observed burn)
+Provider quota: 4956261 (about 1376 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -12,14 +10,13 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Tottenham v Arsenal | `team_total_away_1_5` | under | C | -137 | +7.1% | -118 | Bovada | 1.18 |
-| Newcastle v Sunderland | `1x2` | home | C | -137 | +6.8% | -120 | Bovada | 1.2 |
-| Chelsea v Liverpool | `1x2` | away | C | -102 | +6.0% | +108 | MyBookie.ag | 1.0 |
-| Nott'm Forest v Brighton | `1x2` | away | C | +126 | +6.0% | +140 | Bovada | 1.0 |
-| Aston Villa v Crystal Palace | `team_total_away_1_5` | over | C | +179 | +6.0% | +200 | BetMGM | 0.6 |
-| Brentford v Man City | `team_total_home_1_5` | under | C | -154 | +4.1% | -150 | Bovada | 1.5 |
-| Bournemouth v Hull | `team_total_home_1_5` | under | C | +159 | +4.9% | +169 | Bovada | 1.0 |
-| Everton v Fulham | `corners_1x2` | away | C | +129 | +3.6% | +130 | DraftKings | 1.0 |
+| Tottenham v Arsenal | `team_total_away_1_5` | under | C | -118 | +7.1% | -118 | Bovada | 1.18 |
+| Newcastle v Sunderland | `1x2` | home | C | -138 | +6.6% | -122 | Bovada | 1.22 |
+| Aston Villa v Crystal Palace | `team_total_away_1_5` | over | C | +210 | +7.2% | +212 | Bovada | 0.6 |
+| Nott'm Forest v Brighton | `1x2` | away | C | +126 | +5.4% | +136 | BetOnline.ag | 1.0 |
+| Brentford v Man City | `team_total_away_1_5` | under | C | +110 | +5.2% | +118 | Bovada | 1.0 |
+| Bournemouth v Hull | `team_total_home_1_5` | under | C | +160 | +5.4% | +173 | Bovada | 1.0 |
+| Chelsea v Liverpool | `1x2` | away | C | +111 | +3.8% | +112 | BetOnline.ag | 1.0 |
 
 ### Leans
 
@@ -29,17 +26,18 @@ _None._
 
 - Tottenham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +800 (DraftKings), bet down to +407, 0.4u
 - Leeds v Ipswich — **Leeds goalkeeper** `player_goalie_saves_alternate` Over@2.5 at +150 (Fanatics), bet down to +132, 1.0u
+- Chelsea v Liverpool — **Jordan Henderson** `player_shots_on_target` Over@0.5 at +360 (BetRivers), bet down to +317, 0.6u
 - Brentford v Man City — **Vitaly Janelt** `player_shots` Over@0.5 at +107 (BetRivers), bet down to -101, 1.0u
-- Chelsea v Liverpool — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1500 (Fanatics), bet down to +1202, 0.4u
 - Nott'm Forest v Brighton — **Xaver Schlager** `player_shots` Over@1.5 at +310 (FanDuel), bet down to +296, 0.6u
-- Aston Villa v Crystal Palace — **Matty Cash** `player_to_receive_card` Yes at +425 (DraftKings), bet down to +408, 0.6u
+- Man United v Coventry — **Kobbie Mainoo** `player_shots` Over@1.5 at +250 (BetRivers), bet down to +245, 0.6u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 ### What changed
 
-- **Added:** Nott'm Forest v Brighton 1x2 away
-- **Dropped:** Nott'm Forest v Brighton corners_1x2 away
+- **Added:** Brentford v Man City team_total_away_1_5 under
+- **Dropped:** Brentford v Man City team_total_home_1_5 under
+- **Dropped:** Everton v Fulham corners_1x2 away
 
 
 ## Beyond the Premier League
@@ -71,13 +69,13 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Stuttgart v Lille | `corners_1x2` | away | +188 | +7.0% | +220 | BetRivers | 0.6 |
-| AEK v Galatasaray | `corners_1x2` | home | -118 | +7.0% | -103 | BetRivers | 1.03 |
-| Betis v Como | `btts` | no | +154 | +6.8% | +170 | FanDuel | 1.0 |
+| Stuttgart v Lille | `btts` | no | +151 | +6.6% | +165 | DraftKings | 1.0 |
 | AEK v Galatasaray | `draw_no_bet` | home | -127 | +6.6% | -112 | FanDuel | 1.12 |
+| Liverpool v Porto | `total_2_5` | under | +131 | +6.3% | +170 | BetRivers | 1.0 |
 
 - 72 fixture(s) dropped as already kicked off: AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, Arsenal v Lille, Aston Villa v Fenerbahce, and 66 more.
 - 6 fixture(s) left out because a club has no rating in the pool: Bayern Munich v Slavia Praha, LASK v Fenerbahce, Lens v Bodø/Glimt, Viking FK v Feyenoord, Villarreal v Sabah FK, ŠK Slovan Bratislava v Shakhtar Donetsk.
-- 14 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
+- 16 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
 
 ### UEFA Europa League
 
@@ -85,7 +83,9 @@ Same European ratings as the Champions League, and **thinner in both directions*
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Benfica v OFI Crete | `total_2_5` | under | +256 | +2.1% | +285 | FanDuel | 0.6 |
+| Benfica v OFI Crete | `double_chance` | draw_or_away | +495 | +4.9% | +550 | FanDuel | 0.4 |
+| Benfica v OFI Crete | `total_2_5` | under | +268 | +3.4% | +320 | FanDuel | 0.6 |
+| Lyon v St. Gilloise | `total_2_5` | under | +101 | +1.7% | +108 | BetRivers | 1.0 |
 
 - 89 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, Anderlecht v Lyon, Anderlecht v Salzburg, and 83 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -105,7 +105,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Harry Wilson | Leeds United | Ipswich Town | 2026-12-05 15:00 | 10 goals, 28% of apps | 18 (8) | 1 in 350 | — | +260 (DraftKings) |
-| Danny Welbeck | Chelsea | Liverpool | 2026-12-05 12:30 | 13 goals, 27% of apps | 15 (8) | 1 in 113 | — | +240 (Fanatics) |
+| Danny Welbeck | Chelsea | Liverpool | 2026-12-05 12:30 | 13 goals, 27% of apps | 15 (8) | 1 in 113 | — | +240 (BetMGM) |
 | Viktor Gyökeres | Arsenal | Tottenham Hotspur | 2026-12-06 16:30 | 14 goals, 28% of apps | 13 (8) | 1 in 69 | — | +260 (DraftKings) |
 | Matheus Cunha | Manchester United | Coventry City | 2026-12-05 15:00 | 10 goals, 30% of apps | 8 (8) | 1 in 18 | — | +185 (DraftKings) |
 
@@ -115,9 +115,9 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +410 (FanDuel) |
+| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +420 (FanDuel) |
 | Erling Haaland | Manchester City | Brentford | 2026-12-05 20:00 | 8 assists, 20% of apps | 14 (13) | 1 in 23 | — | not posted |
-| Rayan Cherki | Manchester City | Brentford | 2026-12-05 20:00 | 12 assists, 27% of apps | 9 (8) | 1 in 18 | — | +210 (FanDuel) |
+| Rayan Cherki | Manchester City | Brentford | 2026-12-05 20:00 | 12 assists, 27% of apps | 9 (8) | 1 in 18 | — | +200 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -130,7 +130,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 Each selection is scored at the first price a card offered it, and only rows the card staked are counted — a lean carries no stake and is not a recommendation.
 
-**Beyond the Premier League is not in these numbers.** 9 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 113 settled, 43 won, 8 returned the stake, -1.88 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
+**Beyond the Premier League is not in these numbers.** 11 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 113 settled, 43 won, 8 returned the stake, -1.88 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
 
 This is the only out-of-sample evidence this project has. It will take a long time to mean anything: separating a real 5% edge from zero needs roughly 1,500 settled bets.
 
@@ -159,4 +159,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47432861639)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47513480156)

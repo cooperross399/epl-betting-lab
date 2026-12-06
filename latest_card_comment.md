@@ -1,18 +1,17 @@
-## Saturday 05 December, 17:50 UTC — scheduled run
+## Sunday 06 December, 11:45 UTC — scheduled run
 
-Selections changed: 1 added, 3 dropped.
+Selections changed: 1 added, 2 dropped.
 
-Provider quota: 4946911 (about 1374 days at the observed burn)
+Provider quota: 4939433 (about 1372 days at the observed burn)
 
-Markets: **1x2, btts, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: total_2_5, double_chance, draw_no_bet, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Newcastle v Sunderland | `1x2` | home | C | -138 | +6.6% | -122 | Bovada | 1.22 |
-| Brentford v Man City | `team_total_away_1_5` | under | C | +110 | +4.2% | +113 | Bovada | 1.0 |
-| Tottenham v Arsenal | `team_total_away_0_5` | under | C | +347 | +4.4% | +365 | Bovada | 0.6 |
+| Tottenham v Arsenal | `team_total_away_1_5` | under | C | -118 | +7.0% | -118 | BetRivers | 1.18 |
+| Newcastle v Sunderland | `1x2` | home | C | -140 | +6.3% | -125 | Bovada | 1.25 |
 
 ### Leans
 
@@ -20,17 +19,15 @@ _None._
 
 ### Player props
 
-- Tottenham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +800 (DraftKings), bet down to +403, 0.4u
-- Brentford v Man City — **Vitaly Janelt** `player_shots` Over@0.5 at +110 (BetRivers), bet down to -102, 1.0u
+- Tottenham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +800 (DraftKings), bet down to +401, 0.4u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 ### What changed
 
-- **Dropped:** Bournemouth v Hull team_total_home_1_5 under
-- **Dropped:** Nott'm Forest v Brighton corners_1x2 away
-- **Added:** Tottenham v Arsenal team_total_away_0_5 under
-- **Dropped:** Tottenham v Arsenal team_total_away_1_5 under
+- **Dropped:** Brentford v Man City team_total_away_1_5 under
+- **Dropped:** Tottenham v Arsenal team_total_away_0_5 under
+- **Added:** Tottenham v Arsenal team_total_away_1_5 under
 
 
 ## Beyond the Premier League
@@ -105,17 +102,14 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +410 (FanDuel) |
-| Erling Haaland | Manchester City | Brentford | 2026-12-05 20:00 | 8 assists, 20% of apps | 14 (13) | 1 in 23 | — | not posted |
-| Rayan Cherki | Manchester City | Brentford | 2026-12-05 20:00 | 12 assists, 27% of apps | 9 (8) | 1 in 18 | — | +210 (FanDuel) |
+| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +430 (FanDuel) |
 
 ### How the recommendations have done
 
-- Settled: **230** selections, 99 won, 8 returned the stake
-- Staked: 233.80 units
-- Profit: **+2.46 units** (+1.1% on turnover)
-- Still pending: 6
-- Played, waiting on results data: **2** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
+- Settled: **234** selections, 101 won, 8 returned the stake
+- Staked: 238.37 units
+- Profit: **+2.58 units** (+1.1% on turnover)
+- Still pending: 4
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -130,9 +124,9 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
 - `corners_1x2`: 30 of 50 picks needed, not judged yet.
-- `team_total_home_1_5`: 25 of 50 picks needed, not judged yet.
+- `team_total_home_1_5`: 26 of 50 picks needed, not judged yet.
+- `team_total_away_1_5`: 21 of 50 picks needed, not judged yet.
 - `1x2`: 20 of 50 picks needed, not judged yet.
-- `team_total_away_1_5`: 20 of 50 picks needed, not judged yet.
 - `corners_total_10_5`: 19 of 50 picks needed, not judged yet.
 - `corners_total_9_5`: 19 of 50 picks needed, not judged yet.
 - `draw_no_bet`: 18 of 50 picks needed, not judged yet.
@@ -150,4 +144,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47549464687)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47644912825)

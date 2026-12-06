@@ -1,8 +1,8 @@
-## Sunday 06 December, 11:45 UTC — scheduled run
+## Sunday 06 December, 13:55 UTC — scheduled run
 
-Selections changed: 1 added, 2 dropped.
+Selections changed: 1 dropped.
 
-Provider quota: 4939433 (about 1372 days at the observed burn)
+Provider quota: 4936051 (about 1371 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -10,8 +10,7 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Tottenham v Arsenal | `team_total_away_1_5` | under | C | -118 | +7.0% | -118 | BetRivers | 1.18 |
-| Newcastle v Sunderland | `1x2` | home | C | -140 | +6.3% | -125 | Bovada | 1.25 |
+| Newcastle v Sunderland | `1x2` | home | C | -143 | +5.5% | -132 | Bovada | 1.32 |
 
 ### Leans
 
@@ -20,14 +19,13 @@ _None._
 ### Player props
 
 - Tottenham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +800 (DraftKings), bet down to +401, 0.4u
+- Everton v Fulham — **Sander Berge** `player_shots` Over@0.5 at +110 (BetRivers), bet down to +110, 1.0u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 ### What changed
 
-- **Dropped:** Brentford v Man City team_total_away_1_5 under
-- **Dropped:** Tottenham v Arsenal team_total_away_0_5 under
-- **Added:** Tottenham v Arsenal team_total_away_1_5 under
+- **Dropped:** Tottenham v Arsenal team_total_away_1_5 under
 
 
 ## Beyond the Premier League
@@ -60,8 +58,8 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Stuttgart v Lille | `corners_1x2` | away | +188 | +7.0% | +220 | BetRivers | 0.6 |
 | Stuttgart v Lille | `btts` | no | +151 | +6.6% | +165 | DraftKings | 1.0 |
-| AEK v Galatasaray | `draw_no_bet` | home | -127 | +6.6% | -112 | FanDuel | 1.12 |
 | Liverpool v Porto | `total_2_5` | under | +131 | +6.2% | +170 | BetRivers | 1.0 |
+| Stuttgart v Lille | `draw_no_bet` | away | +215 | +5.8% | +240 | FanDuel | 0.6 |
 
 - 72 fixture(s) dropped as already kicked off: AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, Arsenal v Lille, Aston Villa v Fenerbahce, and 66 more.
 - 6 fixture(s) left out because a club has no rating in the pool: Bayern Munich v Slavia Praha, LASK v Fenerbahce, Lens v Bodø/Glimt, Viking FK v Feyenoord, Villarreal v Sabah FK, ŠK Slovan Bratislava v Shakhtar Donetsk.
@@ -73,8 +71,8 @@ Same European ratings as the Champions League, and **thinner in both directions*
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Benfica v OFI Crete | `double_chance` | draw_or_away | +495 | +4.9% | +550 | FanDuel | 0.4 |
-| Benfica v OFI Crete | `total_2_5` | under | +268 | +3.4% | +320 | FanDuel | 0.6 |
+| Benfica v OFI Crete | `double_chance` | draw_or_away | +490 | +3.8% | +500 | FanDuel | 0.6 |
+| Benfica v OFI Crete | `total_2_5` | under | +260 | +2.7% | +300 | FanDuel | 0.6 |
 | Lyon v St. Gilloise | `total_2_5` | under | +101 | +1.7% | +108 | BetRivers | 1.0 |
 
 - 89 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, Anderlecht v Lyon, Anderlecht v Salzburg, and 83 more.
@@ -102,7 +100,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +430 (FanDuel) |
+| James Garner | Everton | Fulham | 2026-12-06 14:00 | 7 assists, 18% of apps | 16 (13) | 1 in 26 | — | +420 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -144,4 +142,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47644912825)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47657216578)

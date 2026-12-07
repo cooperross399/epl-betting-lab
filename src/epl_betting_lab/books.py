@@ -47,6 +47,26 @@ BETTABLE_BOOKS: frozenset[str] = frozenset({
     "Fanatics",
     "LowVig.ag",
     "MyBookie.ag",
+}) | frozenset({
+    # The provider's `us2` region (Cooper, 2026-12-07, on the decision card:
+    # "Yes, I can bet at the us2 books"), fetched when the repository variable
+    # EPL_ODDS_REGIONS includes us2. Spelled as the provider titles them; a
+    # title spelled differently here is named in the card input report as an
+    # unknown book rather than priced, which is the safe way to be wrong.
+    "ESPN BET",
+    "theScore Bet",
+    "Hard Rock Bet",
+    "Fliff",
+    "Bally Bet",
+    "betPARX",
+    "Rebet",
+    "BetAnything",
+})
+
+#: The us2 books, for the record of where they came from.
+US2_BOOKS: frozenset[str] = frozenset({
+    "ESPN BET", "theScore Bet", "Hard Rock Bet", "Fliff", "Bally Bet",
+    "betPARX", "Rebet", "BetAnything",
 })
 
 #: Shown, never staked. Pinnacle is the reason the `eu` region is fetched at

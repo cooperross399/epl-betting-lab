@@ -215,3 +215,14 @@ def test_no_closing_price_means_no_repricing() -> None:
     check = lineup_check.build_lineup_check([], [_anchored_pick()], now=LINEUP_NOW, fetch=_fetch)
     assert check.team_picks[0]["repriced_edge"] is None
     assert check.withdrawn_team_picks == []
+
+
+# --- 4. the us2 books ---------------------------------------------------------
+
+
+def test_the_us2_books_are_bettable() -> None:
+    # Cooper, 2026-12-07, on the decision card: "Yes, I can bet at the us2 books".
+    from epl_betting_lab.books import BETTABLE_BOOKS, US2_BOOKS
+
+    assert {"Hard Rock Bet", "Fliff", "betPARX"} <= US2_BOOKS
+    assert US2_BOOKS <= BETTABLE_BOOKS

@@ -29,7 +29,10 @@ def test_the_books_seen_in_a_live_us_fetch_are_all_bettable():
     live = {"BetMGM", "BetOnline.ag", "BetRivers", "BetUS", "Bovada", "Caesars",
             "DraftKings", "FanDuel", "Fanatics", "LowVig.ag", "MyBookie.ag"}
     assert live <= BETTABLE_BOOKS
-    assert BETTABLE_BOOKS == live, "adding a book is a decision about where money is held"
+    # The us2 books were Cooper's decision (2026-12-07 decision card).
+    from epl_betting_lab.books import US2_BOOKS
+
+    assert BETTABLE_BOOKS == live | US2_BOOKS, "adding a book is a decision about where money is held"
 
 
 def test_surrounding_whitespace_does_not_change_a_book_s_role():

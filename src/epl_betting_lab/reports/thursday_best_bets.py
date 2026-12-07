@@ -6,12 +6,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from epl_betting_lab.config import MIN_EDGE
+from epl_betting_lab.config import ANCHORED_MIN_EDGE, MIN_EDGE
 from epl_betting_lab.staking import card_units
 from epl_betting_lab.models.calibration import min_calibrated_edge
 from epl_betting_lab.models.value import LEAN_EDGE, bet_down_to_american
 from epl_betting_lab.strategies.count_markets import minimum_edge_for
 from epl_betting_lab.reports.line_move import AGAINST_FACTOR, load_feed, move_against
+from epl_betting_lab.reports.clv_gate import load_markets_behind
 from epl_betting_lab.reports.selection_calibration import load_trust_weights
 
 from epl_betting_lab.config import BANKROLL_UNIT_DOLLARS, MAX_DEFAULT_JUICE, OUTPUTS_DIR
@@ -310,7 +311,21 @@ def _bet_down_to_bar(row: pd.Series) -> float:
         # already passed: at p = 0.58 the card recommended the bet at −130
         # and said "bet down to −108" in the same row. A reader following
         # that instruction would decline a bet the card had just made.
+        #
+        # From 2026-12-07 a best bet on this rule must clear the raised bar
+        # (`ANCHORED_MIN_EDGE`) against its posted price, so that is where
+        # it stops; a lean on it is still read at fair.
+        if str(row.get("section", "")) == "Best bets":
+            return ANCHORED_MIN_EDGE
         return 0.0
+    if str(row.get("market_prob_source", "")).strip() == CONSENSUS_ANCHORED:
+        # Anchored by the card (models/anchor.py): the bar is the raised one,
+        # read against the blend this row now carries.
+        return max(
+            ANCHORED_MIN_EDGE,
+            min_calibrated_edge(market, selection, MIN_EDGE),
+            minimum_edge_for(market, MIN_EDGE),
+        )
     if str(row.get("status", "")).strip().upper() == "LEAN":
         # A lean cleared the lean bar, not the bet bar: quoting the bet bar
         # would print a price better than the one the lean is listed at.
@@ -412,6 +427,110 @@ def _section(status: object) -> str:
 MAX_BEST_BETS_DEFAULT = 8
 
 
+#: `market_prob_source` on a row the card anchored to the bettable books'
+#: de-vigged consensus (models/anchor.py).
+CONSENSUS_ANCHORED = "consensus of the bettable books (anchored)"
+
+
+def _to_lean(df: pd.DataFrame, index: object, reason: str) -> None:
+    df.at[index, "section"] = "Leans"
+    df.at[index, "confidence_tier"] = LEAN_TIER
+    df.at[index, "suggested_units"] = 0.0
+    df.at[index, "suggested_wager_$"] = 0.0
+    df.at[index, "qualifies_reason"] = reason
+
+
+def _apply_gate(df: pd.DataFrame, behind: dict[str, dict[str, float]]) -> pd.DataFrame:
+    """A market behind the close is set aside (reports/clv_gate.py).
+
+    Its best bets become unstaked leans: still published, still captured
+    and scored, so the market's record keeps growing and the gate lifts
+    itself the day the interval reaches zero.
+    """
+    if not behind:
+        return df
+    df = df.copy()
+    for index, row in df[df["section"] == "Best bets"].iterrows():
+        reading = behind.get(str(row.get("market", "")))
+        if not reading:
+            continue
+        _to_lean(
+            df, index,
+            f"Set aside: {row.get('market')}'s picks are behind the close, "
+            f"{reading['clv_mean']:+.2f} points over {reading['picks']} picks "
+            f"(95% interval up to {reading['clv_high']:+.2f}). It returns when "
+            "that interval reaches zero.",
+        )
+    return df
+
+
+def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.DataFrame:
+    """Every best bet answers to the market's fair price (models/anchor.py).
+
+    The model's probability is blended halfway, in logit space, with the
+    de-vigged consensus of the bettable books, and the pick must clear
+    `ANCHORED_MIN_EDGE` against its posted price on that blend. A market the
+    2.5 line's or the corner totals' rule already anchored is not blended
+    twice, and keeps its own rule. A pick whose market has no fair price (a
+    side unpriced at every bettable book) is not staked. Without the per-book
+    prices at all nothing is anchored, and the card says so upstream.
+
+    Only best bets are read, and nothing here can add a stake.
+    """
+    if market_odds is None:
+        return df
+    from epl_betting_lab.models import anchor
+
+    table = anchor.consensus_table(market_odds)
+    df = df.copy()
+    for index, row in df[df["section"] == "Best bets"].iterrows():
+        market = str(row.get("market", ""))
+        if market in anchor.ALREADY_ANCHORED or str(row.get("selection_rule", "")).strip() == "market_anchored":
+            # Already a blend by its own rule: not blended twice, but held to
+            # the same raised bar against its posted price.
+            edge = _float_value(row, "calibrated_edge")
+            if edge < ANCHORED_MIN_EDGE:
+                _to_lean(
+                    df, index,
+                    f"An edge of {edge:+.1%} on this market's anchored rule, under "
+                    f"the {ANCHORED_MIN_EDGE:.1%} bar every best bet now clears.",
+                )
+            continue
+        selection = str(row.get("selection", "")).strip().lower()
+        p_model = _float_value(row, "calibrated_model_prob")
+        shares = table.get((str(row.get("home_team", "")), str(row.get("away_team", "")), market), {})
+        p_fair = shares.get(selection)
+        p, edge = anchor.anchored_edge(market, p_model, p_fair, row.get("american_odds"))
+        if p is None:
+            _to_lean(
+                df, index,
+                "Not staked: no fair price for this market from the bettable "
+                "books, so it cannot be anchored to the market.",
+            )
+            continue
+        df.at[index, "market_prob"] = round(float(p_fair), 4)
+        df.at[index, "market_prob_source"] = CONSENSUS_ANCHORED
+        df.at[index, "anchor_lift"] = round(p - float(p_fair), 4)
+        bar = max(
+            ANCHORED_MIN_EDGE,
+            min_calibrated_edge(market, selection, MIN_EDGE),
+            minimum_edge_for(market, MIN_EDGE),
+        )
+        if edge < bar:
+            _to_lean(
+                df, index,
+                f"The model says {p_model:.1%} and the bettable books' "
+                f"consensus says {p_fair:.1%}; blended halfway that is "
+                f"{p:.1%}, an edge of {edge:+.1%} at this price, under the "
+                f"{bar:.1%} bar.",
+            )
+            continue
+        df.at[index, "calibrated_model_prob"] = round(p, 4)
+        df.at[index, "calibrated_edge"] = round(edge, 4)
+        df.at[index, "bet_down_to_american"] = _bet_down_to(df.loc[index])
+    return df
+
+
 def _apply_trust(
     df: pd.DataFrame, weights: dict[str, float], feed: pd.DataFrame | None = None
 ) -> pd.DataFrame:
@@ -439,7 +558,8 @@ def _apply_trust(
         factor = 1.0
         reasons = []
         weight = weights.get(market)
-        if weight is not None and weight < 1 and market != "total_2_5":
+        anchored = str(row.get("market_prob_source", "")).strip() == CONSENSUS_ANCHORED
+        if weight is not None and weight < 1 and market != "total_2_5" and not anchored:
             factor *= weight
             reasons.append(
                 f"{market}'s picks earned a trust weight of {weight:.2f} "
@@ -457,7 +577,7 @@ def _apply_trust(
                 )
         if factor >= 1:
             continue
-        bar = min_calibrated_edge(market, selection, MIN_EDGE)
+        bar = _bet_down_to_bar(row) if anchored else min_calibrated_edge(market, selection, MIN_EDGE)
         shrunk = factor * edge
         if shrunk >= bar:
             # Still a best bet, but only at the shrunk edge: its bet-down-to
@@ -482,6 +602,8 @@ def build_thursday_best_bets(
     market_reliability: dict[str, float] | None = None,
     trust_weights_path: Path | None = None,
     price_feed_path: Path | None = None,
+    market_odds: pd.DataFrame | None = None,
+    clv_detail_path: Path | None = None,
 ) -> pd.DataFrame:
     if candidates.empty:
         return pd.DataFrame(columns=REPORT_COLUMNS)
@@ -519,6 +641,11 @@ def build_thursday_best_bets(
             df[column] = pd.NA
     df["suggested_wager_$"] = (df["suggested_units"] * BANKROLL_UNIT_DOLLARS).round(2)
 
+    # Cooper, 2026-12-07 ("do all 5"): a market behind the close is set
+    # aside, and every other best bet is anchored to the bettable books'
+    # fair price and must clear the raised bar on the blend.
+    df = _apply_gate(df, load_markets_behind(clv_detail_path))
+    df = _apply_anchor(df, market_odds)
     df = _apply_trust(df, load_trust_weights(trust_weights_path), load_feed(price_feed_path))
     best = df[df["section"] == "Best bets"].sort_values(["ranking_score", "calibrated_edge"], ascending=False)
     # One match is one bet (the CBB lab's rule): draw-no-bet home and 1X2 home,

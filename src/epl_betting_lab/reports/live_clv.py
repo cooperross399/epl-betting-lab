@@ -97,7 +97,17 @@ def _feed_keys(feed: pd.DataFrame) -> pd.DataFrame:
     return frame.dropna(subset=["observed", "implied"])
 
 
-def _consensus_implied(rows: pd.DataFrame, selection: str, siblings: pd.DataFrame) -> float | None:
+#: What a market's selections' fair shares sum to. Double chance's three
+#: selections (home or draw, draw or away, home or away) cover each outcome
+#: twice, so their shares sum to two. Dividing by one instead halved every
+#: double-chance close: 11 picks read -25.3 points on the 2026-12-06 card and
+#: carried more than half of the pooled -2.63.
+SHARE_TOTAL = {"double_chance": 2.0}
+
+
+def _consensus_implied(
+    rows: pd.DataFrame, selection: str, siblings: pd.DataFrame, market: str = ""
+) -> float | None:
     """De-vigged probability of `selection` from every book at one moment."""
     if rows.empty or siblings.empty:
         return None
@@ -105,7 +115,7 @@ def _consensus_implied(rows: pd.DataFrame, selection: str, siblings: pd.DataFram
     total = float(per_selection.sum())
     if total <= 0 or selection not in per_selection.index:
         return None
-    return float(per_selection.loc[selection]) / total
+    return float(per_selection.loc[selection]) / total * SHARE_TOTAL.get(market, 1.0)
 
 
 #: Below this share of played picks captured, the feed is not doing its job.
@@ -186,6 +196,11 @@ def build_live_clv(
             "selection_rule": pick.get("selection_rule") or "",
             "provider_event_id": pick.get("provider_event_id") or "",
             "suggested_units": pick.get("suggested_units"),
+            # What the card believed when it published the pick, so a rule
+            # can be replayed on the card's own picks (reports/clv_review).
+            "calibrated_model_prob": pick.get("calibrated_model_prob"),
+            "calibrated_edge": pick.get("calibrated_edge"),
+            "market_prob_source": pick.get("market_prob_source") or "",
             "opening_american_odds": pick.get("american_odds"),
             "opening_implied": _implied(pick.get("american_odds")),
             "first_seen": pick.get("first_seen"),
@@ -234,7 +249,7 @@ def build_live_clv(
         opening_implied = record["opening_implied"]
         if opening_implied is not None:
             record["clv_points_best"] = round((float(best["implied"]) - opening_implied) * 100, 3)
-            consensus = _consensus_implied(at_close, selection, siblings)
+            consensus = _consensus_implied(at_close, selection, siblings, market)
             if consensus is not None:
                 record["clv_points_consensus"] = round((consensus - opening_implied) * 100, 3)
         rows.append(record)

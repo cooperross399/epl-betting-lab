@@ -406,6 +406,43 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-07: the card answers to the close (Cooper: "do all 5").** The
+  card read 2.63 points behind the de-vigged close over 184 picks; 1.46 of
+  that was a measurement defect: double chance's three selections sum to two
+  and the consensus divided by one, so 11 picks read -25.3 (fixed,
+  `live_clv.SHARE_TOTAL`). Corrected: **-1.17 points (95% -1.61 to -0.73),
+  best-price CLV +0.27.** Replayed on those picks
+  (`reports/clv_review.py`, `scripts/run_clv_review.py`, run by Market
+  Review, buys nothing; `data/outputs/clv_review.md`):
+  1. **Betting earlier is worse**, -3.62 at the earliest captured price, so
+     the card's timing did not move. Instead a market whose captured picks'
+     whole 95% interval is below zero at 20+ picks is set aside (best bets
+     become unstaked leans; `reports/clv_gate.py`, read off this run's
+     `live_clv_bets.csv`); it lifts itself when the interval reaches zero.
+  2. **Every market is anchored** (`models/anchor.py`): model and the
+     bettable books' de-vigged consensus blended halfway in logit space, the
+     2.5 line's constants. A market with no fair price is not staked. The
+     2.5 line and corner totals are not blended twice. Anchored rows skip
+     the trust weight (it measured the same disagreement).
+  3. **The bar is `ANCHORED_MIN_EDGE` = 3.5% on the blend** against the
+     posted price, for every market: the model must now disagree with fair
+     by about twice as much. Kept picks: +0.42 (46 picks, -0.23 to +1.07) at
+     3.5%, +0.33 (18) at 5%, -0.20 (124) at 2%. On Football-Data 1X2 and the
+     bought derived prices no bar of 3.5%+ fires (those prices ARE the
+     consensus), so there is no return evidence for the bar, and none of
+     this is an edge.
+  4. **The card shops the us2 books too** (Cooper chose it on a decision
+     card the same day): Matchday Refresh and the Closing Snapshot fetch
+     `us,us2` unless the repository variable `EPL_ODDS_REGIONS` says
+     otherwise, and `books.US2_BOOKS` are on `BETTABLE_BOOKS`. Roughly
+     doubles the price fetch's credits.
+  5. **The Lineup Check reprices each team pick** against the Closing
+     Snapshot's prices (posted after the team sheets; read from the private
+     feed, no credits): the model is recovered from the published blend,
+     re-blended with the fresh consensus and read against the best bettable
+     price; under the bar it is named "do not bet" (`withdrawn_team_picks`).
+     The record still grades the first published price.
+  `tests/test_the_card_answers_to_the_close.py`.
 - **2026-12-07 (72-hour upgrade): the card judges itself by the close, not
   only market by market.** The 2026-12-06 card held 184 picks with a closing
   consensus across fourteen markets and printed fourteen "N of 50 picks

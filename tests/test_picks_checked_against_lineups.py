@@ -175,7 +175,14 @@ def test_the_check_runs_after_each_closing_snapshot_and_spends_nothing() -> None
     assert trigger["workflow_run"]["workflows"] == ["Closing Snapshot"]
     assert flow["permissions"] == {"contents": "read", "actions": "read"}
     text = (Path(__file__).parents[1] / ".github" / "workflows" / "lineup-check.yml").read_text()
-    assert "ODDS_API" not in text and "secrets." not in text and "git push" not in text
+    assert "ODDS_API" not in text and "git push" not in text
+    # One secret only, and it is not an odds credential: the private price
+    # feed's read token, so the check can reprice team picks against the
+    # Closing Snapshot's prices (2026-12-07). Nothing is bought or written.
+    import re
+
+    assert set(re.findall(r"secrets\.(\w+)", text)) == {"EPL_PRICE_FEED_TOKEN"}
+    assert "feed_push" not in text
     runs = " ".join(s.get("run", "") for s in flow["jobs"]["check"]["steps"])
     assert "scripts/check_lineups.py" in runs
 

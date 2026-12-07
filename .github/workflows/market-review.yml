@@ -62,6 +62,17 @@ jobs:
             git show refs/odds-history-tip:historical_market_odds.csv \
               > data/processed/historical_market_odds.csv 2>/dev/null || rm -f data/processed/historical_market_odds.csv
           fi
+          # The live price feed, for the closing-line review (one file per
+          # day on the branch; scripts/price_feed_branch.py).
+          FEED_BRANCH=price-feed
+          if feed_fetch; then
+            TMP=$(mktemp)
+            if python scripts/price_feed_branch.py show refs/price-feed-tip price_feed.csv > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
+              mv "$TMP" data/processed/price_feed.csv
+            else
+              rm -f "$TMP"
+            fi
+          fi
 
       - name: Review the markets
         env:
@@ -70,11 +81,20 @@ jobs:
           set -o pipefail
           python scripts/run_market_review.py | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Review the closing line
+        env:
+          PYTHONPATH: src
+        run: |
+          set -o pipefail
+          python scripts/run_clv_review.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Upload the review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: market-review
-          path: data/outputs/market_review.md
+          path: |
+            data/outputs/market_review.md
+            data/outputs/clv_review.md
           if-no-files-found: warn
           retention-days: 30

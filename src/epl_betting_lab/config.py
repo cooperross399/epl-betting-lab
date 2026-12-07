@@ -149,4 +149,16 @@ MAX_DEFAULT_JUICE = -160
 #: three of four seasons, so this does not balance on the exact number.
 MAX_DEFAULT_PRICE = 600
 MIN_EDGE = 0.035
+#: The bar every best bet must clear on its ANCHORED probability
+#: (models/anchor.py) against the posted price (Cooper, 2026-12-07: "do all
+#: 5"). The number is MIN_EDGE's, but read on a blend that keeps only half
+#: the model's disagreement with the market, so the model must now disagree
+#: with the fair price by roughly twice as much, plus the vig; and the 2.5
+#: line and corner totals, whose price gate was "edge above zero", now need
+#: it too. Chosen on the card's own 184 captured picks
+#: (data/outputs/clv_review.md, Market Review run of 2026-12-07): kept picks'
+#: consensus CLV was -1.17 points as the card ran, +0.42 (46 picks, 95%
+#: -0.23 to +1.07) at 3.5%, +0.33 (18 picks) at 5% and -0.20 (124) at 2%.
+#: 5% bought nothing over 3.5% and cut the volume by sixty percent.
+ANCHORED_MIN_EDGE = 0.035
 BANKROLL_UNIT_DOLLARS = 25.0

@@ -1,8 +1,8 @@
-## Monday 07 December, 12:43 UTC — scheduled run
+## Monday 07 December, 16:05 UTC — scheduled run
 
-Selections changed: 8 added.
+Selections changed: 1 added, 1 dropped.
 
-Provider quota: 4928289 (about 1368 days at the observed burn)
+Provider quota: 4927097 (about 1368 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -11,13 +11,13 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
 | Sunderland v Nott'm Forest | `corners_1x2` | home | C | -124 | +6.7% | -109 | BetRivers | 1.09 |
-| Fulham v Brentford | `corners_1x2` | home | C | -151 | +6.4% | -134 | BetRivers | 1.34 |
 | Liverpool v Leeds | `team_total_home_1_5` | under | C | +101 | +6.2% | +113 | Bovada | 1.0 |
 | Arsenal v Bournemouth | `team_total_home_1_5` | under | C | +116 | +5.4% | +125 | Bovada | 1.0 |
 | Crystal Palace v Man United | `corners_1x2` | home | C | +119 | +5.3% | +128 | BetRivers | 1.0 |
 | Hull v Tottenham | `corners_1x2` | home | C | +164 | +5.6% | +180 | BetRivers | 1.0 |
 | Brighton v Everton | `team_total_home_1_5` | under | C | +113 | +5.0% | +120 | Bovada | 1.0 |
-| Coventry v Aston Villa | `team_total_away_1_5` | under | C | +108 | +4.2% | +111 | Bovada | 1.0 |
+| Fulham v Brentford | `1x2` | away | C | +134 | +4.8% | +142 | BetOnline.ag | 1.0 |
+| Coventry v Aston Villa | `team_total_away_1_5` | under | C | +108 | +4.5% | +113 | Bovada | 1.0 |
 
 ### Leans
 
@@ -28,20 +28,13 @@ _None._
 - Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +220 (BetRivers), bet down to +199, 0.6u
 - Fulham v Brentford — **Sander Berge** `player_shots_on_target` Over@0.5 at +350 (BetRivers), bet down to +347, 0.6u
 - Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +318, 0.6u
-- Man City v Chelsea — **Jordan Henderson** `player_shots_on_target` Over@0.5 at +430 (BetRivers), bet down to +429, 0.6u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 ### What changed
 
-- **Added:** Arsenal v Bournemouth team_total_home_1_5 under
-- **Added:** Brighton v Everton team_total_home_1_5 under
-- **Added:** Coventry v Aston Villa team_total_away_1_5 under
-- **Added:** Crystal Palace v Man United corners_1x2 home
-- **Added:** Fulham v Brentford corners_1x2 home
-- **Added:** Hull v Tottenham corners_1x2 home
-- **Added:** Liverpool v Leeds team_total_home_1_5 under
-- **Added:** Sunderland v Nott'm Forest corners_1x2 home
+- **Added:** Fulham v Brentford 1x2 away
+- **Dropped:** Fulham v Brentford corners_1x2 home
 
 
 ## Beyond the Premier League
@@ -126,7 +119,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 - Settled: **238** selections, 102 won, 8 returned the stake
 - Staked: 242.31 units
 - Profit: **+0.94 units** (+0.4% on turnover)
-- Still pending: 8
+- Still pending: 9
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -162,4 +155,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47821903806)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47861058688)

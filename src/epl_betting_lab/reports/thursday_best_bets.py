@@ -311,6 +311,12 @@ def _bet_down_to_bar(row: pd.Series) -> float:
         # already passed: at p = 0.58 the card recommended the bet at −130
         # and said "bet down to −108" in the same row. A reader following
         # that instruction would decline a bet the card had just made.
+        #
+        # From 2026-12-07 a best bet on this rule must clear the raised bar
+        # (`ANCHORED_MIN_EDGE`) against its posted price, so that is where
+        # it stops; a lean on it is still read at fair.
+        if str(row.get("section", "")) == "Best bets":
+            return ANCHORED_MIN_EDGE
         return 0.0
     if str(row.get("market_prob_source", "")).strip() == CONSENSUS_ANCHORED:
         # Anchored by the card (models/anchor.py): the bar is the raised one,
@@ -480,6 +486,15 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
     for index, row in df[df["section"] == "Best bets"].iterrows():
         market = str(row.get("market", ""))
         if market in anchor.ALREADY_ANCHORED or str(row.get("selection_rule", "")).strip() == "market_anchored":
+            # Already a blend by its own rule: not blended twice, but held to
+            # the same raised bar against its posted price.
+            edge = _float_value(row, "calibrated_edge")
+            if edge < ANCHORED_MIN_EDGE:
+                _to_lean(
+                    df, index,
+                    f"An edge of {edge:+.1%} on this market's anchored rule, under "
+                    f"the {ANCHORED_MIN_EDGE:.1%} bar every best bet now clears.",
+                )
             continue
         selection = str(row.get("selection", "")).strip().lower()
         p_model = _float_value(row, "calibrated_model_prob")

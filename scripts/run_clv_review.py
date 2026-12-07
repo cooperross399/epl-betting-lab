@@ -21,7 +21,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feed", default=str(PROCESSED_DIR / "price_feed.csv"))
     parser.add_argument("--odds", default=str(PROCESSED_DIR / "historical_market_odds.csv"))
-    parser.add_argument("--bar", type=float, default=0.05)
+    parser.add_argument("--bar", type=float, default=None)
     parser.add_argument("--output", default=str(OUTPUTS_DIR / "clv_review.md"))
     args = parser.parse_args()
     notes: list[str] = []
@@ -39,7 +39,9 @@ def main() -> int:
             notes.append(f"Picks with a fair price at pick time: {int(replay['fair_at_pick'].notna().sum())}.")
             notes.append(f"Picks with a model probability on file: {int(replay['calibrated_model_prob'].notna().sum())}.")
         live = review.live_rules(replay)
-        live_market = review.live_by_market(replay, args.bar)
+        from epl_betting_lab.config import ANCHORED_MIN_EDGE
+
+        live_market = review.live_by_market(replay, ANCHORED_MIN_EDGE if args.bar is None else args.bar)
     except Exception:  # noqa: BLE001 - each part is reported, never fatal
         notes.append("Live replay failed: " + traceback.format_exc(limit=3).replace("\n", " "))
 

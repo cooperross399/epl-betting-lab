@@ -101,14 +101,26 @@ def _consensus(home="Newcastle", away="Everton", market="draw_no_bet", home_pric
 
 
 def test_the_bar_is_raised() -> None:
-    assert ANCHORED_MIN_EDGE > MIN_EDGE
+    # The same number as before, read on a blend that keeps half the model's
+    # disagreement: a pick the old rule staked at exactly the bar is now a lean.
+    assert ANCHORED_MIN_EDGE >= MIN_EDGE
+    at_the_old_bar = _bet(p=anchor.implied(-110) + MIN_EDGE)
+    report = build_thursday_best_bets(pd.DataFrame([at_the_old_bar]), market_odds=_consensus())
+    assert report.iloc[0]["section"] == "Leans"
+
+
+def test_an_anchored_market_needs_the_bar_too() -> None:
+    bet = _bet(market="corners_total_9_5", p=0.53, american=+100, selection="over")
+    bet["selection_rule"] = "market_anchored"
+    report = build_thursday_best_bets(pd.DataFrame([bet]), market_odds=_consensus(market="nothing"))
+    assert report.iloc[0]["section"] == "Leans"
 
 
 def test_a_pick_the_market_disagrees_with_is_pulled_halfway_back() -> None:
-    # Model 62%, a fair market at 50%: the blend is about 56%, so against a
-    # -110 price (52.4%) the edge falls from 9.6 points to about 3.6, under
+    # Model 60%, a fair market at 50%: the blend is about 55%, so against a
+    # -110 price (52.4%) the edge falls from 7.6 points to about 2.6, under
     # the bar. Shown as a lean, unstaked, with the reason.
-    report = build_thursday_best_bets(pd.DataFrame([_bet(p=0.62)]), market_odds=_consensus())
+    report = build_thursday_best_bets(pd.DataFrame([_bet(p=0.60)]), market_odds=_consensus())
     row = report.iloc[0]
     assert row["section"] == "Leans" and row["suggested_units"] == 0
     assert "consensus" in row["qualifies_reason"]

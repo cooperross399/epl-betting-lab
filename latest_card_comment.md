@@ -1,22 +1,47 @@
-## Sunday 06 December, 17:47 UTC — scheduled run
+## Monday 07 December, 12:43 UTC — scheduled run
 
-Selections changed: 1 dropped.
+Selections changed: 8 added.
 
-Provider quota: 4932838 (about 1370 days at the observed burn)
+Provider quota: 4928289 (about 1368 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: team_total_home_0_5)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-_None._
+| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
+|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
+| Sunderland v Nott'm Forest | `corners_1x2` | home | C | -124 | +6.7% | -109 | BetRivers | 1.09 |
+| Fulham v Brentford | `corners_1x2` | home | C | -151 | +6.4% | -134 | BetRivers | 1.34 |
+| Liverpool v Leeds | `team_total_home_1_5` | under | C | +101 | +6.2% | +113 | Bovada | 1.0 |
+| Arsenal v Bournemouth | `team_total_home_1_5` | under | C | +116 | +5.4% | +125 | Bovada | 1.0 |
+| Crystal Palace v Man United | `corners_1x2` | home | C | +119 | +5.3% | +128 | BetRivers | 1.0 |
+| Hull v Tottenham | `corners_1x2` | home | C | +164 | +5.6% | +180 | BetRivers | 1.0 |
+| Brighton v Everton | `team_total_home_1_5` | under | C | +113 | +5.0% | +120 | Bovada | 1.0 |
+| Coventry v Aston Villa | `team_total_away_1_5` | under | C | +108 | +4.2% | +111 | Bovada | 1.0 |
 
 ### Leans
 
 _None._
 
+### Player props
+
+- Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +220 (BetRivers), bet down to +199, 0.6u
+- Fulham v Brentford — **Sander Berge** `player_shots_on_target` Over@0.5 at +350 (BetRivers), bet down to +347, 0.6u
+- Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +318, 0.6u
+- Man City v Chelsea — **Jordan Henderson** `player_shots_on_target` Over@0.5 at +430 (BetRivers), bet down to +429, 0.6u
+
+_Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
+
 ### What changed
 
-- **Dropped:** Newcastle v Sunderland 1x2 home
+- **Added:** Arsenal v Bournemouth team_total_home_1_5 under
+- **Added:** Brighton v Everton team_total_home_1_5 under
+- **Added:** Coventry v Aston Villa team_total_away_1_5 under
+- **Added:** Crystal Palace v Man United corners_1x2 home
+- **Added:** Fulham v Brentford corners_1x2 home
+- **Added:** Hull v Tottenham corners_1x2 home
+- **Added:** Liverpool v Leeds team_total_home_1_5 under
+- **Added:** Sunderland v Nott'm Forest corners_1x2 home
 
 
 ## Beyond the Premier League
@@ -81,9 +106,9 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Liverpool | 2026-12-12 15:00 | 10 goals, 28% of apps | 19 (8) | 1 in 484 | — | not posted |
-| Danny Welbeck | Chelsea | Manchester City | 2026-12-12 17:30 | 13 goals, 27% of apps | 16 (8) | 1 in 155 | — | +230 (Bovada) |
-| Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 13 (8) | 1 in 69 | — | +115 (Bovada) |
+| Harry Wilson | Leeds United | Liverpool | 2026-12-12 15:00 | 10 goals, 28% of apps | 19 (8) | 1 in 484 | — | +330 (Bovada) |
+| Danny Welbeck | Chelsea | Manchester City | 2026-12-12 17:30 | 13 goals, 27% of apps | 16 (8) | 1 in 155 | — | +240 (Bovada) |
+| Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 14 (8) | 1 in 95 | — | +128 (BetRivers) |
 | Junior Kroupi | AFC Bournemouth | Arsenal | 2026-12-13 14:00 | 13 goals, 36% of apps | 8 (8) | 1 in 37 | — | not posted |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
@@ -98,11 +123,10 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 ### How the recommendations have done
 
-- Settled: **236** selections, 101 won, 8 returned the stake
-- Staked: 240.41 units
-- Profit: **+0.54 units** (+0.2% on turnover)
-- Still pending: 0
-- Played, waiting on results data: **2** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
+- Settled: **238** selections, 102 won, 8 returned the stake
+- Staked: 242.31 units
+- Profit: **+0.94 units** (+0.4% on turnover)
+- Still pending: 8
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -116,20 +140,21 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
-- `corners_1x2`: 31 of 50 picks needed, not judged yet.
-- `team_total_home_1_5`: 26 of 50 picks needed, not judged yet.
-- `team_total_away_1_5`: 22 of 50 picks needed, not judged yet.
-- `1x2`: 21 of 50 picks needed, not judged yet.
-- `corners_total_10_5`: 19 of 50 picks needed, not judged yet.
-- `corners_total_9_5`: 19 of 50 picks needed, not judged yet.
-- `draw_no_bet`: 18 of 50 picks needed, not judged yet.
-- `double_chance`: 11 of 50 picks needed, not judged yet.
-- `team_total_away_0_5`: 5 of 50 picks needed, not judged yet.
-- `btts`: 4 of 50 picks needed, not judged yet.
-- `team_total_home_2_5`: 3 of 50 picks needed, not judged yet.
-- `team_total_home_0_5`: 2 of 50 picks needed, not judged yet.
-- `total_2_5`: 2 of 50 picks needed, not judged yet.
-- `team_total_away_2_5`: 1 of 50 picks needed, not judged yet.
+- **All markets together**: **behind the close**, -2.63 points over 184 picks (95% -3.57 to -1.68).
+- `corners_1x2`: 31 of 50 picks needed, running -2.98 points, not judged yet.
+- `team_total_home_1_5`: 26 of 50 picks needed, running -0.84 points, not judged yet.
+- `team_total_away_1_5`: 22 of 50 picks needed, running -2.33 points, not judged yet.
+- `1x2`: 21 of 50 picks needed, running -0.86 points, not judged yet.
+- `corners_total_10_5`: 19 of 50 picks needed, running +0.66 points, not judged yet.
+- `corners_total_9_5`: 19 of 50 picks needed, running +0.09 points, not judged yet.
+- `draw_no_bet`: 18 of 50 picks needed, running -0.39 points, not judged yet.
+- `double_chance`: 11 of 50 picks needed, running -25.32 points, not judged yet.
+- `team_total_away_0_5`: 5 of 50 picks needed, running -2.86 points, not judged yet.
+- `btts`: 4 of 50 picks needed, running -0.77 points, not judged yet.
+- `team_total_home_2_5`: 3 of 50 picks needed, running -2.58 points, not judged yet.
+- `team_total_home_0_5`: 2 of 50 picks needed, running +0.11 points, not judged yet.
+- `total_2_5`: 2 of 50 picks needed, running -1.69 points, not judged yet.
+- `team_total_away_2_5`: 1 of 50 picks needed, running -0.35 points, not judged yet.
 
 ---
 
@@ -137,4 +162,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47680680875)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47821903806)

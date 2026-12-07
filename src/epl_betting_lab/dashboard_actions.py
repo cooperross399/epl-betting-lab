@@ -856,7 +856,16 @@ def run_thursday_best_bets_report(
         [frame for frame in frames if not frame.empty], ignore_index=True
     ) if any(not frame.empty for frame in frames) else pd.DataFrame()
 
-    report = build_thursday_best_bets(candidates)
+    # Cooper, 2026-12-07 ("do all 5"): the per-book prices anchor every best
+    # bet to the market's fair price, and this run's live CLV detail (written
+    # earlier in the same refresh) sets aside a market behind the close.
+    from epl_betting_lab.reports.clv_gate import DETAIL_FILENAME
+
+    report = build_thursday_best_bets(
+        candidates,
+        market_odds=market_odds,
+        clv_detail_path=output_dir / DETAIL_FILENAME,
+    )
     return save_thursday_best_bets(
         report,
         output_dir,

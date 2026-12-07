@@ -76,6 +76,7 @@ def main() -> int:
     parser.add_argument("--outputs", default=str(OUTPUTS_DIR))
     parser.add_argument("--hours", type=float, default=3.0)
     parser.add_argument("--wait-for-next-kickoff", action="store_true")
+    parser.add_argument("--feed", default="", help="Price feed CSV (default data/processed/price_feed.csv).")
     args = parser.parse_args()
     outputs = Path(args.outputs)
     props = [p for p in _json(outputs / PROPS_CARD_JSON).get("picks") or [] if isinstance(p, dict)]
@@ -94,7 +95,14 @@ def main() -> int:
         print(f"Next pick kicks off {kickoff:%a %H:%M} UTC; checking at {check_at(kickoff):%H:%M}.")
         if pause > 0:
             time.sleep(pause)
-    check = build_lineup_check(props, team_picks, now=datetime.now(timezone.utc), hours=args.hours)
+    # The Closing Snapshot's prices, read after the lineups (reports/lineup_check.reprice).
+    from epl_betting_lab.config import PROCESSED_DIR
+    from epl_betting_lab.reports.price_feed import load_feed
+
+    feed = load_feed(Path(args.feed) if args.feed else PROCESSED_DIR / "price_feed.csv")
+    check = build_lineup_check(
+        props, team_picks, now=datetime.now(timezone.utc), hours=args.hours, feed=feed
+    )
     save_lineup_check(check, outputs)
     _say("checked", "true" if (check.props or check.team_picks) else "false")
     print(render(check))

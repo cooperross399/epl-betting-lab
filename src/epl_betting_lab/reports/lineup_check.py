@@ -120,11 +120,19 @@ class LineupCheck:
         return [p for p in self.props if p["state"] in (BENCH, NOT_IN_SQUAD)]
 
     @property
+    def withdrawn_team_picks(self) -> list[dict[str, Any]]:
+        """Team picks the closing price, read after the lineups, moved under the bar."""
+        return [t for t in self.team_picks if t.get("repriced_withdrawn")]
+
+    @property
     def rotated(self) -> list[dict[str, Any]]:
         return [t for t in self.team_picks if (t.get("changes") or 0) >= ROTATION_FLAG]
 
     def to_json(self) -> dict[str, Any]:
-        return {**asdict(self), "withdrawn": self.withdrawn, "rotated": self.rotated}
+        return {
+            **asdict(self), "withdrawn": self.withdrawn, "rotated": self.rotated,
+            "withdrawn_team_picks": self.withdrawn_team_picks,
+        }
 
 
 def _kickoff(value: object) -> datetime | None:
@@ -176,6 +184,71 @@ def _previous_lineup(team: str, before: datetime, fetch: Requester) -> Lineup | 
     return None
 
 
+def reprice(pick: Mapping[str, Any], feed: Any, now: datetime) -> dict[str, Any]:
+    """The pick re-read against the latest price before kick-off.
+
+    Cooper, 2026-12-07 ("do all 5"): reprice after the confirmed lineups. The
+    books move on a team sheet within minutes, so the Closing Snapshot that
+    triggers this check carries the lineups in its prices; no extra credit is
+    spent. The model's own probability is recovered from the anchored blend
+    the card published (`models.anchor.unblend`), blended again with the
+    fresh consensus, and read against the best bettable price on offer now.
+    Under the bar, the pick is withdrawn: do not bet it at today's price.
+    """
+    from epl_betting_lab.config import ANCHORED_MIN_EDGE
+    from epl_betting_lab.models import anchor
+    from epl_betting_lab.books import is_bettable
+
+    out: dict[str, Any] = {"repriced_edge": None, "repriced_fair": None,
+                           "repriced_price": None, "repriced_withdrawn": False}
+    p_card = pick.get("calibrated_model_prob")
+    if feed is None or getattr(feed, "empty", True) or p_card in (None, ""):
+        return out
+    import pandas as pd
+
+    home = normalize_team_name(pick.get("home_team"))
+    away = normalize_team_name(pick.get("away_team"))
+    market = str(pick.get("market", ""))
+    selection = str(pick.get("selection", "")).strip().lower()
+    kickoff = _kickoff(pick.get("kickoff_time")) or now
+    frame = feed[feed["market"].astype(str) == market].copy()
+    if frame.empty:
+        return out
+    frame = frame[
+        (frame["home_team"].map(normalize_team_name) == home)
+        & (frame["away_team"].map(normalize_team_name) == away)
+    ]
+    frame["observed"] = pd.to_datetime(frame["observed_at"], errors="coerce", utc=True)
+    frame = frame[frame["observed"] < pd.Timestamp(kickoff)]
+    if frame.empty:
+        return out
+    latest = frame[frame["observed"] == frame["observed"].max()]
+    shares = anchor.fair_shares(latest, market)
+    fair = shares.get(selection)
+    mine = latest[
+        (latest["selection"].astype(str).str.strip().str.lower() == selection)
+        & latest["book"].map(is_bettable)
+    ]
+    prices = [a for a in mine["american_odds"] if anchor.implied(a) is not None]
+    if fair is None or not prices:
+        return out
+    best = min(prices, key=anchor.implied)
+    p_model = float(p_card)
+    if market in anchor.ALREADY_ANCHORED:
+        p = p_model
+    else:
+        old_fair = pick.get("market_prob")
+        if old_fair not in (None, "") and "anchored" in str(pick.get("market_prob_source", "")):
+            p_model = anchor.unblend(p_model, float(old_fair))
+        p = anchor.blend(p_model, fair)
+    edge = p - float(anchor.implied(best))
+    out.update({
+        "repriced_edge": round(edge, 4), "repriced_fair": round(fair, 4),
+        "repriced_price": best, "repriced_withdrawn": edge < ANCHORED_MIN_EDGE,
+    })
+    return out
+
+
 def build_lineup_check(
     props: Sequence[Mapping[str, Any]],
     team_picks: Sequence[Mapping[str, Any]],
@@ -183,6 +256,7 @@ def build_lineup_check(
     now: datetime,
     hours: float = 3.0,
     fetch: Requester = default_requester,
+    feed: Any = None,
 ) -> LineupCheck:
     check = LineupCheck(checked_at=now.isoformat(timespec="minutes"))
     due_props, due_teams = _due(props, now, hours), _due(team_picks, now, hours)
@@ -234,6 +308,7 @@ def build_lineup_check(
                     worst = (team, count)
             if worst:
                 row["rotated_team"], row["changes"] = worst
+            row.update(reprice(pick, feed, now))
             check.team_picks.append(row)
     except EspnResultsError as exc:
         check.error = str(exc)
@@ -259,6 +334,15 @@ def render(check: LineupCheck) -> str:
         lines += [f"{len(starting)} prop(s) confirmed: the player starts.", ""]
     if waiting:
         lines += [f"{len(waiting)} prop(s) not checked: lineups not out yet.", ""]
+    if check.withdrawn_team_picks:
+        lines += ["**Do not bet these team picks: repriced after the lineups, they no longer clear the bar.**", ""]
+        lines += [
+            f"- {t['home_team']} v {t['away_team']}, {t['market']} {t['selection']}: "
+            f"the market now says {t['repriced_fair']:.1%} fair, best price "
+            f"{int(t['repriced_price']):+d}, edge {t['repriced_edge']:+.1%}"
+            for t in check.withdrawn_team_picks
+        ]
+        lines.append("")
     if check.rotated:
         lines += ["**Check these team picks: heavy rotation.**", ""]
         lines += [

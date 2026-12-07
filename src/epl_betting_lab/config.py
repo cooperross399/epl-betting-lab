@@ -149,4 +149,10 @@ MAX_DEFAULT_JUICE = -160
 #: three of four seasons, so this does not balance on the exact number.
 MAX_DEFAULT_PRICE = 600
 MIN_EDGE = 0.035
+#: The bar a best bet must clear on its ANCHORED probability (models/anchor.py)
+#: against the posted price (Cooper, 2026-12-07: "do all 5"). Raised above
+#: MIN_EDGE so a pick has to pay for the vig and the closing-line drag the
+#: live record measured (-2.63 points over 184 picks on 2026-12-06). The value
+#: and the evidence behind it are in data/outputs/clv_review.md.
+ANCHORED_MIN_EDGE = 0.05
 BANKROLL_UNIT_DOLLARS = 25.0

@@ -107,7 +107,12 @@ def anchored_keep(frame: pd.DataFrame, bar: float) -> pd.Series:
             continue
         fair = row.get("fair_at_pick")
         fair = None if fair is None or pd.isna(fair) else float(fair)
-        _, edge = anchor.anchored_edge(str(row["market"]), float(p), fair, row.get("opening_american_odds"))
+        if "anchored" in str(row.get("market_prob_source") or ""):
+            # Published already blended (from 2026-12-07): not blended twice.
+            price = anchor.implied(row.get("opening_american_odds"))
+            edge = None if price is None else float(p) - price
+        else:
+            _, edge = anchor.anchored_edge(str(row["market"]), float(p), fair, row.get("opening_american_odds"))
         kept.append(edge is not None and edge >= bar)
     return pd.Series(kept, index=frame.index, dtype=bool)
 

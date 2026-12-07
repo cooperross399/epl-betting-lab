@@ -69,6 +69,11 @@ def blend(p_model: float, p_fair: float, weight: float = ANCHOR_WEIGHT) -> float
     return _sigmoid(weight * _logit(p_model) + (1 - weight) * _logit(p_fair))
 
 
+def unblend(p_anchored: float, p_fair: float, weight: float = ANCHOR_WEIGHT) -> float:
+    """The model's own probability, recovered from a blend and its fair price."""
+    return _sigmoid((_logit(p_anchored) - (1 - weight) * _logit(p_fair)) / weight)
+
+
 def fair_shares(rows: pd.DataFrame, market: str) -> dict[str, float]:
     """Selection -> de-vigged share, from every bettable book's price.
 

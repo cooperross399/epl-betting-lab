@@ -200,6 +200,7 @@ def build_live_clv(
             # can be replayed on the card's own picks (reports/clv_review).
             "calibrated_model_prob": pick.get("calibrated_model_prob"),
             "calibrated_edge": pick.get("calibrated_edge"),
+            "market_prob_source": pick.get("market_prob_source") or "",
             "opening_american_odds": pick.get("american_odds"),
             "opening_implied": _implied(pick.get("american_odds")),
             "first_seen": pick.get("first_seen"),

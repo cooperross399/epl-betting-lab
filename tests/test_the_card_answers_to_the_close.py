@@ -38,3 +38,168 @@ def test_a_double_chance_close_is_de_vigged_to_two_not_one() -> None:
     # Taken at the close's own price, the consensus CLV is about half the
     # book's margin, a point or two, never -25.
     assert -4.0 < row.clv_points_consensus < 0.0
+
+
+# --- 1. the CLV gate ----------------------------------------------------------
+
+from pathlib import Path  # noqa: E402
+
+from epl_betting_lab.config import ANCHORED_MIN_EDGE, MIN_EDGE  # noqa: E402
+from epl_betting_lab.models import anchor  # noqa: E402
+from epl_betting_lab.reports.clv_gate import GATE_MIN_PICKS, markets_behind  # noqa: E402
+from epl_betting_lab.reports.thursday_best_bets import LEAN_TIER, build_thursday_best_bets  # noqa: E402
+
+
+def _detail(tmp_path: Path, market: str, clv: list[float]) -> Path:
+    path = tmp_path / "live_clv_bets.csv"
+    pd.DataFrame({"market": market, "state": CAPTURED, "clv_points_consensus": clv}).to_csv(path, index=False)
+    return path
+
+
+def _bet(market="draw_no_bet", p=0.62, american=-110, home="Newcastle", away="Everton", selection="home"):
+    edge = p - anchor.implied(american)
+    return {
+        "home_team": home, "away_team": away, "market": market, "selection": selection,
+        "status": "BETTABLE", "american_odds": american, "raw_model_prob": p,
+        "calibrated_model_prob": p, "model_prob": p, "raw_edge": edge,
+        "calibrated_edge": edge, "edge": edge, "fair_american": -150, "book": "FanDuel",
+    }
+
+
+def test_a_market_behind_the_close_is_set_aside(tmp_path: Path) -> None:
+    path = _detail(tmp_path, "corners_1x2", [-3.0, -2.0] * (GATE_MIN_PICKS // 2))
+    report = build_thursday_best_bets(
+        pd.DataFrame([_bet("corners_1x2"), _bet(home="Chelsea", away="Fulham")]),
+        clv_detail_path=path,
+    )
+    corners = report[report["market"] == "corners_1x2"].iloc[0]
+    assert corners["section"] == "Leans" and corners["confidence_tier"] == LEAN_TIER
+    assert corners["suggested_units"] == 0
+    assert "behind the close" in corners["qualifies_reason"]
+    assert report[report["market"] == "draw_no_bet"].iloc[0]["section"] == "Best bets"
+
+
+def test_the_gate_needs_its_floor_and_a_whole_interval_below_zero() -> None:
+    few = pd.DataFrame({"market": "btts", "state": CAPTURED,
+                        "clv_points_consensus": [-3.0] * (GATE_MIN_PICKS - 1)})
+    assert markets_behind(few) == {}
+    noisy = pd.DataFrame({"market": "btts", "state": CAPTURED,
+                          "clv_points_consensus": [4.0, -6.0] * GATE_MIN_PICKS})
+    assert markets_behind(noisy) == {}
+
+
+# --- 2 and 3. the anchor and the bar -----------------------------------------
+
+
+def _consensus(home="Newcastle", away="Everton", market="draw_no_bet", home_price=-110, away_price=-110):
+    return pd.DataFrame([
+        {"home_team": home, "away_team": away, "market": market, "selection": "home",
+         "american_odds": home_price, "book": "DraftKings"},
+        {"home_team": home, "away_team": away, "market": market, "selection": "away",
+         "american_odds": away_price, "book": "DraftKings"},
+    ])
+
+
+def test_the_bar_is_raised() -> None:
+    assert ANCHORED_MIN_EDGE > MIN_EDGE
+
+
+def test_a_pick_the_market_disagrees_with_is_pulled_halfway_back() -> None:
+    # Model 62%, a fair market at 50%: the blend is about 56%, so against a
+    # -110 price (52.4%) the edge falls from 9.6 points to about 3.6, under
+    # the bar. Shown as a lean, unstaked, with the reason.
+    report = build_thursday_best_bets(pd.DataFrame([_bet(p=0.62)]), market_odds=_consensus())
+    row = report.iloc[0]
+    assert row["section"] == "Leans" and row["suggested_units"] == 0
+    assert "consensus" in row["qualifies_reason"]
+
+
+def test_a_pick_that_still_clears_the_bar_on_the_blend_is_staked_at_the_blend() -> None:
+    # A soft price: the market's fair is 58% while one book offers +100.
+    report = build_thursday_best_bets(
+        pd.DataFrame([_bet(p=0.66, american=+100)]),
+        market_odds=_consensus(home_price=-150, away_price=+130),
+    )
+    row = report.iloc[0]
+    assert row["section"] == "Best bets"
+    p = anchor.blend(0.66, anchor.fair_shares(_consensus(home_price=-150, away_price=+130), "draw_no_bet")["home"])
+    assert row["calibrated_model_prob"] == pytest.approx(p, abs=1e-4)
+    assert row["calibrated_edge"] == pytest.approx(p - 0.5, abs=1e-4)
+    assert row["calibrated_edge"] >= ANCHORED_MIN_EDGE
+
+
+def test_a_pick_with_no_fair_price_is_not_staked() -> None:
+    report = build_thursday_best_bets(
+        pd.DataFrame([_bet(p=0.70)]), market_odds=_consensus(home="Arsenal", away="Leeds"),
+    )
+    row = report.iloc[0]
+    assert row["section"] == "Leans"
+    assert "no fair price" in row["qualifies_reason"]
+
+
+def test_an_already_anchored_market_is_not_blended_twice() -> None:
+    bet = _bet(market="total_2_5", p=0.60, american=+100, selection="over")
+    bet["selection_rule"] = "market_anchored"
+    report = build_thursday_best_bets(pd.DataFrame([bet]), market_odds=_consensus(market="nothing"))
+    row = report.iloc[0]
+    assert row["section"] == "Best bets"
+    assert row["calibrated_model_prob"] == pytest.approx(0.60)
+
+
+def test_double_chance_shares_sum_to_two() -> None:
+    rows = pd.DataFrame([
+        {"selection": s, "american_odds": a, "book": "FanDuel"}
+        for s, a in (("home_or_draw", -380), ("draw_or_away", -105), ("home_or_away", -300))
+    ])
+    assert sum(anchor.fair_shares(rows, "double_chance").values()) == pytest.approx(2.0)
+
+
+# --- 5. repriced after the lineups --------------------------------------------
+
+from datetime import datetime, timezone  # noqa: E402
+
+from epl_betting_lab.reports import lineup_check  # noqa: E402
+
+from tests.test_picks_checked_against_lineups import NOW as LINEUP_NOW, TEAM_PICK, _fetch  # noqa: E402
+
+
+def _closing_feed(home: int, draw: int, away: int) -> pd.DataFrame:
+    return pd.DataFrame([
+        {"observed_at": "2026-10-31T12:10:00+00:00", "provider_event_id": "e1", "date": "2026-10-31",
+         "home_team": "Chelsea", "away_team": "Man United", "market": "1x2", "selection": s,
+         "book": "DraftKings", "american_odds": a}
+        for s, a in (("home", home), ("draw", draw), ("away", away))
+    ])
+
+
+def _anchored_pick() -> dict:
+    return {**TEAM_PICK, "calibrated_model_prob": 0.55, "market_prob": 0.50,
+            "market_prob_source": "consensus of the bettable books (anchored)",
+            "american_odds": 110}
+
+
+def test_a_pick_the_lineups_moved_under_the_bar_is_withdrawn() -> None:
+    check = lineup_check.build_lineup_check(
+        [], [_anchored_pick()], now=LINEUP_NOW, fetch=_fetch,
+        feed=_closing_feed(-150, 260, 400),
+    )
+    row = check.team_picks[0]
+    assert row["repriced_edge"] is not None and row["repriced_edge"] < ANCHORED_MIN_EDGE
+    assert check.withdrawn_team_picks == [row]
+    assert "Do not bet" in lineup_check.render(check)
+
+
+def test_a_pick_the_market_did_not_move_keeps_its_stake() -> None:
+    check = lineup_check.build_lineup_check(
+        [], [_anchored_pick()], now=LINEUP_NOW, fetch=_fetch,
+        feed=_closing_feed(120, 230, 260),
+    )
+    row = check.team_picks[0]
+    assert row["repriced_edge"] >= ANCHORED_MIN_EDGE
+    assert check.withdrawn_team_picks == []
+
+
+def test_no_closing_price_means_no_repricing() -> None:
+    check = lineup_check.build_lineup_check([], [_anchored_pick()], now=LINEUP_NOW, fetch=_fetch)
+    assert check.team_picks[0]["repriced_edge"] is None
+    assert check.withdrawn_team_picks == []

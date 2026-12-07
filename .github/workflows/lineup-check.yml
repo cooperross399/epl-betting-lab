@@ -98,6 +98,30 @@ jobs:
             echo "::warning::No recent Matchday Refresh carried reports; nothing to check."
           fi
 
+      - name: Restore the price feed
+        # The Closing Snapshot that triggered this check has just saved the
+        # prices the books posted after the team sheets; the check reprices
+        # each team pick against them (reports/lineup_check.reprice). Read
+        # only; no credit is spent. A scheduled run waits for its kick-off
+        # inside the next step, so it reprices against the last snapshot saved
+        # before that wait; the runs after a Closing Snapshot read the fresh one.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPL_PRICE_FEED_TOKEN: ${{ secrets.EPL_PRICE_FEED_TOKEN }}
+        run: |
+          set -u
+          . scripts/price_feed_remote.sh
+          mkdir -p data/processed
+          if feed_fetch; then
+            TMP=$(mktemp)
+            if python scripts/price_feed_branch.py show refs/price-feed-tip price_feed.csv > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
+              mv "$TMP" data/processed/price_feed.csv
+            else
+              rm -f "$TMP"
+            fi
+          fi
+
       - name: Check the picks against the lineups
         id: check
         env:

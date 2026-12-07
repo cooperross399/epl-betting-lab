@@ -431,10 +431,11 @@ Use the repo, the reports, and GitHub.
      bought derived prices no bar of 3.5%+ fires (those prices ARE the
      consensus), so there is no return evidence for the bar, and none of
      this is an edge.
-  4. **Regions are a repository variable**, `EPL_ODDS_REGIONS` (default
-     `us`), read by Matchday Refresh and the Closing Snapshot. Widening it
-     costs credits and a new book stakes only once it is on
-     `BETTABLE_BOOKS`: both Cooper's call.
+  4. **The card shops the us2 books too** (Cooper chose it on a decision
+     card the same day): Matchday Refresh and the Closing Snapshot fetch
+     `us,us2` unless the repository variable `EPL_ODDS_REGIONS` says
+     otherwise, and `books.US2_BOOKS` are on `BETTABLE_BOOKS`. Roughly
+     doubles the price fetch's credits.
   5. **The Lineup Check reprices each team pick** against the Closing
      Snapshot's prices (posted after the team sheets; read from the private
      feed, no credits): the model is recovered from the published blend,

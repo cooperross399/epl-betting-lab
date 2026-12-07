@@ -406,6 +406,17 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-07 (72-hour upgrade): the card judges itself by the close, not
+  only market by market.** The 2026-12-06 card held 184 picks with a closing
+  consensus across fourteen markets and printed fourteen "N of 50 picks
+  needed, not judged yet" lines: no market had 50 alone (`corners_1x2` the
+  most, 31), so the one reading the record could already give, all markets
+  pooled, was never computed. `live_clv.market_verdicts` now leads with an
+  "all markets together" row judged by the same rule (whole 95% interval on
+  one side of zero), and a market under 50 shows its running mean, labelled
+  not judged. No model, bar, stake or market moved; a pooled reading behind
+  the close is evidence for Cooper, not a cut.
+  `tests/test_the_whole_card_is_judged_by_the_close.py`.
 - **2026-12-04 (72-hour upgrade): a refused price-feed token turns the run
   red and says why.** From the 2026-12-01 20:07 UTC Matchday Refresh the
   private `epl-price-feed` repository refused `EPL_PRICE_FEED_TOKEN` (expired

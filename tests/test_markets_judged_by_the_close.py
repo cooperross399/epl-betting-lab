@@ -35,7 +35,7 @@ def _frame(market: str, clv: list[float]) -> pd.DataFrame:
 
 
 def _verdict(clv: list[float], market: str = "corners_total_9_5") -> dict:
-    (row,) = market_verdicts(_frame(market, clv))
+    (_pooled, row) = market_verdicts(_frame(market, clv))
     return row
 
 
@@ -66,7 +66,7 @@ def test_only_captured_consensus_readings_count() -> None:
         pd.DataFrame({"market": ["btts"] * 30, "state": [live_clv.NOT_PLAYED] * 30,
                       "clv_points_best": [None] * 30, "clv_points_consensus": [None] * 30}),
     ], ignore_index=True)
-    (row,) = market_verdicts(frame)
+    (_pooled, row) = market_verdicts(frame)
     assert row["picks"] == 50
 
 

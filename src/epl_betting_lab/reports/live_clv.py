@@ -271,37 +271,55 @@ NO_SIGNAL = "no signal yet"
 TOO_FEW = "too few to judge"
 
 
+#: The pooled row's name: every market's captured picks judged together.
+ALL_MARKETS = "all markets together"
+
+
+def _judge(values: pd.Series) -> dict[str, Any]:
+    """Mean consensus CLV, its 95% interval and the reading, by one rule."""
+    row: dict[str, Any] = {"picks": int(len(values))}
+    if len(values) < MIN_PICKS_FOR_VERDICT:
+        row["verdict"] = TOO_FEW
+        if len(values):
+            row["clv_mean"] = round(float(values.mean()), 3)
+        return row
+    mean = float(values.mean())
+    half = 1.96 * float(values.std(ddof=1)) / len(values) ** 0.5
+    row.update({
+        "clv_mean": round(mean, 3),
+        "clv_low": round(mean - half, 3),
+        "clv_high": round(mean + half, 3),
+    })
+    row["verdict"] = BEHIND if mean + half < 0 else AHEAD if mean - half > 0 else NO_SIGNAL
+    return row
+
+
 def market_verdicts(frame: pd.DataFrame) -> list[dict[str, Any]]:
-    """Per market: mean consensus CLV, its 95% interval, and what it says.
+    """Per market, and for all markets together: mean consensus CLV and its reading.
 
     Consensus CLV, the stricter measure, on captured picks only. A market is
     behind (or ahead of) the close only when the whole interval is below (or
-    above) zero; under `MIN_PICKS_FOR_VERDICT` it is not judged at all.
-    Cutting or raising a market stays Cooper's call.
+    above) zero; under `MIN_PICKS_FOR_VERDICT` it is not judged, and carries
+    only its running mean. The pooled row comes first: fourteen markets each
+    short of fifty can hold far more than fifty picks between them, and the
+    card as a whole is the question the record is asking. Cutting or raising
+    a market stays Cooper's call.
     """
     if frame.empty or "clv_points_consensus" not in frame.columns:
         return []
+    captured = frame[frame["state"] == CAPTURED].copy()
+    captured["clv_points_consensus"] = pd.to_numeric(
+        captured["clv_points_consensus"], errors="coerce"
+    )
+    captured = captured.dropna(subset=["clv_points_consensus"])
     out = []
     for market, group in frame.groupby("market"):
-        values = pd.to_numeric(
-            group.loc[group["state"] == CAPTURED, "clv_points_consensus"], errors="coerce"
-        ).dropna()
-        row: dict[str, Any] = {"market": str(market), "picks": int(len(values))}
-        if len(values) < MIN_PICKS_FOR_VERDICT:
-            row["verdict"] = TOO_FEW
-        else:
-            mean = float(values.mean())
-            half = 1.96 * float(values.std(ddof=1)) / len(values) ** 0.5
-            row.update({
-                "clv_mean": round(mean, 3),
-                "clv_low": round(mean - half, 3),
-                "clv_high": round(mean + half, 3),
-            })
-            row["verdict"] = (
-                BEHIND if mean + half < 0 else AHEAD if mean - half > 0 else NO_SIGNAL
-            )
-        out.append(row)
-    return sorted(out, key=lambda r: (-r["picks"], r["market"]))
+        values = captured.loc[captured["market"] == market, "clv_points_consensus"]
+        out.append({"market": str(market), **_judge(values)})
+    out = sorted(out, key=lambda r: (-r["picks"], r["market"]))
+    if out:
+        out.insert(0, {"market": ALL_MARKETS, **_judge(captured["clv_points_consensus"])})
+    return out
 
 
 def render_verdicts(verdicts: Sequence[Mapping[str, Any]]) -> list[str]:
@@ -317,15 +335,28 @@ def render_verdicts(verdicts: Sequence[Mapping[str, Any]]) -> list[str]:
         "",
     ]
     for row in verdicts:
-        name = f"`{row['market']}`"
+        pooled = row["market"] == ALL_MARKETS
+        name = "**All markets together**" if pooled else f"`{row['market']}`"
         if row["verdict"] == TOO_FEW:
-            lines.append(f"- {name}: {row['picks']} of {MIN_PICKS_FOR_VERDICT} picks needed, not judged yet.")
+            running = (
+                f", running {row['clv_mean']:+.2f} points" if row.get("clv_mean") is not None else ""
+            )
+            lines.append(
+                f"- {name}: {row['picks']} of {MIN_PICKS_FOR_VERDICT} picks needed"
+                f"{running}, not judged yet."
+            )
             continue
         figures = (
             f"{row['clv_mean']:+.2f} points over {row['picks']} picks "
             f"(95% {row['clv_low']:+.2f} to {row['clv_high']:+.2f})"
         )
-        if row["verdict"] == BEHIND:
+        if pooled:
+            reading = {
+                BEHIND: "**behind the close**",
+                AHEAD: "**ahead of the close**",
+            }.get(row["verdict"], "no signal yet")
+            lines.append(f"- {name}: {reading}, {figures}.")
+        elif row["verdict"] == BEHIND:
             lines.append(f"- {name}: **behind the close**, {figures}. A candidate to cut.")
         elif row["verdict"] == AHEAD:
             lines.append(f"- {name}: **ahead of the close**, {figures}. May earn more than the floor stake.")

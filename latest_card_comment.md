@@ -1,23 +1,14 @@
-## Monday 07 December, 16:05 UTC — scheduled run
+## Monday 07 December, 22:46 UTC — scheduled run
 
-Selections changed: 1 added, 1 dropped.
+Selections changed: 8 dropped.
 
-Provider quota: 4927097 (about 1368 days at the observed burn)
+Provider quota: 4924789 (about 1367 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
-|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Sunderland v Nott'm Forest | `corners_1x2` | home | C | -124 | +6.7% | -109 | BetRivers | 1.09 |
-| Liverpool v Leeds | `team_total_home_1_5` | under | C | +101 | +6.2% | +113 | Bovada | 1.0 |
-| Arsenal v Bournemouth | `team_total_home_1_5` | under | C | +116 | +5.4% | +125 | Bovada | 1.0 |
-| Crystal Palace v Man United | `corners_1x2` | home | C | +119 | +5.3% | +128 | BetRivers | 1.0 |
-| Hull v Tottenham | `corners_1x2` | home | C | +164 | +5.6% | +180 | BetRivers | 1.0 |
-| Brighton v Everton | `team_total_home_1_5` | under | C | +113 | +5.0% | +120 | Bovada | 1.0 |
-| Fulham v Brentford | `1x2` | away | C | +134 | +4.8% | +142 | BetOnline.ag | 1.0 |
-| Coventry v Aston Villa | `team_total_away_1_5` | under | C | +108 | +4.5% | +113 | Bovada | 1.0 |
+_None._
 
 ### Leans
 
@@ -33,8 +24,14 @@ _Props are staked on the same ladder as every other pick (1u, or to win 1u on a 
 
 ### What changed
 
-- **Added:** Fulham v Brentford 1x2 away
-- **Dropped:** Fulham v Brentford corners_1x2 home
+- **Dropped:** Arsenal v Bournemouth team_total_home_1_5 under
+- **Dropped:** Brighton v Everton team_total_home_1_5 under
+- **Dropped:** Coventry v Aston Villa team_total_away_1_5 under
+- **Dropped:** Crystal Palace v Man United corners_1x2 home
+- **Dropped:** Fulham v Brentford 1x2 away
+- **Dropped:** Hull v Tottenham corners_1x2 home
+- **Dropped:** Liverpool v Leeds team_total_home_1_5 under
+- **Dropped:** Sunderland v Nott'm Forest corners_1x2 home
 
 
 ## Beyond the Premier League
@@ -47,9 +44,9 @@ National teams, on a pool that shares no information with the club ratings — a
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Slovenia v Wales | `draw_no_bet` | home | -127 | +5.3% | -118 | BetMGM | 1.18 |
-| Republic of Ireland v Croatia | `double_chance` | home_or_draw | -130 | +4.7% | -124 | BetRivers | 1.24 |
-| Republic of Ireland v Croatia | `draw_no_bet` | home | +187 | +4.5% | +195 | BetMGM | 1.0 |
+| Republic of Ireland v Croatia | `draw_no_bet` | home | +165 | +6.8% | +190 | BetMGM | 1.0 |
+| Republic of Ireland v Croatia | `double_chance` | home_or_draw | -130 | +5.5% | -120 | BetRivers | 1.2 |
+| Slovenia v Wales | `draw_no_bet` | home | -127 | +4.9% | -120 | BetMGM | 1.2 |
 
 - 156 fixture(s) dropped as already kicked off: Albania v Belarus, Albania v Finland, Albania v San Marino, Andorra v Gibraltar, Andorra v Malta, Armenia v Cyprus, and 150 more.
 - `btts` is not bet here: the model sits about 8 points below the market on the goals level for every fixture, so a selection in that market would be the gap rather than the fixture.
@@ -63,14 +60,14 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Stuttgart v Lille | `corners_1x2` | away | +188 | +7.0% | +220 | BetRivers | 0.6 |
-| Stuttgart v Lille | `btts` | no | +151 | +6.6% | +165 | DraftKings | 1.0 |
-| Liverpool v Porto | `total_2_5` | under | +131 | +6.2% | +170 | BetRivers | 1.0 |
-| Stuttgart v Lille | `draw_no_bet` | away | +215 | +5.8% | +240 | FanDuel | 0.6 |
+| Liverpool v Porto | `total_2_5` | under | +131 | +6.3% | +170 | BetRivers | 1.0 |
+| Stuttgart v Lille | `corners_1x2` | away | +229 | +6.2% | +260 | FanDuel | 0.6 |
+| Stuttgart v Lille | `draw_no_bet` | away | +179 | +6.0% | +200 | DraftKings | 0.6 |
+| Man United v RB Leipzig | `double_chance` | draw_or_away | -127 | +5.9% | -115 | BetRivers | 1.15 |
 
 - 72 fixture(s) dropped as already kicked off: AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, Arsenal v Lille, Aston Villa v Fenerbahce, and 66 more.
 - 6 fixture(s) left out because a club has no rating in the pool: Bayern Munich v Slavia Praha, LASK v Fenerbahce, Lens v Bodø/Glimt, Viking FK v Feyenoord, Villarreal v Sabah FK, ŠK Slovan Bratislava v Shakhtar Donetsk.
-- 16 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
+- 21 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
 
 ### UEFA Europa League
 
@@ -79,7 +76,7 @@ Same European ratings as the Champions League, and **thinner in both directions*
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Benfica v OFI Crete | `double_chance` | draw_or_away | +489 | +3.8% | +500 | FanDuel | 0.6 |
-| Benfica v OFI Crete | `total_2_5` | under | +260 | +2.8% | +300 | FanDuel | 0.6 |
+| Benfica v OFI Crete | `total_2_5` | under | +261 | +2.7% | +300 | FanDuel | 0.6 |
 | Lyon v St. Gilloise | `total_2_5` | under | +101 | +1.7% | +108 | BetRivers | 1.0 |
 
 - 89 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, Anderlecht v Lyon, Anderlecht v Salzburg, and 83 more.
@@ -133,7 +130,7 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
-- **All markets together**: **behind the close**, -2.63 points over 184 picks (95% -3.57 to -1.68).
+- **All markets together**: **behind the close**, -1.17 points over 184 picks (95% -1.61 to -0.73).
 - `corners_1x2`: 31 of 50 picks needed, running -2.98 points, not judged yet.
 - `team_total_home_1_5`: 26 of 50 picks needed, running -0.84 points, not judged yet.
 - `team_total_away_1_5`: 22 of 50 picks needed, running -2.33 points, not judged yet.
@@ -141,7 +138,7 @@ Consensus CLV on each market's picks, judged once it has 50 with a closing price
 - `corners_total_10_5`: 19 of 50 picks needed, running +0.66 points, not judged yet.
 - `corners_total_9_5`: 19 of 50 picks needed, running +0.09 points, not judged yet.
 - `draw_no_bet`: 18 of 50 picks needed, running -0.39 points, not judged yet.
-- `double_chance`: 11 of 50 picks needed, running -25.32 points, not judged yet.
+- `double_chance`: 11 of 50 picks needed, running -1.02 points, not judged yet.
 - `team_total_away_0_5`: 5 of 50 picks needed, running -2.86 points, not judged yet.
 - `btts`: 4 of 50 picks needed, running -0.77 points, not judged yet.
 - `team_total_home_2_5`: 3 of 50 picks needed, running -2.58 points, not judged yet.
@@ -155,4 +152,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47861058688)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/47936628742)

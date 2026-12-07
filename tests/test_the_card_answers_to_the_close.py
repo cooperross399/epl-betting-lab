@@ -22,7 +22,37 @@ import pytest
 
 from epl_betting_lab.reports.live_clv import CAPTURED, build_live_clv
 
-from tests.test_price_feed_and_live_clv import NOW, _card, _feed
+from epl_betting_lab.reports.price_feed import snapshot_rows
+
+# Helpers copied from tests/test_price_feed_and_live_clv.py: the suite runs
+# under PYTHONSAFEPATH, so one test module cannot import another.
+NOTES = "the_odds_api event 1a2b3c4d; bookmaker betmgm; fetched 2026-08-17T16:39:44-04:00"
+NOW = pd.Timestamp("2026-09-06T00:00:00Z")
+
+
+def _staged(rows):
+    return pd.DataFrame(
+        [{"date": "2026-09-05", "home_team": "H", "away_team": "A", "market": m,
+          "selection": s, "american_odds": o, "book": b, "notes": NOTES}
+         for m, s, o, b in rows]
+    )
+
+
+def _feed(rows, when="2026-09-05T13:40:00+00:00"):
+    return snapshot_rows(_staged(rows), {"generated_at": when, "provider_name": "the_odds_api"})
+
+
+def _card(market="btts", selection="yes", odds=-110, kickoff="2026-09-05T14:00:00+00:00",
+          event="1a2b3c4d", generated="2026-09-05T08:00:00+00:00"):
+    return {
+        "card_generated": True,
+        "generated_at": generated,
+        "best_bets": [{
+            "home_team": "H", "away_team": "A", "market": market, "selection": selection,
+            "american_odds": odds, "suggested_units": 0.25,
+            "kickoff_time": kickoff, "provider_event_id": event,
+        }],
+    }
 
 
 def test_a_double_chance_close_is_de_vigged_to_two_not_one() -> None:
@@ -172,7 +202,47 @@ from datetime import datetime, timezone  # noqa: E402
 
 from epl_betting_lab.reports import lineup_check  # noqa: E402
 
-from tests.test_picks_checked_against_lineups import NOW as LINEUP_NOW, TEAM_PICK, _fetch  # noqa: E402
+# Lineup fixtures copied from tests/test_picks_checked_against_lineups.py.
+LINEUP_NOW = datetime(2026, 10, 31, 11, 50, tzinfo=timezone.utc)
+KICKOFF = "2026-10-31T12:30:00Z"
+TEAM_PICK = {"home_team": "Chelsea", "away_team": "Man United", "market": "1x2",
+             "selection": "home", "kickoff_time": KICKOFF}
+ELEVEN = ["Robert Sánchez", "Reece James", "Wesley Fofana", "Levi Colwill", "Marc Cucurella",
+          "Moisés Caicedo", "Enzo Fernández", "Cole Palmer", "Pedro Neto", "Noni Madueke",
+          "Nicolas Jackson"]
+
+
+def _roster(team: str, starters: list, bench: list) -> dict:
+    return {"team": {"displayName": team}, "roster": [
+        *({"starter": True, "athlete": {"displayName": n}} for n in starters),
+        *({"starter": False, "athlete": {"displayName": n}} for n in bench),
+    ]}
+
+
+def _event(event_id: str, home: str, away: str, when: str, completed: bool = False) -> dict:
+    return {"id": event_id, "date": when, "status": {"type": {"completed": completed}},
+            "competitions": [{"competitors": [
+                {"homeAway": "home", "team": {"displayName": home}},
+                {"homeAway": "away", "team": {"displayName": away}}]}]}
+
+
+_TODAY = {"events": [_event("1", "Chelsea", "Manchester United", KICKOFF)]}
+_LAST_WEEK = {"events": [_event("0", "Chelsea", "Everton", "2026-10-24T14:00Z", completed=True)]}
+_SUMMARY = {"rosters": [_roster("Chelsea", ELEVEN, []),
+                        _roster("Manchester United", ["United " + str(i) for i in range(11)], [])]}
+_LAST_SUMMARY = {"rosters": [_roster("Chelsea", ELEVEN, []), _roster("Everton", ["E"] * 11, [])]}
+
+
+def _fetch(url: str) -> dict:
+    if "summary?event=1" in url:
+        return _SUMMARY
+    if "summary?event=0" in url:
+        return _LAST_SUMMARY
+    if "dates=20261031" in url:
+        return _TODAY
+    if "dates=20261024" in url:
+        return _LAST_WEEK
+    return {"events": []}
 
 
 def _closing_feed(home: int, draw: int, away: int) -> pd.DataFrame:

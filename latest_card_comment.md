@@ -1,8 +1,8 @@
-## Tuesday 08 December, 15:54 UTC — scheduled run
+## Tuesday 08 December, 21:07 UTC — scheduled run
 
-Already sent today; same selections (3 price move(s)).
+Already sent today; same selections (2 price move(s)).
 
-Provider quota: 4919327 (about 1366 days at the observed burn)
+Provider quota: 4916668 (about 1365 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -16,8 +16,8 @@ _None._
 
 ### Player props
 
+- Crystal Palace v Man United — **Tyrick Mitchell** `player_goal_scorer_anytime` Yes at +1700 (Fanatics), bet down to +1304, 0.2u
 - Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +210 (BetRivers), bet down to +199, 0.6u
-- Crystal Palace v Man United — **Tyrick Mitchell** `player_goal_scorer_anytime` Yes at +1500 (Fanatics), bet down to +1304, 0.4u
 - Fulham v Brentford — **Sander Berge** `player_shots_on_target` Over@0.5 at +350 (BetRivers), bet down to +347, 0.6u
 - Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +318, 0.6u
 
@@ -87,7 +87,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Harry Wilson | Leeds United | Liverpool | 2026-12-12 15:00 | 10 goals, 28% of apps | 19 (8) | 1 in 484 | — | +400 (Fanatics) |
 | Danny Welbeck | Chelsea | Manchester City | 2026-12-12 17:30 | 13 goals, 27% of apps | 16 (8) | 1 in 155 | — | +300 (Fanatics) |
-| Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 14 (8) | 1 in 95 | — | +165 (Fanatics) |
+| Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 14 (8) | 1 in 95 | — | +160 (Fanatics) |
 | Junior Kroupi | AFC Bournemouth | Arsenal | 2026-12-13 14:00 | 13 goals, 36% of apps | 8 (8) | 1 in 37 | — | not posted |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
@@ -141,4 +141,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48098172274)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48160151691)

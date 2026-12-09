@@ -1,8 +1,8 @@
-## Wednesday 09 December, 15:43 UTC — scheduled run
+## Wednesday 09 December, 18:20 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (3 price move(s)).
 
-Provider quota: 4910587 (about 1364 days at the observed burn)
+Provider quota: 4909731 (about 1363 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -17,9 +17,10 @@ _None._
 ### Player props
 
 - Arsenal v Bournemouth — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +717, 0.4u
+- Ipswich v Newcastle — **Newcastle goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +185 (Bovada), bet down to +148, 1.0u
+- Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +220 (BetRivers), bet down to +199, 0.6u
 - Coventry v Aston Villa — **Matty Cash** `player_to_receive_card` Yes at +400 (DraftKings), bet down to +362, 0.6u
-- Ipswich v Newcastle — **Newcastle goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +155 (DraftKings), bet down to +148, 1.0u
-- Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +210 (BetRivers), bet down to +199, 0.6u
+- Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +172 (Bovada), bet down to +163, 1.0u
 - Brighton v Everton — **Brighton goalkeeper** `player_goalie_saves_alternate` Over@2.5 at +175 (Fanatics), bet down to +170, 1.0u
 - Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +318, 0.6u
 
@@ -85,7 +86,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | James Garner | Everton | Brighton & Hove Albion | 2026-12-13 14:00 | 7 assists, 18% of apps | 17 (13) | 1 in 32 | — | not posted |
 | Erling Haaland | Manchester City | Chelsea | 2026-12-12 17:30 | 8 assists, 20% of apps | 15 (13) | 1 in 28 | — | not posted |
-| Rayan Cherki | Manchester City | Chelsea | 2026-12-12 17:30 | 12 assists, 27% of apps | 10 (8) | 1 in 24 | — | not posted |
+| Rayan Cherki | Manchester City | Chelsea | 2026-12-12 17:30 | 12 assists, 27% of apps | 10 (8) | 1 in 24 | — | +160 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -128,4 +129,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48338527091)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48371599979)

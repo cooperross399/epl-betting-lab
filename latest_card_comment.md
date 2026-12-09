@@ -1,8 +1,8 @@
-## Wednesday 09 December, 18:20 UTC — scheduled run
+## Wednesday 09 December, 23:54 UTC — scheduled run
 
-Already sent today; same selections (3 price move(s)).
+Already sent today; same selections (9 price move(s)).
 
-Provider quota: 4909731 (about 1363 days at the observed burn)
+Provider quota: 4907300 (about 1363 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -19,8 +19,8 @@ _None._
 - Arsenal v Bournemouth — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +717, 0.4u
 - Ipswich v Newcastle — **Newcastle goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +185 (Bovada), bet down to +148, 1.0u
 - Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +220 (BetRivers), bet down to +199, 0.6u
+- Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +175 (Bovada), bet down to +163, 1.0u
 - Coventry v Aston Villa — **Matty Cash** `player_to_receive_card` Yes at +400 (DraftKings), bet down to +362, 0.6u
-- Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +172 (Bovada), bet down to +163, 1.0u
 - Brighton v Everton — **Brighton goalkeeper** `player_goalie_saves_alternate` Over@2.5 at +175 (Fanatics), bet down to +170, 1.0u
 - Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +318, 0.6u
 
@@ -73,7 +73,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Liverpool | 2026-12-12 15:00 | 10 goals, 28% of apps | 19 (8) | 1 in 484 | — | +500 (Fanatics) |
+| Harry Wilson | Leeds United | Liverpool | 2026-12-12 15:00 | 10 goals, 28% of apps | 19 (8) | 1 in 484 | — | +500 (DraftKings) |
 | Danny Welbeck | Chelsea | Manchester City | 2026-12-12 17:30 | 13 goals, 27% of apps | 16 (8) | 1 in 155 | — | +280 (Fanatics) |
 | Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 14 (8) | 1 in 95 | — | +195 (DraftKings) |
 | Junior Kroupi | AFC Bournemouth | Arsenal | 2026-12-13 14:00 | 13 goals, 36% of apps | 8 (8) | 1 in 37 | — | not posted |
@@ -86,7 +86,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | James Garner | Everton | Brighton & Hove Albion | 2026-12-13 14:00 | 7 assists, 18% of apps | 17 (13) | 1 in 32 | — | not posted |
 | Erling Haaland | Manchester City | Chelsea | 2026-12-12 17:30 | 8 assists, 20% of apps | 15 (13) | 1 in 28 | — | not posted |
-| Rayan Cherki | Manchester City | Chelsea | 2026-12-12 17:30 | 12 assists, 27% of apps | 10 (8) | 1 in 24 | — | +160 (FanDuel) |
+| Rayan Cherki | Manchester City | Chelsea | 2026-12-12 17:30 | 12 assists, 27% of apps | 10 (8) | 1 in 24 | — | +165 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -99,7 +99,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 Each selection is scored at the first price a card offered it, and only rows the card staked are counted — a lean carries no stake and is not a recommendation.
 
-**Beyond the Premier League is not in these numbers.** 5 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 116 settled, 44 won, 9 returned the stake, -1.85 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
+**Beyond the Premier League is not in these numbers.** 5 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 124 settled, 48 won, 9 returned the stake, +0.33 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
 
 This is the only out-of-sample evidence this project has. It will take a long time to mean anything: separating a real 5% edge from zero needs roughly 1,500 settled bets.
 
@@ -129,4 +129,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48371599979)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48433756749)

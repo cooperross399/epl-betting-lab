@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build `board.json` for the EPL page of the Maverick Hightower projections site.
+"""Build `board.json` for the EPL page of the Hightower Models projections site.
 
     PYTHONPATH=src python web/build_board_json.py --lab . --out dist/data
 

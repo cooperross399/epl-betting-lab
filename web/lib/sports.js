@@ -17,12 +17,12 @@ const hoursOld = (iso) => (iso ? (Date.now() - new Date(iso).getTime()) / 36e5 :
 // Shipped pointing at data/epl/ and data/cbb/, which exist in neither repo, so
 // every offline load and both preview scenarios fell through to a 404.
 export const SPORTS = {
-  nhl: { key: "nhl", name: "NHL", longName: "NHL Projections", host: "https://nhl.maverickhightower.com/", sample: "./data/board.json", sampleResults: "./data/results.json", scoreWord: "goals", timeWord: "Puck drop", staleAfterHours: 30 },
-  epl: { key: "epl", name: "EPL", longName: "EPL Projections", host: "https://epl.maverickhightower.com/", sample: "./data/sample/board.json", sampleResults: "./data/sample/results.json", scoreWord: "goals", timeWord: "Kick-off", staleAfterHours: 30 },
-  cbb: { key: "cbb", name: "CBB", longName: "CBB Projections", host: "https://cbb.maverickhightower.com/", sample: "./data/sample/board.json", sampleResults: "./data/sample/results.json", scoreWord: "points", timeWord: "Tip", staleAfterHours: 30 },
+  nhl: { key: "nhl", name: "NHL", longName: "NHL Projections", host: "https://nhl.hightowermodels.com/", sample: "./data/board.json", sampleResults: "./data/results.json", scoreWord: "goals", timeWord: "Puck drop", staleAfterHours: 30 },
+  epl: { key: "epl", name: "EPL", longName: "EPL Projections", host: "https://epl.hightowermodels.com/", sample: "./data/sample/board.json", sampleResults: "./data/sample/results.json", scoreWord: "goals", timeWord: "Kick-off", staleAfterHours: 30 },
+  cbb: { key: "cbb", name: "CBB", longName: "CBB Projections", host: "https://cbb.hightowermodels.com/", sample: "./data/sample/board.json", sampleResults: "./data/sample/results.json", scoreWord: "points", timeWord: "Tip", staleAfterHours: 30 },
 };
 export const ORDER = ["nhl", "epl", "cbb"];
-export const SITE = { name: "Maverick Hightower", handle: "@mavhightower", hub: "https://maverickhightower.com/", about: "https://maverickhightower.com/about.html", image: "https://maverickhightower.com/share.png" };
+export const SITE = { name: "Maverick Hightower", handle: "@mavhightower", hub: "https://hightowermodels.com/", about: "https://hightowermodels.com/about.html", image: "https://hightowermodels.com/share.png" };
 
 // The pages a lab may publish beside the shared Board / Results / Archive / Graphic. Each lab names the ones it
 // has in its own site.json (`{"sport":"epl","pages":["season","record","tracker","methods","game"]}`), and the shared

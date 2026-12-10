@@ -204,7 +204,7 @@ function nhlBoard(data) {
     { label: "Totals · season", value: kept(r.totals) ? F.recStr(r.totals) : dash, sub: kept(r.totals) ? "model side of the line" : untallied, fine: "" },
     { label: "Leans · season", value: kept(r.leans) ? F.recStr(r.leans) : dash, sub: kept(r.leans) ? "recorded, not staked" : untallied, fine: "" },
   ];
-  return { ...common(data, sport), kicker: `${data.season} NHL · ${data.boardDate ? F.fmtDateOnly(data.boardDate) : ""}`, title: ["Tonight's", "Board."],
+  return { ...common(data, sport), kicker: `${data.season} NHL · ${data.boardDate ? F.fmtDateOnly(data.boardDate) : ""}`, title: ["Tonight's", "Board"],
     blurb: "Projected scores, win probabilities and market prices for tonight's slate.", strip, groups: [...byDay.values()].map((d) => ({ ...d, countLabel: `${d.games.length} game${d.games.length === 1 ? "" : "s"}` })),
     summary: `Showing ${(data.games || []).length} games · ${bets} best bets · ${leans} leans`, unit };
 }
@@ -293,7 +293,7 @@ function eplBoard(data) {
     { label: "Awaiting results feed", value: String(r.awaitingResults ?? 0), sub: "played, not yet settled", fine: "" },
     { label: "Time to an answer", value: `~${(r.betsToAnswer ?? 1500).toLocaleString()}`, sub: "settled bets needed", fine: "" },
   ];
-  return { ...common(data, sport), kicker: `${data.season} Premier League · ${data.windowLabel || ""}`, title: ["This week's", "Board."],
+  return { ...common(data, sport), kicker: `${data.season} Premier League · ${data.windowLabel || ""}`, title: ["This week's", "Board"],
     blurb: "Projected goals, outcome probabilities and market prices for this card's fixtures.",
     strip, groups: [...byDay.values()].map((d) => ({ ...d, countLabel: `${d.games.length} fixture${d.games.length === 1 ? "" : "s"}` })),
     summary: `Showing ${(data.games || []).length} fixtures · ${bets} best bets · ${leans} leans`, unit };
@@ -344,7 +344,7 @@ function cbbBoard(data) {
   const strip = ms.slice(0, 3).map((m) => ({ label: `${m.label} · ROI`, value: `${F.fmtSigned(m.roiPct)}%`, sub: `${m.bets} bets · 95% ${F.fmtSigned(m.ciLowPct)}% to ${F.fmtSigned(m.ciHighPct)}%`, fine: m.verdict || "no demonstrated edge" }));
   while (strip.length < 3) strip.push({ label: "ROI", value: dash, sub: "No settled opinions yet", fine: "" });
   strip.push({ label: "Time to an answer", value: (r.opinionsSoFar ?? 0).toLocaleString(), sub: `of ${(r.opinionsNeeded ?? 10000).toLocaleString()} settled opinions needed`, fine: typeof r.clvPoints === "number" ? `CLV ${F.fmtSigned(r.clvPoints, 2)} pts` : "" });
-  return { ...common(data, sport), kicker: `${data.season} Men's College Basketball · ${data.slateDate ? F.fmtDateOnly(data.slateDate) : ""}`, title: ["Tonight's", "Board."],
+  return { ...common(data, sport), kicker: `${data.season} Men's College Basketball · ${data.slateDate ? F.fmtDateOnly(data.slateDate) : ""}`, title: ["Tonight's", "Board"],
     blurb: "Projected scores, win probabilities and market prices for tonight's carded games.",
     strip, groups: order.filter((k) => bySlot.has(k)).map((k) => bySlot.get(k)).map((d) => ({ ...d, countLabel: `${d.games.length} game${d.games.length === 1 ? "" : "s"}` })),
     summary: `Showing ${(data.games || []).length} games · ${bets} best bets · ${leans} leans`, unit };

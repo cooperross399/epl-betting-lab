@@ -88,39 +88,59 @@ html body nav[aria-label="Board sections"][style]::-webkit-scrollbar { display:n
   </style>
   <meta name="theme-color" content="#0e1013">
   <script>(function(){var m=/^(nhl|epl|cbb)\./.exec(location.hostname),d=document.documentElement;d.setAttribute("data-sport",m?m[1]:(d.getAttribute("data-sport")||"nhl"));})();</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap">
   <style id="mh-modern">
-    /* Modern App theme (2026-11-13): one dark slate look for all three sites, electric-blue accent, rounded cards, pill tabs. */
+    /* Broadcast theme (2026-12-10): navy and red, condensed italic headlines, square cards with an accent bar. One layer for every page on all three sites. */
     html, html [data-theme], html[data-sport], html[data-sport] [data-theme] {
       color-scheme: dark;
-      --paper:#0e1013 !important; --ink:#f3f4f6 !important; --ink-2:#c9cdd5 !important; --mute:#8d93a0 !important; --mute-2:#6b7180 !important;
-      --rule:#262a33 !important; --rule-2:#1c1f26 !important; --on-ink:#262a33 !important;
-      --alert:#f87171 !important; --on-alert:#0e1013 !important; --win:#34d399 !important; --on-win:#0e1013 !important; --desk:#0a0b0e !important;
-      --accent:#3b82f6; --accent-2:#60a5fa; --card:#171a20; --logo-disc:#f1f3f6;
+      --paper:#0a1a33 !important; --ink:#ffffff !important; --ink-2:#d5deee !important; --mute:#a5b6d3 !important; --mute-2:#8195b8 !important;
+      --rule:#21406f !important; --rule-2:#17325c !important; --on-ink:#21406f !important;
+      --alert:#ff8593 !important; --on-alert:#0a1a33 !important; --win:#4fe08c !important; --on-win:#0a1a33 !important; --desk:#081428 !important;
+      --accent:#e4002b; --accent-2:#ff3355; --card:#10264a; --card-2:#142e58; --logo-disc:#f1f3f6;
+      --cond:"Barlow Condensed", "Arial Narrow", sans-serif; --body:"Barlow", system-ui, sans-serif;
     }
-    html, body { background:#0e1013 !important; }
+    html, body { background:#0a1a33 !important; font-family:var(--body) !important; font-variant-numeric:tabular-nums; }
+    [style*="'Inter'"], [style*="\"Inter\""], [style*="font-family:Inter"], [style*="font-family: Inter"] { font-family:var(--body) !important; }
+    /* Headlines: condensed italic caps instead of the editorial serif */
+    [style*="Playfair Display"], .cond { font-family:var(--cond) !important; font-style:italic !important; font-weight:800 !important; text-transform:uppercase; letter-spacing:.01em !important; }
+    h1[style*="Playfair Display"], h1.cond { font-weight:900 !important; line-height:.92 !important; font-size:clamp(44px,5.6vw,80px) !important; }
+    h2[style*="Playfair Display"], h3[style*="Playfair Display"] { line-height:1 !important; }
+    /* Small mono labels and figures become Barlow */
+    [style*="IBM Plex Mono"] { font-family:var(--body) !important; letter-spacing:.01em !important; }
+    [style*="text-transform:uppercase"][style*="letter-spacing"], [style*="text-transform: uppercase"][style*="letter-spacing"] { font-family:var(--cond) !important; font-weight:700 !important; letter-spacing:.07em !important; }
     /* Hard white rules become soft dividers */
     [style*="solid var(--ink)"] { border-color: var(--rule) !important; }
-    html body header[style*="border-top:4px"], html body header[style*="border-top: 4px"] { border-top:0 !important; padding-top:16px !important; }
-    /* Boxes become rounded cards */
-    [style*="border:1px solid var(--"], [style*="border: 1px solid var(--"] { border-radius:12px; }
-    /* Inverse blocks (best bets, MH mark, selected buttons) use the accent */
-    [style*="background:var(--ink)"], [style*="background: var(--ink)"] { background: var(--accent) !important; color:#fff !important; border-color: var(--accent) !important; border-radius:10px; }
+    /* Header: HTM badge, no small name line, broadcast nav */
+    html body header[style*="border-top:4px"], html body header[style*="border-top: 4px"] { border-top:0 !important; border-bottom:1px solid var(--rule); padding:14px 0 !important; margin-bottom:4px; }
+    html body header > a:first-child > span:first-child { width:auto !important; height:36px !important; padding:0 12px; background:var(--accent) !important; color:#fff !important; border-radius:0 !important; transform:skewX(-12deg); font-size:0 !important; line-height:1 !important; display:flex !important; align-items:center; justify-content:center; }
+    html body header > a:first-child > span:first-child::after { content:"HTM"; display:block; transform:skewX(12deg); font:italic 900 22px/1 var(--cond); letter-spacing:.02em; color:#fff; }
+    html body header > a:first-child > span:nth-child(2) > span:first-child:not(:last-child) { display:none !important; }
+    html body header > a:first-child > span:nth-child(2) > span:last-child { font-size:24px !important; }
+    html body header > a:first-child:hover { text-decoration:none; }
+    html body header nav[aria-label="Site"] a { font-family:var(--cond) !important; font-weight:700 !important; font-size:16px !important; letter-spacing:.08em !important; color:var(--mute) !important; }
+    html body header nav[aria-label="Site"] a:hover { color:var(--ink) !important; text-decoration:none; }
+    /* Section tabs: broadcast tabs with an accent underline */
+    html body nav[aria-label="Board sections"] { border-bottom:1px solid var(--rule) !important; gap:0; padding:0; background:rgba(10,26,51,.94) !important; backdrop-filter: blur(8px); }
+    html body nav[aria-label="Board sections"] a { flex:0 0 auto !important; max-width:none !important; min-height:48px !important; padding:0 16px !important; border-radius:0 !important; background:none !important; box-shadow:none !important; text-transform:uppercase !important; letter-spacing:.07em !important; font-family:var(--cond) !important; font-size:17px !important; font-weight:700 !important; color: var(--mute) !important; }
+    html body nav[aria-label="Board sections"] a:hover { color: var(--ink) !important; text-decoration:none; }
+    html body nav[aria-label="Board sections"] a[aria-current="page"] { color:var(--ink) !important; box-shadow: inset 0 -4px 0 var(--accent) !important; }
+    html body nav[aria-label="Board sections"] a[aria-current="page"] * { color:var(--ink) !important; }
+    /* Boxes: square edges */
+    [style*="border:1px solid var(--"], [style*="border: 1px solid var(--"] { border-radius:0; }
+    /* Inverse blocks (best bets, selected buttons) use the accent */
+    [style*="background:var(--ink)"], [style*="background: var(--ink)"] { background: var(--accent) !important; color:#fff !important; border-color: var(--accent) !important; border-radius:0; }
     [style*="background:var(--ink)"] *, [style*="background: var(--ink)"] * { color:#fff; }
-    /* Pill tabs */
-    html body nav[aria-label="Board sections"] { border-bottom:1px solid var(--rule) !important; gap:6px; padding:10px 0; background:rgba(14,16,19,.92) !important; backdrop-filter: blur(8px); }
-    html body nav[aria-label="Board sections"] a { flex:0 0 auto !important; max-width:none !important; min-height:38px !important; padding:0 16px !important; border-radius:999px; box-shadow:none !important; text-transform:none !important; letter-spacing:0 !important; font-size:14px !important; font-weight:600 !important; color: var(--mute) !important; }
-    html body nav[aria-label="Board sections"] a:hover { background: var(--card); color: var(--ink) !important; text-decoration:none; }
-    html body nav[aria-label="Board sections"] a[aria-current="page"] { background: var(--accent) !important; color:#fff !important; }
-    html body nav[aria-label="Board sections"] a[aria-current="page"] * { color:#fff !important; }
     /* Team logos sit on a light disc so dark logos stay visible */
     img[style*="object-fit:contain"], img[style*="object-fit: contain"], img.team-logo { background: var(--logo-disc) !important; }
-    /* Cards: stat strip, score tiles, game blocks */
-    section[style*="210px"] { gap:12px !important; border-bottom:0 !important; padding:10px 0 6px; }
-    section[style*="210px"] div[style*="border-bottom"] { background:var(--card); border:1px solid var(--rule) !important; border-radius:14px; padding:18px 20px !important; }
-    button[style*="scroll-snap-align"] { background:var(--card) !important; border-radius:12px !important; }
-    article[id][style*="scroll-margin"], article[style*="340px"] { background:var(--card); border:1px solid var(--rule) !important; border-radius:16px; padding:4px 20px 8px !important; margin:14px 0; box-shadow:0 8px 24px rgba(0,0,0,.28); }
+    /* Cards: stat strip, score tiles, game blocks get a panel and an accent bar */
+    section[style*="210px"] { gap:16px !important; border-bottom:0 !important; padding:12px 0 8px; }
+    section[style*="210px"] div[style*="border-bottom"] { background:var(--card); border:1px solid var(--rule) !important; border-top:4px solid var(--accent) !important; border-radius:0; padding:20px 22px !important; }
+    button[style*="scroll-snap-align"] { background:var(--card) !important; border-radius:0 !important; border-left:4px solid var(--accent) !important; }
+    article[id][style*="scroll-margin"], article[style*="340px"] { background:var(--card); border:1px solid var(--rule) !important; border-top:4px solid var(--accent) !important; border-radius:0; padding:4px 24px 8px !important; margin:16px 0; box-shadow:0 18px 40px -24px rgba(0,0,0,.6); }
+    #share-card [style*="Playfair Display"] { white-space:nowrap; }
+    a, button { transition: color .15s, background-color .15s, border-color .15s; }
     a:focus-visible, button:focus-visible { outline-color: var(--accent) !important; }
-    ::selection { background: rgba(59,130,246,.35); }
+    ::selection { background: rgba(228,0,43,.4); }
   </style>
 </helmet>
 <div data-screen-label="Archive" data-theme="{{ themeAttr }}" style="min-height:100vh;background:var(--paper);color:var(--ink);">
@@ -149,7 +169,7 @@ html body nav[aria-label="Board sections"][style]::-webkit-scrollbar { display:n
 
     <section style="padding:40px 0 28px;border-bottom:1px solid var(--ink);">
       <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;">{{ sportName }} · every published board</div>
-      <h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(56px,9vw,112px);line-height:.9;letter-spacing:-.01em;">The<br>Record.</h1>
+      <h1 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:clamp(56px,9vw,112px);line-height:.9;letter-spacing:-.01em;">The<br>Record</h1>
     </section>
 
     <sc-if value="{{ hasFeedNotice }}" hint-placeholder-val="{{ false }}">

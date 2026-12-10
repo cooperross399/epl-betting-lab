@@ -406,6 +406,20 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-10 (72-hour upgrade): a lean shows the edge the card judged it
+  on.** The 12-07 anchor turned a best bet under 3.5% on the blend into a
+  lean but left its `calibrated_edge` and `calibrated_model_prob` the
+  model's own, and leans that were leans from the start were never anchored
+  at all. The 2026-12-09 card held no best bet and 43 unstaked leans printed
+  at the model's edges (Man City v Chelsea `btts` no at "+6.2%", a pick the
+  blend put under the bar), and the board, which picks each fixture's top
+  lean by that edge and publishes `edgePct` and grades leans on the site,
+  showed the same numbers. `_apply_anchor` now writes the blend onto every
+  best bet and lean with a fair price (probability, edge at its own price,
+  consensus, `market_prob_source`), reads a lean's bet-down-to at the lean
+  bar, keeps the model's figure in the reason, and makes a lean the blend
+  gives no edge at all a pass. No bar, stake or market moved; nothing here
+  can add a stake. `tests/test_a_lean_shows_the_edge_the_card_judged.py`.
 - **2026-12-07: the card answers to the close (Cooper: "do all 5").** The
   card read 2.63 points behind the de-vigged close over 184 picks; 1.46 of
   that was a measurement defect: double chance's three selections sum to two

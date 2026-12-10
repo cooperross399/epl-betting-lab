@@ -320,7 +320,10 @@ def _bet_down_to_bar(row: pd.Series) -> float:
         return 0.0
     if str(row.get("market_prob_source", "")).strip() == CONSENSUS_ANCHORED:
         # Anchored by the card (models/anchor.py): the bar is the raised one,
-        # read against the blend this row now carries.
+        # read against the blend this row now carries. A lean on the blend
+        # is read at the lean bar, as any lean is.
+        if str(row.get("section", "")) != "Best bets":
+            return LEAN_EDGE
         return max(
             ANCHORED_MIN_EDGE,
             min_calibrated_edge(market, selection, MIN_EDGE),
@@ -483,13 +486,17 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
 
     table = anchor.consensus_table(market_odds)
     df = df.copy()
-    for index, row in df[df["section"] == "Best bets"].iterrows():
+    if "bet_down_to_american" in df.columns:
+        # "" (no limit) sits beside whole prices in this column.
+        df["bet_down_to_american"] = df["bet_down_to_american"].astype(object)
+    for index, row in df[df["section"].isin(["Best bets", "Leans"])].iterrows():
         market = str(row.get("market", ""))
+        is_bet = row.get("section") == "Best bets"
         if market in anchor.ALREADY_ANCHORED or str(row.get("selection_rule", "")).strip() == "market_anchored":
             # Already a blend by its own rule: not blended twice, but held to
             # the same raised bar against its posted price.
             edge = _float_value(row, "calibrated_edge")
-            if edge < ANCHORED_MIN_EDGE:
+            if is_bet and edge < ANCHORED_MIN_EDGE:
                 _to_lean(
                     df, index,
                     f"An edge of {edge:+.1%} on this market's anchored rule, under "
@@ -502,31 +509,47 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
         p_fair = shares.get(selection)
         p, edge = anchor.anchored_edge(market, p_model, p_fair, row.get("american_odds"))
         if p is None:
-            _to_lean(
-                df, index,
-                "Not staked: no fair price for this market from the bettable "
-                "books, so it cannot be anchored to the market.",
-            )
+            if is_bet:
+                _to_lean(
+                    df, index,
+                    "Not staked: no fair price for this market from the bettable "
+                    "books, so it cannot be anchored to the market.",
+                )
             continue
+        # Every row read here carries the blend from now on, staked or not:
+        # a lean printed with the model's own edge showed a number the card
+        # had just judged too small (2026-12-09: "+6.2%" on a pick the blend
+        # put under 3.5%), and the board chooses and prints leans by it.
         df.at[index, "market_prob"] = round(float(p_fair), 4)
         df.at[index, "market_prob_source"] = CONSENSUS_ANCHORED
         df.at[index, "anchor_lift"] = round(p - float(p_fair), 4)
+        df.at[index, "calibrated_model_prob"] = round(p, 4)
+        df.at[index, "calibrated_edge"] = round(edge, 4)
+        judged = (
+            f"The model says {p_model:.1%} and the bettable books' "
+            f"consensus says {p_fair:.1%}; blended halfway that is "
+            f"{p:.1%}, an edge of {edge:+.1%} at this price"
+        )
+        if edge <= 0:
+            # No edge at all on the blend: not a lean, a pass.
+            df.at[index, "section"] = "Passes / notable avoids"
+            df.at[index, "confidence_tier"] = "Pass/Avoid"
+            df.at[index, "suggested_units"] = 0.0
+            df.at[index, "suggested_wager_$"] = 0.0
+            df.at[index, "qualifies_reason"] = f"{judged}: no edge once anchored to the market."
+            df.at[index, "bet_down_to_american"] = ""
+            continue
+        if not is_bet:
+            df.at[index, "qualifies_reason"] = f"{judged}. A lean, unstaked."
+            df.at[index, "bet_down_to_american"] = _bet_down_to(df.loc[index])
+            continue
         bar = max(
             ANCHORED_MIN_EDGE,
             min_calibrated_edge(market, selection, MIN_EDGE),
             minimum_edge_for(market, MIN_EDGE),
         )
         if edge < bar:
-            _to_lean(
-                df, index,
-                f"The model says {p_model:.1%} and the bettable books' "
-                f"consensus says {p_fair:.1%}; blended halfway that is "
-                f"{p:.1%}, an edge of {edge:+.1%} at this price, under the "
-                f"{bar:.1%} bar.",
-            )
-            continue
-        df.at[index, "calibrated_model_prob"] = round(p, 4)
-        df.at[index, "calibrated_edge"] = round(edge, 4)
+            _to_lean(df, index, f"{judged}, under the {bar:.1%} bar.")
         df.at[index, "bet_down_to_american"] = _bet_down_to(df.loc[index])
     return df
 

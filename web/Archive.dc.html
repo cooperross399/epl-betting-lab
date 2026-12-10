@@ -89,6 +89,7 @@ html body nav[aria-label="Board sections"][style]::-webkit-scrollbar { display:n
   <meta name="theme-color" content="#0e1013">
   <script>(function(){var m=/^(nhl|epl|cbb)\./.exec(location.hostname),d=document.documentElement;d.setAttribute("data-sport",m?m[1]:(d.getAttribute("data-sport")||"nhl"));})();</script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&amp;family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&amp;display=swap">
   <style id="mh-modern">
     /* Broadcast theme (2026-12-10): navy and red, condensed italic headlines, square cards with an accent bar. One layer for every page on all three sites. */
     html, html [data-theme], html[data-sport], html[data-sport] [data-theme] {
@@ -141,6 +142,22 @@ html body nav[aria-label="Board sections"][style]::-webkit-scrollbar { display:n
     a, button { transition: color .15s, background-color .15s, border-color .15s; }
     a:focus-visible, button:focus-visible { outline-color: var(--accent) !important; }
     ::selection { background: rgba(228,0,43,.4); }
+    /* Creative pass (2026-12-10): studio backdrop, two-tone headlines, slash section marks, skewed active tab, hatch on stat cards, entrances. */
+    html body { background: radial-gradient(1100px 560px at 88% -8%, rgba(228,0,43,.20), transparent 62%), radial-gradient(900px 520px at -8% 4%, rgba(46,104,214,.28), transparent 60%), repeating-linear-gradient(115deg, rgba(255,255,255,.022) 0 2px, transparent 2px 26px), #0a1a33 !important; background-attachment: fixed !important; }
+    html body [data-screen-label][style*="var(--paper)"] { background: transparent !important; }
+    h1[style*="Playfair Display"], h1.cond { color: var(--accent) !important; text-shadow: 0 2px 0 rgba(0,0,0,.25); animation: mh-in .55s cubic-bezier(.2,.8,.2,1) both; }
+    h1[style*="Playfair Display"]::first-line, h1.cond::first-line { color: var(--ink); }
+    @keyframes mh-in { from { opacity:0; transform: translateX(-28px) skewX(-8deg); } to { opacity:1; transform:none; } }
+    h2[style*="Playfair Display"]::before { content:""; display:inline-block; width:.42em; height:.7em; margin-right:.34em; background: var(--accent); transform: skewX(-18deg); }
+    html body header[style*="border-top:4px"], html body header[style*="border-top: 4px"] { border-bottom:0 !important; background: linear-gradient(90deg, var(--accent), rgba(228,0,43,0) 70%) left bottom / 100% 2px no-repeat; }
+    html body nav[aria-label="Board sections"] a[aria-current="page"] { box-shadow:none !important; background: var(--accent) !important; color:#fff !important; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding:0 22px !important; }
+    html body nav[aria-label="Board sections"] a[aria-current="page"] * { color:#fff !important; }
+    section[style*="210px"] div[style*="border-bottom"] { background: linear-gradient(112deg, var(--card) 64%, transparent 64.2%), repeating-linear-gradient(-58deg, rgba(255,255,255,.075) 0 3px, transparent 3px 11px), var(--card-2) !important; transition: transform .18s; }
+    section[style*="210px"] div[style*="border-bottom"]:hover { transform: translateY(-3px); }
+    article[id][style*="scroll-margin"], article[style*="340px"] { border-top:0 !important; background: linear-gradient(90deg, var(--accent) 0 96px, var(--rule) 96px) top / 100% 4px no-repeat, var(--card) !important; transition: transform .18s, box-shadow .18s; }
+    article[id][style*="scroll-margin"]:hover { transform: translateY(-2px); box-shadow: 0 26px 48px -24px rgba(0,0,0,.75); }
+    button[style*="scroll-snap-align"] { transition: transform .18s, background-color .18s; }
+    button[style*="scroll-snap-align"]:hover { transform: translateY(-2px); background: var(--card-2) !important; }
   </style>
 </helmet>
 <div data-screen-label="Archive" data-theme="{{ themeAttr }}" style="min-height:100vh;background:var(--paper);color:var(--ink);">

@@ -5,7 +5,7 @@ file was written. `save_automated_card_input` then died on `staged`, which is
 only bound when staging exists, so this run's `automated_card_input.json` was
 never written and the card read the copy committed on 2026-08-21 — window
 "2026-08-21 through 2026-08-24". The card was archived as the newest one, the
-board took its window from it, and epl.maverickhightower.com published the
+board took its window from it, and epl.hightowermodels.com published the
 opening round, every fixture "started", no picks, while the 09:07 card for
 the real round sat one directory older in the archive.
 """

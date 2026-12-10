@@ -22,7 +22,7 @@ export const SPORTS = {
   cbb: { key: "cbb", name: "CBB", longName: "CBB Projections", host: "https://cbb.hightowermodels.com/", sample: "./data/sample/board.json", sampleResults: "./data/sample/results.json", scoreWord: "points", timeWord: "Tip", staleAfterHours: 30 },
 };
 export const ORDER = ["nhl", "epl", "cbb"];
-export const SITE = { name: "Maverick Hightower", handle: "@mavhightower", hub: "https://hightowermodels.com/", about: "https://hightowermodels.com/about.html", image: "https://hightowermodels.com/share.png" };
+export const SITE = { name: "Hightower Models", handle: "@mavhightower", hub: "https://hightowermodels.com/", about: "https://hightowermodels.com/about.html", image: "https://hightowermodels.com/share.png" };
 
 // The pages a lab may publish beside the shared Board / Results / Archive / Graphic. Each lab names the ones it
 // has in its own site.json (`{"sport":"epl","pages":["season","record","tracker","methods","game"]}`), and the shared

@@ -1,12 +1,12 @@
 {
  "repo": "cooperross399/betting-lab-shared",
- "tag": "v27",
+ "tag": "v28",
  "sport": "epl",
  "files": {
-  "Board.dc.html": "d9a538cf57881dbcb6d79a397da9f8f65331ff691eb27efc2a3576cfe2967f1a",
-  "Results.dc.html": "c8c9b128956a91ac1e1f6cccafa05663fa69223d6525b6bc12f79a795c66d6af",
-  "Archive.dc.html": "de41b96e0f198ddc3f1964fde529fded8e5cd05ab825af9b5ceeada2aeb0cfb1",
-  "Graphic.dc.html": "095f9c15d025ae3d25b385908d8caee0c3fbb09c491026304775dba198f76947",
+  "Board.dc.html": "075f3748ecd99bc8b8688e46da5160cbdf8ba9ccffa291f93440951327c2d3f6",
+  "Results.dc.html": "441bc991072ac862144d61eaa60bdfadab0dda5203c4936ede74eb97ccc2e959",
+  "Archive.dc.html": "f9ef75ab80797f819abc01aa815f2df5582e54ab5f745e25bc6b576479f9c223",
+  "Graphic.dc.html": "f61006bc286e46b4beccec2a0d815d9064e5607ae5189c309da3f977bf244b5c",
   "lib/live.js": "606836333b6599c19c5f1706939c2a75166ea27bbb5a709fdbc30fcdb9950ee7",
   "lib/format.js": "179f294bc78370d06487f6b2d5fd93e30e198208c4a6c6ce51fb97208975576a",
   "lib/sports.js": "8eb246194d805d2040d69cfed7e8554ba702b9139dcdcd9ed9c254378c657576",

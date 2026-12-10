@@ -32,7 +32,7 @@ HISTORY = PROJECT_ROOT / "web" / "site_history.py"
 
 SPORT = "epl"
 
-#: The real shape, from https://epl.maverickhightower.com/data/history/.
+#: The real shape, from https://epl.hightowermodels.com/data/history/.
 #: Published 2026-09-28, covering fixtures 12 to 14 days later.
 PUBLISHED = "2026-09-28"
 KICKOFFS = {"401879268": "2026-10-10", "401878774": "2026-10-11", "401879267": "2026-10-12"}

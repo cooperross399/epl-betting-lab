@@ -258,6 +258,13 @@ EPL_PATCHES: dict[str, list[tuple[str, str]]] = {
             '{ label: "Total 2.5", value: F.recStr(s.totals || { w: 0, l: 0 }), sub: eplUnits(s, data.seasonRecord, "totals") }, '
             '{ label: "Leans", value: F.recStr(s.leans || { w: 0, l: 0, p: 0 }), sub: eplUnits(s, data.seasonRecord, "leans") }],',
         ),
+        (
+            # Every prop shows its "bet down to" price (Cooper, 2026-11-01);
+            # board.json carries it, the shared props adapter never printed it.
+            'priceLine: `${odds(r.price)}${r.book ? ` at ${r.book}` : ""}`, proj:',
+            'priceLine: `${odds(r.price)}${r.book ? ` at ${r.book}` : ""}'
+            '${typeof r.betDownTo === "number" ? ` · bet down to ${odds(r.betDownTo)}` : ""}`, proj:',
+        ),
     ],
     "Results.dc.html": [
         ("Not model bets · tracked at 0.25u each", "Not model bets · tracked on the 1u ladder"),

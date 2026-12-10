@@ -406,6 +406,19 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-10: every EPL prop on the site shows its "bet down to" (Cooper,
+  "okay fix it", on the shared-page item the upgrade summaries kept listing
+  as his).** board.json carried `betDownTo` on prop rows since 2026-11-01,
+  but the shared props adapter (`lib/sports.js` `nhlProps`) built the price
+  line from price and book alone, so the Props tab never printed it. Fixed
+  at publish in `web/smooth_pages.EPL_PATCHES`, like the 1u ladder, NOT in
+  betting-lab-shared: the shared pages arrive from Claude Design byte for
+  byte, and a hand edit there is overwritten by the next drop. With this
+  the EPL site needs nothing from betting-lab-shared: team picks already
+  print bet-down-to (shared `pick` line) and the ladder is patched, so the
+  "shared re-pin owed" lines above are closed for this site. A drop that
+  changes a patched line fails the publish loudly (`smooth_pages.patch`).
+  `tests/test_epl_props_show_bet_down_to.py`.
 - **2026-12-10 (72-hour upgrade): a lean shows the edge the card judged it
   on.** The 12-07 anchor turned a best bet under 3.5% on the blend into a
   lean but left its `calibrated_edge` and `calibrated_model_prob` the

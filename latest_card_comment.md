@@ -1,8 +1,8 @@
-## Friday 11 December, 18:53 UTC — scheduled run
+## Friday 11 December, 21:22 UTC — scheduled run
 
-Already sent today; same selections (0 price move(s)).
+Already sent today; same selections (4 price move(s)).
 
-Provider quota: 4893062 (about 1359 days at the observed burn)
+Provider quota: 4891768 (about 1358 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -19,9 +19,9 @@ _None._
 - Hull v Tottenham — **Regan Slater** `player_shots` Over@0.5 at +110 (BetRivers), bet down to -130, 1.0u
 - Arsenal v Bournemouth — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +717, 0.4u
 - Ipswich v Newcastle — **Newcastle goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +167 (Bovada), bet down to +148, 1.0u
-- Fulham v Brentford — **Sander Berge** `player_shots_on_target` Over@0.5 at +390 (FanDuel), bet down to +347, 0.6u
 - Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +175 (Bovada), bet down to +163, 1.0u
 - Coventry v Aston Villa — **Matty Cash** `player_to_receive_card` Yes at +400 (DraftKings), bet down to +362, 0.6u
+- Fulham v Brentford — **Sander Berge** `player_shots_on_target` Over@0.5 at +380 (FanDuel), bet down to +347, 0.6u
 - Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +340 (BetRivers), bet down to +318, 0.6u
 - Sunderland v Nott'm Forest — **Nott'm Forest goalkeeper** `player_goalie_saves_alternate` Over@2.5 at -103 (Bovada), bet down to -105, 1.03u
 - Liverpool v Leeds — **Sean Longstaff** `player_shots_on_target` Over@0.5 at +200 (BetRivers), bet down to +199, 0.6u
@@ -158,4 +158,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48851188600)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48877414347)

@@ -1,4 +1,4 @@
-## Thursday 10 December, 21:29 UTC — scheduled run
+## Friday 11 December, 01:38 UTC — scheduled run
 
 Something went wrong in this run.
 
@@ -8,7 +8,7 @@ Something went wrong in this run.
 
 The card below was still built, from whatever evidence was available. Treat it with that in mind.
 
-Provider quota: 4900104 (about 1361 days at the observed burn)
+Provider quota: 4897626 (about 1360 days at the observed burn)
 
 ### No card was produced
 
@@ -51,7 +51,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Harry Wilson | Leeds United | Liverpool | 2026-12-12 15:00 | 10 goals, 28% of apps | 19 (8) | 1 in 484 | — | +500 (Fanatics) |
-| Danny Welbeck | Chelsea | Manchester City | 2026-12-12 17:30 | 13 goals, 27% of apps | 16 (8) | 1 in 155 | — | +255 (MyBookie.ag) |
+| Danny Welbeck | Chelsea | Manchester City | 2026-12-12 17:30 | 13 goals, 27% of apps | 16 (8) | 1 in 155 | — | +280 (Fanatics) |
 | Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 14 (8) | 1 in 95 | — | +200 (DraftKings) |
 | Junior Kroupi | AFC Bournemouth | Arsenal | 2026-12-13 14:00 | 13 goals, 36% of apps | 8 (8) | 1 in 37 | — | not posted |
 
@@ -76,7 +76,7 @@ Context only: no units, nothing here is a selection, and no edge is shown.
 
 Each selection is scored at the first price a card offered it, and only rows the card staked are counted — a lean carries no stake and is not a recommendation.
 
-**Beyond the Premier League is not in these numbers.** 3 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 124 settled, 48 won, 9 returned the stake, +0.33 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
+**Beyond the Premier League is not in these numbers.** 3 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 127 settled, 48 won, 9 returned the stake, -1.87 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
 
 This is the only out-of-sample evidence this project has. It will take a long time to mean anything: separating a real 5% edge from zero needs roughly 1,500 settled bets.
 
@@ -106,4 +106,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48650835956)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/48690850572)

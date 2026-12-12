@@ -1,8 +1,8 @@
-## Saturday 12 December, 17:32 UTC — scheduled run
+## Saturday 12 December, 19:59 UTC — scheduled run
 
-Already sent today; same selections (15 price move(s)).
+Already sent today; same selections (10 price move(s)).
 
-Provider quota: 4877928 (about 1354 days at the observed burn)
+Provider quota: 4876354 (about 1354 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -16,11 +16,11 @@ _None._
 
 ### Player props
 
-- Arsenal v Bournemouth — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +706, 0.4u
-- Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +175 (Bovada), bet down to +159, 1.0u
-- Coventry v Aston Villa — **Matty Cash** `player_to_receive_card` Yes at +400 (DraftKings), bet down to +366, 0.6u
-- Sunderland v Nott'm Forest — **Nott'm Forest goalkeeper** `player_goalie_saves_alternate` Over@2.5 at -103 (Bovada), bet down to -107, 1.03u
-- Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +317, 0.6u
+- Arsenal v Bournemouth — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +709, 0.4u
+- Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +175 (Bovada), bet down to +157, 1.0u
+- Coventry v Aston Villa — **Matty Cash** `player_to_receive_card` Yes at +400 (DraftKings), bet down to +364, 0.6u
+- Sunderland v Nott'm Forest — **Nott'm Forest goalkeeper** `player_goalie_saves_alternate` Over@2.5 at -103 (Bovada), bet down to -108, 1.03u
+- Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +313, 0.6u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
@@ -51,7 +51,7 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Inter v Liverpool | `draw_no_bet` | home | -141 | +5.5% | -130 | FanDuel | 1.3 |
+| Inter v Liverpool | `draw_no_bet` | home | -141 | +5.6% | -130 | FanDuel | 1.3 |
 | AEK v Roma | `btts` | no | +155 | +5.2% | +160 | DraftKings | 1.0 |
 | Como v Paris SG | `draw_no_bet` | home | +137 | +4.7% | +144 | FanDuel | 1.0 |
 | Aston Villa v Dortmund | `draw_no_bet` | away | +157 | +4.5% | +164 | FanDuel | 1.0 |
@@ -67,7 +67,7 @@ Same European ratings as the Champions League, and **thinner in both directions*
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Celtic v Marseille | `total_2_5` | over | -150 | +3.7% | -129 | BetRivers | 1.29 |
-| Anderlecht v Sunderland | `total_2_5` | under | -110 | +2.8% | +102 | BetRivers | 1.0 |
+| Anderlecht v Sunderland | `total_2_5` | under | -110 | +2.9% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -150,4 +150,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49003760170)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49018879931)

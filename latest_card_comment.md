@@ -1,10 +1,10 @@
-## Sunday 13 December, 17:23 UTC — scheduled run
+## Sunday 13 December, 19:30 UTC — scheduled run
 
-Already sent today; same selections (4 price move(s)).
+Already sent today; same selections (0 price move(s)).
 
-Provider quota: 4866418 (about 1351 days at the observed burn)
+Provider quota: 4865982 (about 1351 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_2_5** (excluded: team_total_away_0_5, team_total_away_1_5)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
@@ -41,14 +41,14 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Como v Paris SG | `draw_no_bet` | home | +138 | +6.7% | +158 | FanDuel | 1.0 |
-| Como v Paris SG | `btts` | no | +181 | +5.7% | +190 | FanDuel | 1.0 |
-| Inter v Liverpool | `draw_no_bet` | home | -141 | +5.6% | -130 | FanDuel | 1.3 |
-| AEK v Roma | `btts` | no | +155 | +5.2% | +160 | DraftKings | 1.0 |
+| Como v Paris SG | `draw_no_bet` | home | +139 | +6.7% | +158 | FanDuel | 1.0 |
+| Aston Villa v Dortmund | `draw_no_bet` | away | +149 | +5.8% | +164 | FanDuel | 1.0 |
+| Como v Paris SG | `btts` | no | +180 | +5.7% | +190 | FanDuel | 1.0 |
+| Inter v Liverpool | `draw_no_bet` | home | -141 | +5.5% | -130 | FanDuel | 1.3 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
-- 7 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
+- 6 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
 
 ### UEFA Europa League
 
@@ -57,7 +57,7 @@ Same European ratings as the Champions League, and **thinner in both directions*
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Celtic v Marseille | `total_2_5` | over | -150 | +3.7% | -129 | BetRivers | 1.29 |
-| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.3% | +102 | BetRivers | 1.0 |
+| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.4% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -96,10 +96,10 @@ Nobody playing in this round is due.
 
 ### How the recommendations have done
 
-- Settled: **244** selections, 106 won, 8 returned the stake
-- Staked: 248.74 units
-- Profit: **+3.49 units** (+1.4% on turnover)
-- Still pending: 2
+- Settled: **245** selections, 106 won, 8 returned the stake
+- Staked: 249.74 units
+- Profit: **+2.49 units** (+1.0% on turnover)
+- Still pending: 1
 - Played, waiting on results data: **1** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
@@ -114,8 +114,8 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
-- **All markets together**: **behind the close**, -1.25 points over 191 picks (95% -1.69 to -0.80).
-- `corners_1x2`: 33 of 50 picks needed, running -3.42 points, not judged yet.
+- **All markets together**: **behind the close**, -1.27 points over 192 picks (95% -1.72 to -0.83).
+- `corners_1x2`: 34 of 50 picks needed, running -3.52 points, not judged yet.
 - `team_total_home_1_5`: 29 of 50 picks needed, running -0.73 points, not judged yet.
 - `team_total_away_1_5`: 23 of 50 picks needed, running -2.34 points, not judged yet.
 - `1x2`: 22 of 50 picks needed, running -0.80 points, not judged yet.
@@ -136,4 +136,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49139507294)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49152780524)

@@ -406,6 +406,33 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-13: props answer to the books, and the Due List stakes only
+  where the props model agrees (Cooper: "evaluate the profitability of our
+  props and due lists and find a way for those to make money").** Graded on
+  the site 2026-11-21 to 12-12: props 11-41, -9.92u on 35.8u (-27.7%), all
+  Overs and Yeses, 35 of 52 at +200 or longer, 11 wins where the prices
+  implied 14.4; Due List 1-19, -4.66u on 7u. Replayed on the bought shots on
+  target and anytime prices (`reports/props_review.py`, run first by the
+  Market Review workflow, `data/outputs/props_review.md`): those one-sided
+  prices implied 1.70 (anytime) and 1.76 (shots on target) times the hits
+  that happened, and the card's old rule (8 points on the model alone, best
+  price) went 2 of 12 held out, -3.2u. So: every prop is now blended halfway
+  in logit space with the books' fair probability (`models/prop_anchor.py`:
+  two-sided de-vig where a book pairs the line, else the books' mean implied
+  over `ONE_SIDED_OVERROUND` = 1.70) and must clear `PROPS_EDGE_THRESHOLD` =
+  3.5% on that blend; held out, that bar bets nothing in two months, which is
+  the honest answer at a 40% margin. A whole-number line ("1+", Over@1.0) is
+  N or more: the backtest settled it as N+1 until today, and the card no
+  longer prices one. The record grades one prop per player per match, the
+  first published (`site_history.merge_late`, `settle_results.published_props`,
+  `GRADING = 3` restates history): re-chosen props had put 52 stakes on 42
+  player-matches. A Due List entry carries units only when the props card
+  cleared its bar on that player in that market (`cleared` on the props
+  card, `scripts/build_due_list.py cleared_ids`); others are graded for the
+  hit rate only. No demonstrated edge anywhere.
+  `tests/test_props_answer_to_the_books.py`,
+  `tests/test_one_prop_per_player_on_the_record.py`,
+  `tests/test_the_due_list_is_staked_only_where_the_props_model_agrees.py`.
 - **2026-12-13 (72-hour upgrade): the staked props have a closing-line
   record.** On every card from 2026-12-07 to 12-13 no team market cleared
   the anchored 3.5% bar (0 best bets; the 12-13 card's best lean was +3.0%

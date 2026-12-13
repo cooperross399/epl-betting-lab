@@ -108,8 +108,12 @@ def test_each_espn_stat_settles_its_market(settle) -> None:
         _prop("Elliot Anderson", "sent_off", "over", 0.5),          # no red -> loss
         _prop("Matz Sels", "goalie_saves", "over", 3.5),            # 5 -> win
     ]
-    props, _ = _graded(settle, rows)
-    got = {(r["player"], r["market"]): (r["actual"], r["result"]) for r in props["rows"]}
+    # One at a time: the record grades one prop per player per match
+    # (2026-12-13), and this test is about which statistic settles which market.
+    got = {}
+    for row in rows:
+        props, _ = _graded(settle, [row])
+        got.update({(r["player"], r["market"]): (r["actual"], r["result"]) for r in props["rows"]})
     assert got == {
         ("Chris Wood", "shots"): (4, "win"),
         ("Chris Wood", "shots_on_target"): (1, "loss"),
@@ -124,10 +128,10 @@ def test_each_espn_stat_settles_its_market(settle) -> None:
 def test_units_are_won_at_the_published_price(settle) -> None:
     props, _ = _graded(settle, [
         _prop("Chris Wood", "shots", "over", 2.5, price=150),
-        _prop("Chris Wood", "shots_on_target", "over", 1.5, price=-120),
+        _prop("Morgan Gibbs-White", "shots", "over", 2.5, price=-120),
     ])
     assert _result(props, "Chris Wood", "shots")["profitUnits"] == pytest.approx(1.5)  # 1u at +150 (the 1u ladder, 2026-11-21)
-    assert _result(props, "Chris Wood", "shots_on_target")["profitUnits"] == pytest.approx(-1.2)  # risked to win 1u at -120
+    assert _result(props, "Morgan Gibbs-White", "shots")["profitUnits"] == pytest.approx(-1.2)  # risked to win 1u at -120
     assert props["summary"]["w"] == 1 and props["summary"]["l"] == 1
     assert props["summary"]["units"] == pytest.approx(0.3)
 
@@ -193,7 +197,7 @@ def test_a_board_without_props_writes_no_props_block(settle) -> None:
 
 
 def test_the_season_sums_the_props(settle, tmp_path) -> None:
-    rows = [_prop("Chris Wood", "shots", "over", 2.5), _prop("Chris Wood", "shots_on_target", "over", 1.5)]
+    rows = [_prop("Chris Wood", "shots", "over", 2.5), _prop("Morgan Gibbs-White", "shots", "over", 2.5)]
     boards = [_board(rows)]
     latest, waiting = settle.settle_day("epl", DAY, boards)
     season = settle.season_record("epl", DAY, tmp_path, boards, latest, waiting)

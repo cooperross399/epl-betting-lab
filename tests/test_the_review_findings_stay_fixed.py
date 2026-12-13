@@ -617,9 +617,9 @@ def test_the_methods_page_states_the_bars_the_card_uses() -> None:
     from epl_betting_lab.reports.player_props_card import PROPS_EDGE_THRESHOLD
     src = _page("Methods.dc.html")
     team = re.search(r"a team-market pick needs ([\d.]+) points", src)
-    prop = re.search(r"a player prop needs (\d+)\.", src)
+    prop = re.search(r"a player prop needs ([\d.]+) points", src)
     assert team and float(team.group(1)) == pytest.approx(MIN_EDGE * 100)
-    assert prop and int(prop.group(1)) == round(PROPS_EDGE_THRESHOLD * 100)
+    assert prop and float(prop.group(1)) == pytest.approx(PROPS_EDGE_THRESHOLD * 100)
 
 
 def test_the_record_page_tells_unreachable_from_empty() -> None:

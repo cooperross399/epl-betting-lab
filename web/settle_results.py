@@ -392,8 +392,9 @@ STAKE_RULE = (
 )
 #: Bumped whenever the way a kept night is graded or counted changes, so every
 #: kept night is settled again rather than keeping its old units. 2: the 1u
-#: ladder and units on every record (2026-11-21).
-GRADING = 2
+#: ladder and units on every record (2026-11-21). 3: one prop per player per
+#: match (2026-12-13).
+GRADING = 3
 
 #: The four records the night and the season carry units for, plus the props
 #: and the Due List.
@@ -589,7 +590,10 @@ def grade_due_entry(entry: dict, g: dict, lines: dict | None) -> dict:
         return row
     row["actual"] = int(value)
     row["result"] = "push" if value == line else "win" if value > line else "loss"
-    got = quarter(row["price"], row["result"])
+    # An entry the props card did not clear is a list entry, not a bet
+    # (2026-12-13). One kept before that rule has no flag and keeps its units.
+    row["staked"] = entry.get("staked") is not False
+    got = quarter(row["price"], row["result"]) if row["staked"] else None
     if got is not None:
         row["units"] = got[0]
     return row
@@ -673,7 +677,13 @@ def _payout(price: object, units: float) -> float | None:
 
 
 def published_props(boards: list[dict], playing: dict) -> list[dict]:
-    """Each prop row on a fixture in `playing`, as it was FIRST published (the same rule as the team pick)."""
+    """Each player's prop on a fixture in `playing`, as it was FIRST published (the same rule as the team pick).
+
+    One per player per match, as the card stakes it (2026-12-13): a later
+    props refresh that re-chose a player's prop added a second, third and
+    fourth stake on one afternoon to the frozen board, and the record graded
+    every one.
+    """
     seen: dict = {}
     for board in boards:
         block = board.get("props")
@@ -682,7 +692,7 @@ def published_props(boards: list[dict], playing: dict) -> list[dict]:
         for row in block.get("rows") or []:
             if not isinstance(row, dict) or str(row.get("gameId")) not in playing:
                 continue
-            key = (str(row.get("gameId")), _plain_key(row.get("player")), row.get("market"), row.get("side"), row.get("line"))
+            key = (str(row.get("gameId")), _plain_key(row.get("player")))
             seen.setdefault(key, row)
     return list(seen.values())
 

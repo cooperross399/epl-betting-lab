@@ -35,6 +35,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from epl_betting_lab.models.prop_anchor import anchored_probability, fair_probability, fair_table
 from epl_betting_lab.models.value import bet_down_to_american
 from epl_betting_lab.reports.pick_display import format_american_odds
 from epl_betting_lab.books import bettable_only
@@ -104,8 +105,12 @@ UNCORRECTED_MARKETS = frozenset(
     }
 )
 
-#: Above every match-level bar, for the team-sheet deficit.
-PROPS_EDGE_THRESHOLD = 0.08
+#: The bar a prop's ANCHORED probability must clear against the posted price
+#: (2026-12-13, `models.prop_anchor`). Until then the bar was 8 points on the
+#: model alone, and 52 graded props went 11-41 for -9.92u: the model's
+#: disagreement with the price was the model's own error. Chosen on the
+#: props review (`reports/props_review.py`, `data/outputs/props_review.md`).
+PROPS_EDGE_THRESHOLD = 0.035
 
 #: The card's base stake, on the 1u Due List ladder since 2026-11-21 (Cooper:
 #: "use the due list ladder style pricing but with 1u as the main instead of
@@ -158,6 +163,10 @@ class PropPick:
     #: spelling, which grading joins on). Two books spelling one player two
     #: ways are one outcome: `_one_stake_per_outcome` folds on this.
     model_player: str = ""
+    #: The model's own probability and the books' fair probability the card's
+    #: `model_probability` blends (2026-12-13).
+    model_own_probability: float | None = None
+    fair_probability: float | None = None
     #: The worst price at which this pick still clears the props bar
     #: (Cooper, 2026-11-01: every pick carries a "bet down to" number).
     bet_down_to_american: int | None = None
@@ -465,6 +474,7 @@ def build_player_props_card(
         },
         "markets_with_staged_prices": [],
         "picks": [],
+        "cleared": [],
         "withheld_unavailable": [],
         "safety": {
             "prices_fabricated": False,
@@ -571,6 +581,11 @@ def build_player_props_card(
                 fpl_logs, prior=prior
             )
 
+    # The books' fair probability of every outcome, from every bettable
+    # book's quote (two-sided de-vig, else one-sided over the run's own
+    # overround): the anchor the card's probability is blended with.
+    fairs = fair_table(frame)
+
     # Best price per outcome across books, matching the card's behaviour.
     best: dict[tuple, dict] = {}
     for _, row in frame.iterrows():
@@ -600,6 +615,7 @@ def build_player_props_card(
     # own player, stat, side and line, however many books spell him or
     # however many provider markets carry the line.
     priced_outcomes: set[tuple] = set()
+    no_fair = 0
     for row in best.values():
         flagged = _unavailable_match(
             unavailable, str(row["player"]), str(row["home_team"]), str(row["away_team"])
@@ -635,6 +651,10 @@ def build_player_props_card(
                 (str(row["home_team"]), str(row["away_team"])), ("", 1.0)
             )
         name, point = _parse_selection(str(row["selection"]))
+        # A whole-number line is a book's "N or more" ladder, which the board
+        # would grade as over N: no opinion rather than a wrong one.
+        if point is not None and float(point).is_integer():
+            continue
         if name.casefold() == "over" and point is not None:
             raw = source.over_probability(
                 rates.player, stat, point, opponent=opponent, venue=venue,
@@ -653,9 +673,13 @@ def build_player_props_card(
             str(row["date"]), str(row["home_team"]), str(row["away_team"]), stat, rates.player,
             "over" if name.casefold() == "yes" else name.casefold(), 0.5 if point is None else point,
         ))
-        probability = (
-            raw if market in UNCORRECTED_MARKETS else correction.apply(raw)
-        )
+        own = raw if market in UNCORRECTED_MARKETS else correction.apply(raw)
+        # No fair price, no anchored opinion: not staked, as on the team card.
+        fair = fair_probability(fairs, row)
+        probability = anchored_probability(own, fair)
+        if probability is None:
+            no_fair += 1
+            continue
         american = float(row["american_odds"])
         implied = _implied_probability(american)
         edge = probability - implied
@@ -680,10 +704,20 @@ def build_player_props_card(
                 referee=referee,
                 referee_factor=round(multiplier, 4),
                 model_player=rates.player,
+                model_own_probability=round(own, 4),
+                fair_probability=round(fair, 4) if fair is not None else None,
                 bet_down_to_american=bet_down_to_american(probability, edge_threshold),
             )
         )
 
+    # Every outcome that cleared the bar, before one stake per player is
+    # kept: the Due List is tracked with units only where this card wanted
+    # the bet itself (scripts/build_due_list.py `cleared_ids`).
+    summary["cleared"] = [
+        {"player": p.player, "model_player": p.model_player, "market": p.market,
+         "selection": p.selection, "american_odds": p.american_odds}
+        for p in picks
+    ]
     picks = _one_stake_per_player(_one_stake_per_outcome(picks))
     picks.sort(key=lambda p: -p.edge)
     summary["status"] = READY_STATUS
@@ -694,12 +728,14 @@ def build_player_props_card(
     # pick is one distinct priced outcome, so this is never negative.
     summary["priced"] = len(priced_outcomes)
     summary["below_bar"] = len(priced_outcomes) - len(picks)
+    # Priced by the model but with no fair price from the books: never staked.
+    summary["no_fair_price"] = no_fair
     summary["withheld_unavailable"] = sorted(withheld.values(), key=lambda e: e["player"])
     summary["note"] = (
-        "The standing measurement demonstrates no edge in these markets; "
-        "a pick clears a deliberately high bar and carries the smallest "
-        "stake the card uses. Books reprice on the team sheet after this "
-        "card is built."
+        "The standing measurement demonstrates no edge in these markets. "
+        "Each prop's probability is the model blended halfway with the books' "
+        "fair price, and a pick must beat the posted price on that blend. "
+        "Books reprice on the team sheet after this card is built."
     )
     return summary
 

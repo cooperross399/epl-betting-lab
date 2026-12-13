@@ -212,7 +212,10 @@ def build_player_props_backtest(
     edge_threshold: float = DEFAULT_EDGE_THRESHOLD,
     calibration_split: str | None = None,
     repository_root: Path | None = None,
+    keep_records: bool = False,
 ) -> dict[str, object]:
+    """`keep_records` adds every priced outcome, every book's row, with its
+    probability and result, as `records` (the props review reads them)."""
     root = (repository_root or PROJECT_ROOT).resolve()
     selected_odds = odds_path or Path(PROCESSED_DIR) / "historical_market_odds.csv"
     selected_logs = logs_path or Path(PROCESSED_DIR) / "player_match_logs.csv"
@@ -346,6 +349,10 @@ def build_player_props_backtest(
         )
 
         name, point = _parse_selection(row["selection"])
+        # A whole-number ladder line is "N or more" (the bought ladders write
+        # 1+ shots on target as Over@1.0), which is over N - 0.5.
+        if point is not None and float(point).is_integer():
+            point = float(point) - 0.5
         if name.casefold() == "over" and point is not None:
             probability = model.over_probability(
                 model_player, stat, point, opponent=opponent_title, venue=venue
@@ -367,6 +374,9 @@ def build_player_props_backtest(
             {
                 "date": date,
                 "market": market,
+                "home_team": str(row["home_team"]),
+                "away_team": str(row["away_team"]),
+                "book": str(row.get("book", "") or ""),
                 "player": str(row["player"]),
                 "selection": str(row["selection"]),
                 "american": american,
@@ -375,6 +385,9 @@ def build_player_props_backtest(
                 "won": (
                     float(appearance[stat].iloc[0]) > line if settled else None
                 ),
+                "actual": float(appearance[stat].iloc[0]) if settled else None,
+                "minutes": float(appearance["minutes"].iloc[0]) if settled and "minutes" in appearance else None,
+                "model_player": model_player,
             }
         )
 
@@ -489,7 +502,7 @@ def build_player_props_backtest(
     calibration = _tables("probability")
     calibration_raw = _tables("raw_probability") if correction else None
 
-    return {
+    summary: dict[str, object] = {
         "priced_outcomes": priced,
         "no_model_opinion": no_opinion,
         "settled_calibration_samples": settled_evaluation,
@@ -519,6 +532,9 @@ def build_player_props_backtest(
             "needed); it is calibration-grade evidence only.",
         ],
     }
+    if keep_records:
+        summary["records"] = records
+    return summary
 
 
 def save_player_props_backtest(

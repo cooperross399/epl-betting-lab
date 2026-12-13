@@ -277,6 +277,7 @@ def _player(pid, name, appeared=1, **stats):
 SUMMARY = {
     "rosters": [
         {"homeAway": "home", "roster": [_player("1", "Chris Wood", totalShots=4, shotsOnTarget=1),
+                                        _player("3", "Elliot Anderson", totalShots=2, shotsOnTarget=1),
                                         _player("2", "Matz Sels", saves=5)]},
         {"homeAway": "away", "roster": [_player("10", "Bukayo Saka", totalShots=3, shotsOnTarget=2, goalAssists=1)]},
     ]
@@ -294,7 +295,9 @@ def settle(monkeypatch):
 def test_a_settled_night_reaches_results_the_tracker_and_the_boards_record(settle, tmp_path: Path) -> None:
     rows = [
         _prop("Chris Wood", "shots", "over", 2.5, price=150),                       # 4 -> win, +0.15
-        _prop("Chris Wood", "shots_on_target", "over", 1.5, price=-120),            # 1 -> loss, -0.1
+        # One prop per player per match on the record (2026-12-13): a second
+        # player, not Wood's second prop.
+        _prop("Elliot Anderson", "shots_on_target", "over", 1.5, price=-120),       # 1 -> loss, -0.1
         _prop("Matz Sels", "goalie_saves", "over", 3.5),                            # 5 -> win, +0.11
         _prop("Bukayo Saka", "assists", "over", 0.5, team="ARS", opp="NFO"),        # 1 -> win, +0.11
     ]
@@ -305,7 +308,7 @@ def test_a_settled_night_reaches_results_the_tracker_and_the_boards_record(settl
     # results.json: every graded prop and the day's tally.
     props = latest["props"]
     assert {(r["player"], r["market"], r["result"]) for r in props["rows"]} == {
-        ("Chris Wood", "shots", "win"), ("Chris Wood", "shots_on_target", "loss"),
+        ("Chris Wood", "shots", "win"), ("Elliot Anderson", "shots_on_target", "loss"),
         ("Matz Sels", "goalie_saves", "win"), ("Bukayo Saka", "assists", "win"),
     }
     assert props["summary"]["w"] == 3 and props["summary"]["l"] == 1 and props["summary"]["p"] == 0
@@ -314,7 +317,7 @@ def test_a_settled_night_reaches_results_the_tracker_and_the_boards_record(settl
     # The tracker's rows: group "props", the player and the prop type on each.
     tracked = [b for b in latest["bets"] if b["group"] == "props"]
     assert {(b["player"], b["propType"], b["result"]) for b in tracked} == {
-        ("Chris Wood", "shots", "win"), ("Chris Wood", "shots_on_target", "loss"),
+        ("Chris Wood", "shots", "win"), ("Elliot Anderson", "shots_on_target", "loss"),
         ("Matz Sels", "goalie_saves", "win"), ("Bukayo Saka", "assists", "win"),
     }
     assert all(b["market"] == b["propType"] for b in tracked)
@@ -326,7 +329,7 @@ def test_a_settled_night_reaches_results_the_tracker_and_the_boards_record(settl
         json.dumps({"resultsDate": DAY.isoformat(), **settle.night_record(latest)}), encoding="utf-8")
     tracker = pages.tracker(hist, "2026-10-20T09:00:00Z")
     assert [g["key"] for g in tracker["byGroup"]] == ["props"]
-    assert {g["label"] for g in tracker["byPlayer"]} == {"Chris Wood (NFO)", "Matz Sels (NFO)", "Bukayo Saka (ARS)"}
+    assert {g["label"] for g in tracker["byPlayer"]} == {"Chris Wood (NFO)", "Elliot Anderson (NFO)", "Matz Sels (NFO)", "Bukayo Saka (ARS)"}
     assert {g["key"] for g in tracker["byPropType"]} == {"shots:over", "shots_on_target:over", "goalie_saves:over", "assists:over"}
 
     # The season, onto results.json and the board's record strip.

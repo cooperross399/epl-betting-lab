@@ -181,6 +181,17 @@ class TestSettlement:
         assert bet["outcome"] == "lost"
         assert bet["profit"] == -1.0
 
+    def test_a_whole_number_line_is_at_least_that_many(self, tmp_path: Path) -> None:
+        """The bought ladders write "1+ shots on target" as Over@1.0 (2026-12-13:
+        Haaland at -2000 for both Over@0.5 and Over@1.0). It was settled as
+        two or more, so a one-shot afternoon lost a bet the book paid."""
+        logs = _training_logs()
+        logs.append(_log_row("Star Striker", "2026-05-09", "m1", shots_on_target=1))
+        summary = _build(tmp_path, [_odds_row(selection="Over@1.0")], logs)
+
+        (bet,) = summary["bets"]
+        assert bet["outcome"] == "won"
+
     def test_a_player_who_never_entered_voids(self, tmp_path: Path) -> None:
         """Books return the stake on a DNP; a measurement that counted it as
         a loss would punish the model for squad rotation."""

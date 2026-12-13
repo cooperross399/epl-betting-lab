@@ -349,6 +349,10 @@ def build_player_props_backtest(
         )
 
         name, point = _parse_selection(row["selection"])
+        # A whole-number ladder line is "N or more" (the bought ladders write
+        # 1+ shots on target as Over@1.0), which is over N - 0.5.
+        if point is not None and float(point).is_integer():
+            point = float(point) - 0.5
         if name.casefold() == "over" and point is not None:
             probability = model.over_probability(
                 model_player, stat, point, opponent=opponent_title, venue=venue

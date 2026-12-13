@@ -67,8 +67,14 @@ def outcomes(records: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """One row per priced outcome: every book's price folded, the best kept."""
     grouped: dict[tuple, dict[str, Any]] = {}
     for r in records:
+        side, _, point = str(r["selection"]).casefold().partition("@")
+        try:
+            line = float(point) - (0.5 if float(point).is_integer() else 0.0) if point else 0.5
+        except ValueError:
+            line = point
+        # "1+" written Over@1.0 at one book is Over@0.5 at another: one outcome.
         key = (r["date"], str(r.get("home_team", "")).casefold(), str(r.get("away_team", "")).casefold(),
-               r["market"], str(r["player"]).casefold(), str(r["selection"]).casefold())
+               r["market"], str(r["player"]).casefold(), side.strip(), line)
         row = grouped.get(key)
         american = float(r["american"])
         if row is None:

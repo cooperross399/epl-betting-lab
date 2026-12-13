@@ -74,6 +74,13 @@ jobs:
             fi
           fi
 
+      - name: Review the props
+        env:
+          PYTHONPATH: src
+        run: |
+          set -o pipefail
+          python scripts/run_props_review.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Review the markets
         env:
           PYTHONPATH: src
@@ -87,13 +94,6 @@ jobs:
         run: |
           set -o pipefail
           python scripts/run_clv_review.py | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Review the props
-        env:
-          PYTHONPATH: src
-        run: |
-          set -o pipefail
-          python scripts/run_props_review.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the review
         if: always()

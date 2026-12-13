@@ -381,6 +381,9 @@ def build_player_props_backtest(
                 "won": (
                     float(appearance[stat].iloc[0]) > line if settled else None
                 ),
+                "actual": float(appearance[stat].iloc[0]) if settled else None,
+                "minutes": float(appearance["minutes"].iloc[0]) if settled and "minutes" in appearance else None,
+                "model_player": model_player,
             }
         )
 

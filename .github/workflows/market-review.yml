@@ -88,6 +88,13 @@ jobs:
           set -o pipefail
           python scripts/run_clv_review.py | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Review the props
+        env:
+          PYTHONPATH: src
+        run: |
+          set -o pipefail
+          python scripts/run_props_review.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Upload the review
         if: always()
         uses: actions/upload-artifact@v4
@@ -96,5 +103,6 @@ jobs:
           path: |
             data/outputs/market_review.md
             data/outputs/clv_review.md
+            data/outputs/props_review.md
           if-no-files-found: warn
           retention-days: 30

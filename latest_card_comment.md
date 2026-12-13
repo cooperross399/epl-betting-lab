@@ -1,10 +1,10 @@
-## Sunday 13 December, 00:57 UTC — scheduled run
+## Sunday 13 December, 17:23 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (4 price move(s)).
 
-Provider quota: 4871369 (about 1353 days at the observed burn)
+Provider quota: 4866418 (about 1351 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_2_5** (excluded: team_total_away_0_5, team_total_away_1_5)
 
 ### Best bets
 
@@ -13,16 +13,6 @@ _None._
 ### Leans
 
 _None._
-
-### Player props
-
-- Arsenal v Bournemouth — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +709, 0.4u
-- Coventry v Aston Villa — **Matty Cash** `player_to_receive_card` Yes at +400 (DraftKings), bet down to +364, 0.6u
-- Coventry v Aston Villa — **Aston Villa goalkeeper** `player_goalie_saves_alternate` Over@3.5 at +167 (Bovada), bet down to +157, 1.0u
-- Sunderland v Nott'm Forest — **Nott'm Forest goalkeeper** `player_goalie_saves_alternate` Over@2.5 at -106 (Bovada), bet down to -108, 1.06u
-- Crystal Palace v Man United — **Adam Wharton** `player_shots_on_target` Over@0.5 at +320 (BetRivers), bet down to +313, 0.6u
-
-_Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 
 ## Beyond the Premier League
@@ -51,10 +41,10 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
+| Como v Paris SG | `draw_no_bet` | home | +138 | +6.7% | +158 | FanDuel | 1.0 |
+| Como v Paris SG | `btts` | no | +181 | +5.7% | +190 | FanDuel | 1.0 |
 | Inter v Liverpool | `draw_no_bet` | home | -141 | +5.6% | -130 | FanDuel | 1.3 |
 | AEK v Roma | `btts` | no | +155 | +5.2% | +160 | DraftKings | 1.0 |
-| Como v Paris SG | `draw_no_bet` | home | +137 | +4.7% | +144 | FanDuel | 1.0 |
-| Aston Villa v Dortmund | `draw_no_bet` | away | +157 | +4.5% | +164 | FanDuel | 1.0 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
@@ -67,7 +57,7 @@ Same European ratings as the Champions League, and **thinner in both directions*
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Celtic v Marseille | `total_2_5` | over | -150 | +3.7% | -129 | BetRivers | 1.29 |
-| Anderlecht v Sunderland | `total_2_5` | under | -110 | +2.9% | +102 | BetRivers | 1.0 |
+| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.3% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -90,31 +80,27 @@ _Fitted but not bet: EFL Cup (Carabao) (0 of 0 fixtures rateable). Their results
 
 ### Due List · goals and assists
 
-Context only: no units, nothing here is a selection, and no edge is shown.
+Context only: nothing here is a selection, and no edge is shown. Being due has meant scoring less, so an entry is tracked with units only where the props card itself cleared its bar on that player (marked *staked*).
 
 **Anytime goalscorer, over 0.5.** Listed: 10+ Premier League goals last season and a run of league appearances without a goal at the bar his total sets (20+ goals -> 4, 15-19 goals -> 6, 10-14 goals -> 8 straight games).
 
 **Being due has meant scoring less often, not more.** Seasons 2022/23 to 2025/26: listed players had a goal in 18.7% of 380 next appearances, against 28.8% for the same qualifiers when not due (n = 2,270; difference -10.2%, 95% -14.5% to -5.8%). No price-based measurement exists: historical player-prop prices were never bought.
 
-| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
-|:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Viktor Gyökeres | Arsenal | AFC Bournemouth | 2026-12-13 14:00 | 14 goals, 28% of apps | 14 (8) | 1 in 95 | — | +195 (DraftKings) |
-| Junior Kroupi | AFC Bournemouth | Arsenal | 2026-12-13 14:00 | 13 goals, 36% of apps | 8 (8) | 1 in 37 | — | not posted |
+Nobody playing in this round is due.
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
 **Being due has meant assisting less often, not more.** Seasons 2022/23 to 2025/26: listed players had an assist in 10.3% of 448 next appearances, against 17.8% for the same qualifiers when not due (n = 2,484; difference -7.5%, 95% -10.7% to -4.3%). No price-based measurement exists: historical player-prop prices were never bought.
 
-| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
-|:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Brighton & Hove Albion | 2026-12-13 14:00 | 7 assists, 18% of apps | 17 (13) | 1 in 32 | — | +650 (FanDuel) |
+Nobody playing in this round is due.
 
 ### How the recommendations have done
 
-- Settled: **241** selections, 105 won, 8 returned the stake
-- Staked: 245.65 units
-- Profit: **+4.49 units** (+1.8% on turnover)
-- Still pending: 6
+- Settled: **244** selections, 106 won, 8 returned the stake
+- Staked: 248.74 units
+- Profit: **+3.49 units** (+1.4% on turnover)
+- Still pending: 2
+- Played, waiting on results data: **1** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -128,11 +114,11 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
-- **All markets together**: **behind the close**, -1.21 points over 187 picks (95% -1.66 to -0.76).
-- `corners_1x2`: 32 of 50 picks needed, running -3.23 points, not judged yet.
-- `team_total_home_1_5`: 27 of 50 picks needed, running -0.80 points, not judged yet.
+- **All markets together**: **behind the close**, -1.25 points over 191 picks (95% -1.69 to -0.80).
+- `corners_1x2`: 33 of 50 picks needed, running -3.42 points, not judged yet.
+- `team_total_home_1_5`: 29 of 50 picks needed, running -0.73 points, not judged yet.
+- `team_total_away_1_5`: 23 of 50 picks needed, running -2.34 points, not judged yet.
 - `1x2`: 22 of 50 picks needed, running -0.80 points, not judged yet.
-- `team_total_away_1_5`: 22 of 50 picks needed, running -2.33 points, not judged yet.
 - `corners_total_10_5`: 19 of 50 picks needed, running +0.66 points, not judged yet.
 - `corners_total_9_5`: 19 of 50 picks needed, running +0.09 points, not judged yet.
 - `draw_no_bet`: 18 of 50 picks needed, running -0.39 points, not judged yet.
@@ -150,4 +136,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49047857006)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49139507294)

@@ -406,6 +406,29 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-13 (72-hour upgrade): the staked props have a closing-line
+  record.** On every card from 2026-12-07 to 12-13 no team market cleared
+  the anchored 3.5% bar (0 best bets; the 12-13 card's best lean was +3.0%
+  on the blend), so the props were the only Premier League picks staked, and
+  the only staked picks with no CLV at all: the props refresh threw its
+  prices away each run and the props card was overwritten. Matchday
+  Refresh's "Record the props prices and their closing line" step
+  (`scripts/record_props_prices.py`, `reports/props_clv.py`) now keeps
+  every staged prop price in `price_feed_props/` on the PRIVATE feed only
+  (merged with the branch's rows, never replacing them; never uploaded),
+  archives each props card in `matchday-state`
+  (`archive/props_cards/<day>/<time>/`), and scores each staked prop at its
+  first published price against the last price before kick-off: the same
+  book's later price (the headline, judged by the team markets' rule at 50
+  picks), the best across books, and the de-vigged two-sided consensus where
+  a book posts both sides. The close is the last Matchday Refresh, not a
+  near-kickoff snapshot (the Closing Snapshot buys no props), so the report
+  states the lead. The card's closing-line section adds one "Player props"
+  line. Starts empty: props before this run were never kept. Team record at
+  the time: 241 settled, +4.49u (+1.8%) on 245.65u; team CLV -1.21 points
+  over 187 picks (95% -1.66 to -0.76), behind the close. No bar, stake or
+  market moved; no demonstrated edge.
+  `tests/test_props_have_a_closing_line_record.py`.
 - **2026-12-10: every EPL prop on the site shows its "bet down to" (Cooper,
   "okay fix it", on the shared-page item the upgrade summaries kept listing
   as his).** board.json carried `betDownTo` on prop rows since 2026-11-01,

@@ -193,12 +193,32 @@ def closing_line_check(outputs: Path) -> list[str]:
     """The per-market closing-line verdicts `live_clv` wrote, as card lines."""
     from epl_betting_lab.reports.live_clv import VERDICTS_FILENAME, render_verdicts
 
+    from epl_betting_lab.reports.props_clv import (
+        VERDICTS_FILENAME as PROPS_VERDICTS_FILENAME,
+        render_props_verdicts,
+    )
+
     path = Path(outputs) / VERDICTS_FILENAME
     try:
         verdicts = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return []
-    return render_verdicts(verdicts if isinstance(verdicts, list) else [])
+        verdicts = []
+    lines = render_verdicts(verdicts if isinstance(verdicts, list) else [])
+    # The props, the only staked Premier League picks on every card from
+    # 2026-12-07 to 2026-12-13, judged the same way on their own record
+    # (reports/props_clv.py): one pooled line under the team markets.
+    try:
+        props = json.loads((Path(outputs) / PROPS_VERDICTS_FILENAME).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        props = []
+    props_lines = render_props_verdicts(props if isinstance(props, list) else [])
+    if not props_lines:
+        return lines
+    if not lines:
+        lines = ["### Closing-line check by market", ""]
+    elif lines[-1] == "":
+        lines = lines[:-1]
+    return lines + props_lines + [""]
 
 
 #: The card's own words for the sections it prints.

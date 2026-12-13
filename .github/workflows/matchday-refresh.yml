@@ -609,7 +609,7 @@ jobs:
             # command on its left runs, so a path the branch does not carry
             # empties the file instead of leaving it alone. That emptied 1,203
             # freshly collected observations once already.
-            for FEED in price_feed.csv price_feed_extra.csv; do
+            for FEED in price_feed.csv price_feed_extra.csv price_feed_props.csv; do
               TMP=$(mktemp)
               # One file per day on the branch; scripts/price_feed_branch.py.
               if python scripts/price_feed_branch.py show refs/price-feed-tip "$FEED" > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
@@ -744,6 +744,22 @@ jobs:
             # (web/settle_results.DUE_STAKE). Soft; keyless; spends nothing.
             python scripts/build_due_list.py || echo "Due List not re-priced; it keeps the first build."
           fi
+
+      - name: Record the props prices and their closing line
+        # The props refresh buys four prices per fixture per run, and until
+        # 2026-12-13 every one was thrown away at the end of the run and the
+        # props card was overwritten: the only staked Premier League picks
+        # from 2026-12-07 had no closing-line record at all. This keeps the
+        # prices in data/processed/price_feed_props.csv (published below to
+        # the PRIVATE feed only, never uploaded), archives the props card in
+        # matchday-state, and scores each staked prop against the last price
+        # before kick-off (reports/props_clv.py). Spends nothing; soft.
+        if: always()
+        continue-on-error: true
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/record_props_prices.py
 
       - name: Check no selection kicked off before the card
         # Asks from the output side what the two kickoff gates are supposed to
@@ -881,7 +897,7 @@ jobs:
           # `price_feed/` holds one file per day; `price_feed.csv` is the
           # single file it replaced, which reached 52 MB of GitHub's 100 MB
           # limit on 2026-10-26 and leaves the branch on the first publish.
-          REPLACING="price_feed.csv|price_feed"
+          REPLACING="price_feed.csv|price_feed|price_feed_props.csv|price_feed_props"
           # Start from whatever the branch already holds and replace only the
           # files this run produced. `git mktree` builds a tree from exactly
           # the entries it is given, so a tree built from one file IS a commit
@@ -900,6 +916,20 @@ jobs:
             KEEP=$(git ls-tree "$PARENT" | grep -vE "	($REPLACING)$" || true)
           fi
           ENTRIES=$(python scripts/price_feed_branch.py entry data/processed/price_feed.csv)
+          # The props prices (scripts/record_props_prices.py), day files under
+          # `price_feed_props/`. KEEP above dropped them, so they go back in
+          # as the branch's rows plus this run's: merged, never replaced, so
+          # a runner that could not restore them cannot delete old days.
+          if [ -n "$PARENT" ]; then
+            TMP=$(mktemp)
+            if python scripts/price_feed_branch.py show "$PARENT" price_feed_props.csv > "$TMP" 2>/dev/null && [ -s "$TMP" ]; then
+              python scripts/record_props_prices.py --merge-from "$TMP"
+            fi
+            rm -f "$TMP"
+          fi
+          if [ -s data/processed/price_feed_props.csv ]; then
+            ENTRIES=$(printf '%s\n%s\n' "$ENTRIES" "$(python scripts/price_feed_branch.py entry data/processed/price_feed_props.csv)")
+          fi
           TREE=$(printf '%s\n%s\n' "$KEEP" "$ENTRIES" | grep -v '^$' | git mktree)
           if [ -n "$PARENT" ] && [ "$(git rev-parse "$PARENT^{tree}")" = "$TREE" ]; then
             echo "Feed unchanged; nothing to commit."
@@ -1062,6 +1092,9 @@ jobs:
             # backtests it — so losing it with the runner loses it for good.
             data/outputs/beyond_clv_report.md
             data/outputs/beyond_clv_bets.csv
+            # The props' closing-line value (aggregates only: the per-pick
+            # detail carries captured prices and stays on the runner).
+            data/outputs/props_clv_report.md
             # The Beyond section's win/loss record, graded against ESPN finals.
             data/outputs/beyond_record.md
             data/outputs/beyond_record.json
@@ -1119,6 +1152,9 @@ jobs:
             # figure needs the pick and the later price, and the pick is the
             # half that cannot be recovered afterwards.
             data/outputs/archive/extra_cards
+            # Every props card, archived by scripts/record_props_prices.py: the
+            # picks half of the props closing-line record (2026-12-13).
+            data/outputs/archive/props_cards
             data/processed/epl_historical_matches.csv
             data/processed/understat_team_xg.csv
             # The props card's FPL per-match logs: the public record grades

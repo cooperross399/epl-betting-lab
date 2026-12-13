@@ -320,6 +320,10 @@ class DueRow:
     book: str = ""
     status: str = ""
     market: str = GOALS.key
+    #: Tracked with units only when the props card cleared its own bar on this
+    #: player in this market (2026-12-13): being due has meant scoring less,
+    #: so the tag alone never stakes anything.
+    staked: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -341,6 +345,7 @@ class DueRow:
             "price": self.price,
             "book": self.book,
             "status": self.status,
+            "staked": self.staked,
         }
 
 
@@ -359,6 +364,7 @@ def build_due_list(
     prices: dict[str, tuple[float, str]] | None = None,
     removed_out: list[tuple[DueRow, str]] | None = None,
     category: Category = GOALS,
+    staked_ids: set[str] | None = None,
 ) -> list[DueRow]:
     """The listed players whose club plays one of `fixtures`.
 
@@ -369,7 +375,9 @@ def build_due_list(
     `removed_out` is given he is appended there with the reason, so the
     section says who was dropped rather than dropping him silently.
     `prices` maps a player id to (best American price, book) when a price
-    was staged; nothing is ever filled in.
+    was staged; nothing is ever filled in. `staked_ids` are the player ids
+    the props card cleared its bar on in this category's market: only those
+    are tracked with units.
     """
     state = entering(logs, season=season, before=before, category=category)
     if state.empty:
@@ -405,6 +413,7 @@ def build_due_list(
             book=book,
             status=_absence_words(absent, str(record.club)) if 0 < absent < ABSENT_REMOVE_MATCHES else "",
             market=category.key,
+            staked=price is not None and str(record.player_id) in (staked_ids or set()),
         )
         if absent >= ABSENT_REMOVE_MATCHES:
             if removed_out is not None:
@@ -464,7 +473,11 @@ def render_section(
 ) -> str:
     """The card section, one table per category. A list beside the card, never a selection."""
     out = [f"### {SECTION_TITLE}", ""]
-    out.append("Context only: no units, nothing here is a selection, and no edge is shown.")
+    out.append(
+        "Context only: nothing here is a selection, and no edge is shown. Being due has meant "
+        "scoring less, so an entry is tracked with units only where the props card itself "
+        "cleared its bar on that player (marked *staked*)."
+    )
     out.append("")
     if note:
         out += [note, ""]
@@ -483,7 +496,8 @@ def render_section(
             out.append(
                 f"| {row.player} | {row.team} | {row.opponent} | {kickoff} | "
                 f"{row.prior_total} {category.noun}, {row.prior_rate:.0%} of apps | {row.drought} ({row.bar}) | "
-                f"{rarity} | {row.status or '—'} | {_price_text(row.price, row.book)} |"
+                f"{rarity} | {row.status or '—'} | {_price_text(row.price, row.book)}"
+                f"{' *staked*' if row.staked else ''} |"
             )
         out.append("")
     if removed:

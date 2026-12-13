@@ -24,10 +24,13 @@ The fair probability of an outcome:
   shares are averaged (the props closing-line record's consensus,
   `reports.props_clv`).
 - **One-sided** (a Yes, or an Over no book pairs): the mean implied
-  probability across bettable books, divided by the overround the same run's
-  two-sided pairs carry (`staging_overround`). That is a measurement of this
-  run's books, never a typed constant. With no two-sided pair in the run at
-  all there is nothing to measure it on, and the outcome has no fair price.
+  probability across bettable books, divided by `ONE_SIDED_OVERROUND`, the
+  overround the bought one-sided prices carried: on the shots-on-target and
+  anytime-scorer outcomes before the props review's split, the posted prices
+  implied 1.76 and 1.70 times as many hits as happened
+  (`data/outputs/props_review.md`). A one-sided ladder is not a two-sided
+  line, so the run's two-sided pairs (about 1.08) do not stand in for it;
+  `staging_overround` reports theirs.
 
 An outcome with no fair price has no anchored opinion and is not staked, as
 on the team card.
@@ -58,6 +61,12 @@ OPPOSITE = {"over": "under", "under": "over", "yes": "no", "no": "yes"}
 #: An overround below this is not a book's margin, it is a stale or crossed
 #: pair, and an overround above the ceiling is not a market anyone prices.
 _OVERROUND_FLOOR = 1.0
+
+#: The one-sided overround the bought prop prices carried before the props
+#: review's split, the smaller of the two markets measured (anytime scorer
+#: x1.700, shots on target x1.757): the smaller one leaves more of the price
+#: standing as fair, so it is the one that stakes more, never less.
+ONE_SIDED_OVERROUND = 1.70
 _OVERROUND_CEILING = 1.5
 
 
@@ -125,7 +134,7 @@ def fair_table(frame: pd.DataFrame) -> dict[tuple, dict[str, float]]:
     """(outcome key) -> {side: fair probability} for every priced prop.
 
     Two-sided where a bettable book pairs the line; otherwise the mean implied
-    probability across bettable books over the run's measured overround.
+    probability across bettable books over `ONE_SIDED_OVERROUND`.
     """
     quotes = _bettable_quotes(frame)
     if quotes.empty:
@@ -134,16 +143,13 @@ def fair_table(frame: pd.DataFrame) -> dict[tuple, dict[str, float]]:
     for key, _book, side, a, b in _pairs(quotes):
         if a + b > 0:
             two.setdefault(key, {}).setdefault(side, []).append(a / (a + b))
-    overround = staging_overround(frame)
     table: dict[tuple, dict[str, float]] = {}
     for (key, side), rows in quotes.groupby(["_key", "_side"]):
         shares = two.get(key, {}).get(side)
         if shares:
             fair = sum(shares) / len(shares)
-        elif overround:
-            fair = float(rows["_p"].mean()) / overround
         else:
-            continue
+            fair = float(rows["_p"].mean()) / ONE_SIDED_OVERROUND
         if 0 < fair < 1:
             table.setdefault(key, {})[str(side)] = fair
     return table

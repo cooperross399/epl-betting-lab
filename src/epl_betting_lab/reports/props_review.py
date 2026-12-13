@@ -212,12 +212,6 @@ def render(review: Mapping[str, Any]) -> str:
               "| Band | Outcomes | Won | Best price implied | Model said |", "|:--|--:|--:|--:|--:|"]
     for band, c in review["calibration"].items():
         lines.append(f"| {band} | {c['n']} | {c['won']} | {c['best_price_implied']} | {c['model']} |")
-    lines += ["", "## Spot check: the shortest held-out prices", "",
-              "| Date | Market | Book name | Matched to | Selection | Best | Books | Minutes | Actual | Won |",
-              "|:--|:--|:--|:--|:--|--:|--:|--:|--:|:--|"]
-    for r in review.get("spot", []):
-        lines.append(f"| {r['date']} | `{r['market']}` | {r['player']} | {r.get('model_player')} | {r['selection']} | "
-                     f"{r['best']:+.0f} | {r['books']} | {r.get('minutes')} | {r.get('actual')} | {r['won']} |")
     lines += ["", "No rule here demonstrates an edge: an interval that includes zero is no demonstrated edge, "
               "and separating a real one from zero takes about 1,500 bets.", ""]
     return "\n".join(lines)
@@ -236,5 +230,4 @@ def build_props_review(*, odds_path: Path | None = None, logs_path: Path | None 
         "overround": overround,
         "rules": replay(rows, split=split, overround=overround),
         "calibration": price_calibration(rows, split=split),
-        "spot": sorted((r for r in rows if str(r["date"]) >= split and r["settled"]), key=lambda r: r["best"])[:30],
     }

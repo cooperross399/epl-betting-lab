@@ -93,8 +93,10 @@ def merge_late(kept: dict, board: dict, stamp: str | None = None) -> dict:
     List units. For a fixture that has NOT kicked off (by the current board's
     own state and kickoff), this adds:
 
-      - prop rows the frozen board does not hold (same gameId, player, market,
-        side, line), so the first one published still wins;
+      - prop rows for a player the frozen board holds no prop for in that
+        match (same gameId and player), so the first one published still wins
+        and a player is staked once per match, as the card stakes him
+        (2026-12-13: re-chosen props had put four stakes on one player);
       - Due List entries the frozen game does not hold;
       - a price on a frozen Due List entry that had none.
 
@@ -117,9 +119,9 @@ def merge_late(kept: dict, board: dict, stamp: str | None = None) -> dict:
     if late:
         block = kept.get("props") if isinstance(kept.get("props"), dict) else {}
         have = [r for r in block.get("rows") or [] if isinstance(r, dict)]
-        keys = {(str(r.get("gameId")), _plain(r.get("player")), r.get("market"), r.get("side"), r.get("line")) for r in have}
+        keys = {(str(r.get("gameId")), _plain(r.get("player"))) for r in have}
         for r in late:
-            key = (str(r.get("gameId")), _plain(r.get("player")), r.get("market"), r.get("side"), r.get("line"))
+            key = (str(r.get("gameId")), _plain(r.get("player")))
             if key not in keys:
                 keys.add(key)
                 have.append(r)
@@ -148,7 +150,7 @@ def merge_late(kept: dict, board: dict, stamp: str | None = None) -> dict:
                 index[key] = e
                 added["due entries"] += 1
             elif held.get("price") in (None, "") and e.get("price") not in (None, ""):
-                for k in ("price", "book", "heavyJuice"):
+                for k in ("price", "book", "heavyJuice", "staked"):
                     if k in e:
                         held[k] = e[k]
                 added["due prices"] += 1

@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from epl_betting_lab.config import OUTPUTS_DIR
+from epl_betting_lab.config import OUTPUTS_DIR, PROPS_CARD_JSON
 from epl_betting_lab.due_list import (
     CATEGORIES,
     DUE_LIST_JSON,
@@ -96,6 +96,34 @@ def staged_prices(path: Path, players: dict[str, str], market: str) -> dict[str,
     return out
 
 
+#: The props card, written just before the Due List is re-priced.
+PROPS_CARD = OUTPUTS_DIR / PROPS_CARD_JSON
+
+
+def cleared_ids(card_path: Path, players: dict[str, str], market: str) -> set[str]:
+    """Player ids the props card cleared its own bar on in `market` (its `cleared` list).
+
+    Being due has meant scoring less (`due_list_backtest.md`), so an entry is
+    tracked with units only when the props model, read against the books,
+    already wanted the bet. A missing or unreadable card clears nobody.
+    """
+    try:
+        card = json.loads(Path(card_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    by_name = {_fold(name): pid for pid, name in players.items()}
+    out: set[str] = set()
+    for row in card.get("cleared") or [] if isinstance(card, dict) else []:
+        if not isinstance(row, dict) or row.get("market") != market:
+            continue
+        for name in (row.get("model_player"), row.get("player")):
+            pid = by_name.get(_fold(name))
+            if pid:
+                out.add(pid)
+                break
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outputs", type=Path, default=OUTPUTS_DIR)
@@ -138,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
             prices=staged_prices(PROPS_STAGING, names, PROP_MARKETS[category.key]),
             removed_out=removed,
             category=category,
+            staked_ids=cleared_ids(args.outputs / PROPS_CARD.name, names, PROP_MARKETS[category.key]),
         )
     headline = load_headline(args.outputs)
     md_path.write_text(render_section(rows, headline=headline, removed=removed, note=note), encoding="utf-8")

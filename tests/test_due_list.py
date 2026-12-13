@@ -176,7 +176,7 @@ class TestTheSection:
                 "diff_low": -0.148, "diff_high": -0.063}
         headline = {"categories": {"goals": {"hit_rate": hits}, "assists": {"hit_rate": hits}}}
         text = d.render_section(rows, headline=headline)
-        assert "no units" in text and "nothing here is a selection" in text
+        assert "units only where the props card" in text and "nothing here is a selection" in text
         assert "scoring less often, not more" in text and "assisting less often, not more" in text
         assert "1+ assist, over 0.5" in text
         assert "| Due Striker | Arsenal | Everton |" in text

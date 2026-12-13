@@ -877,6 +877,7 @@ def due_rows_for(due: dict | None, event_id: str) -> list[dict]:
             "hitRate": rate,
             "rarity": round((1 - rate) ** drought, 4) if isinstance(rate, (int, float)) else None,
             "oneIn": row.get("one_in"),
+            "staked": bool(row.get("staked")),
         })
     return out
 

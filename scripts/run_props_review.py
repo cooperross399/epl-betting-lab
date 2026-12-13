@@ -14,7 +14,8 @@ import sys
 from pathlib import Path
 
 from epl_betting_lab.config import OUTPUTS_DIR, PROCESSED_DIR
-from epl_betting_lab.providers.espn_player_logs import LOG_FIELDS, fetch_understat_shaped_logs
+from epl_betting_lab.providers.espn_player_logs import fetch_understat_shaped_logs
+from epl_betting_lab.providers.understat_players import LOG_FIELDS
 from epl_betting_lab.reports.props_review import DEFAULT_SPLIT, REPORT_FILENAME, build_props_review, render
 
 

@@ -1,8 +1,8 @@
-## Sunday 13 December, 19:30 UTC — scheduled run
+## Monday 14 December, 00:45 UTC — scheduled run
 
-Already sent today; same selections (0 price move(s)).
+First card of the day; the selections are unchanged.
 
-Provider quota: 4865982 (about 1351 days at the observed burn)
+Provider quota: 4863812 (about 1351 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -96,11 +96,10 @@ Nobody playing in this round is due.
 
 ### How the recommendations have done
 
-- Settled: **245** selections, 106 won, 8 returned the stake
-- Staked: 249.74 units
-- Profit: **+2.49 units** (+1.0% on turnover)
+- Settled: **246** selections, 106 won, 8 returned the stake
+- Staked: 250.74 units
+- Profit: **+1.49 units** (+0.6% on turnover)
 - Still pending: 1
-- Played, waiting on results data: **1** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -136,4 +135,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49152780524)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49186267921)

@@ -1,8 +1,8 @@
-## Monday 14 December, 00:45 UTC — scheduled run
+## Monday 14 December, 18:34 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (11 price move(s)).
 
-Provider quota: 4863812 (about 1351 days at the observed burn)
+Provider quota: 4861433 (about 1350 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -135,4 +135,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49186267921)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49360208521)

@@ -1,10 +1,10 @@
-## Monday 14 December, 18:34 UTC — scheduled run
+## Monday 14 December, 21:32 UTC — scheduled run
 
-Already sent today; same selections (11 price move(s)).
+Already sent today; same selections (0 price move(s)).
 
-Provider quota: 4861433 (about 1350 days at the observed burn)
+Provider quota: 4859563 (about 1349 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_10_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: corners_total_9_5, team_total_home_0_5, team_total_home_1_5)
 
 ### Best bets
 
@@ -69,8 +69,8 @@ The thinnest of the three. Only 24 Conference League ties survive club resolutio
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Ajax v Getafe | `btts` | no | +106 | +5.5% | +110 | BetMGM | 1.0 |
-| Ajax v Getafe | `total_2_5` | under | -104 | +3.3% | +110 | BetMGM | 1.0 |
+| Ajax v Getafe | `total_2_5` | under | +101 | +5.2% | +125 | BetMGM | 1.0 |
+| Ajax v Getafe | `btts` | no | +103 | +4.9% | +105 | BetMGM | 1.0 |
 
 - 90 fixture(s) dropped as already kicked off: AGF Aarhus v FC Twente Enschede, AGF Aarhus v KF Egnatia, AGF Aarhus v SC Braga, AS Monaco v FC Nordsjaelland, AS Monaco v SC Freiburg, Ajax v Atalanta BC, and 84 more.
 - 17 fixture(s) left out because a club has no rating in the pool: AS Monaco v Lincoln Red Imps FC, Atalanta BC v Mjällby AIF, FC Lugano v Sint Truiden, FC Midtjylland v Hajduk Split, FC Nordsjaelland v KuPS Kuopio, FC Twente Enschede v FC Kairat, FK Borac Banja Luka v Riga FC, FK Jablonec v FC Iberia 1999, FK Kauno Žalgiris v SC Freiburg, Gent v SK Brann, Inter Club d'Escaldes v AGF Aarhus, PFC CSKA Sofia v FC Thun, Pafos FC v Hearts, Panathinaikos FC v Brighton, Red Star Belgrade v Trabzonspor, SC Braga v KF Egnatia, Universitatea Craiova v FC Copenhagen.
@@ -86,20 +86,31 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 **Being due has meant scoring less often, not more.** Seasons 2022/23 to 2025/26: listed players had a goal in 18.7% of 380 next appearances, against 28.8% for the same qualifiers when not due (n = 2,270; difference -10.2%, 95% -14.5% to -5.8%). No price-based measurement exists: historical player-prop prices were never bought.
 
-Nobody playing in this round is due.
+| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
+|:--|:--|:--|:--|--:|:--|--:|:--|:--|
+| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +240 (Fanatics) |
+| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +155 (BetRivers) |
+| Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | -105 (Fanatics) |
+| Junior Kroupi | AFC Bournemouth | Coventry City | 2026-12-19 15:00 | 13 goals, 36% of apps | 9 (8) | 1 in 58 | — | not posted |
+| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +400 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
 **Being due has meant assisting less often, not more.** Seasons 2022/23 to 2025/26: listed players had an assist in 10.3% of 448 next appearances, against 17.8% for the same qualifiers when not due (n = 2,484; difference -7.5%, 95% -10.7% to -4.3%). No price-based measurement exists: historical player-prop prices were never bought.
 
-Nobody playing in this round is due.
+| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
+|:--|:--|:--|:--|--:|:--|--:|:--|:--|
+| James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | not posted |
+| Erling Haaland | Manchester City | Hull City | 2026-12-19 15:00 | 8 assists, 20% of apps | 16 (13) | 1 in 36 | — | not posted |
+| Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | not posted |
 
 ### How the recommendations have done
 
 - Settled: **246** selections, 106 won, 8 returned the stake
 - Staked: 250.74 units
 - Profit: **+1.49 units** (+0.6% on turnover)
-- Still pending: 1
+- Still pending: 0
+- Played, waiting on results data: **1** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -113,8 +124,8 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
-- **All markets together**: **behind the close**, -1.27 points over 192 picks (95% -1.72 to -0.83).
-- `corners_1x2`: 34 of 50 picks needed, running -3.52 points, not judged yet.
+- **All markets together**: **behind the close**, -1.31 points over 193 picks (95% -1.76 to -0.86).
+- `corners_1x2`: 35 of 50 picks needed, running -3.63 points, not judged yet.
 - `team_total_home_1_5`: 29 of 50 picks needed, running -0.73 points, not judged yet.
 - `team_total_away_1_5`: 23 of 50 picks needed, running -2.34 points, not judged yet.
 - `1x2`: 22 of 50 picks needed, running -0.80 points, not judged yet.
@@ -135,4 +146,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49360208521)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49396787955)

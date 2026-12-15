@@ -1,18 +1,24 @@
-## Monday 14 December, 21:32 UTC — scheduled run
+## Tuesday 15 December, 06:32 UTC — scheduled run
 
-Already sent today; same selections (0 price move(s)).
+Selections changed: 1 added.
 
-Provider quota: 4859563 (about 1349 days at the observed burn)
+Provider quota: 4857692 (about 1349 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_10_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: corners_total_9_5, team_total_home_0_5, team_total_home_1_5)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-_None._
+| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
+|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
+| Man City v Hull | `total_2_5` | under | C | +179 | +7.1% | +210 | FanDuel | 0.6 |
 
 ### Leans
 
 _None._
+
+### What changed
+
+- **Added:** Man City v Hull total_2_5 under
 
 
 ## Beyond the Premier League
@@ -41,10 +47,10 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Como v Paris SG | `draw_no_bet` | home | +139 | +6.7% | +158 | FanDuel | 1.0 |
+| Como v Paris SG | `draw_no_bet` | home | +141 | +6.2% | +158 | FanDuel | 1.0 |
+| Como v Paris SG | `btts` | no | +179 | +5.8% | +190 | FanDuel | 1.0 |
 | Aston Villa v Dortmund | `draw_no_bet` | away | +149 | +5.8% | +164 | FanDuel | 1.0 |
-| Como v Paris SG | `btts` | no | +180 | +5.7% | +190 | FanDuel | 1.0 |
-| Inter v Liverpool | `draw_no_bet` | home | -141 | +5.5% | -130 | FanDuel | 1.3 |
+| AEK v Roma | `btts` | no | +156 | +5.1% | +160 | DraftKings | 1.0 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
@@ -57,7 +63,7 @@ Same European ratings as the Champions League, and **thinner in both directions*
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Celtic v Marseille | `total_2_5` | over | -150 | +3.7% | -129 | BetRivers | 1.29 |
-| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.4% | +102 | BetRivers | 1.0 |
+| Anderlecht v Sunderland | `total_2_5` | under | -107 | +2.2% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -70,7 +76,7 @@ The thinnest of the three. Only 24 Conference League ties survive club resolutio
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Ajax v Getafe | `total_2_5` | under | +101 | +5.2% | +125 | BetMGM | 1.0 |
-| Ajax v Getafe | `btts` | no | +103 | +4.9% | +105 | BetMGM | 1.0 |
+| Ajax v Getafe | `btts` | no | +102 | +5.1% | +105 | BetMGM | 1.0 |
 
 - 90 fixture(s) dropped as already kicked off: AGF Aarhus v FC Twente Enschede, AGF Aarhus v KF Egnatia, AGF Aarhus v SC Braga, AS Monaco v FC Nordsjaelland, AS Monaco v SC Freiburg, Ajax v Atalanta BC, and 84 more.
 - 17 fixture(s) left out because a club has no rating in the pool: AS Monaco v Lincoln Red Imps FC, Atalanta BC v Mjällby AIF, FC Lugano v Sint Truiden, FC Midtjylland v Hajduk Split, FC Nordsjaelland v KuPS Kuopio, FC Twente Enschede v FC Kairat, FK Borac Banja Luka v Riga FC, FK Jablonec v FC Iberia 1999, FK Kauno Žalgiris v SC Freiburg, Gent v SK Brann, Inter Club d'Escaldes v AGF Aarhus, PFC CSKA Sofia v FC Thun, Pafos FC v Hearts, Panathinaikos FC v Brighton, Red Star Belgrade v Trabzonspor, SC Braga v KF Egnatia, Universitatea Craiova v FC Copenhagen.
@@ -88,11 +94,11 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +240 (Fanatics) |
-| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +155 (BetRivers) |
-| Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | -105 (Fanatics) |
+| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +310 (BetMGM) |
+| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +190 (BetMGM) |
+| Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | -106 (BetRivers) |
 | Junior Kroupi | AFC Bournemouth | Coventry City | 2026-12-19 15:00 | 13 goals, 36% of apps | 9 (8) | 1 in 58 | — | not posted |
-| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +400 (Fanatics) |
+| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +330 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -106,11 +112,10 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 ### How the recommendations have done
 
-- Settled: **246** selections, 106 won, 8 returned the stake
-- Staked: 250.74 units
-- Profit: **+1.49 units** (+0.6% on turnover)
-- Still pending: 0
-- Played, waiting on results data: **1** — these are settled matches the results feed has not caught up with, so the record above is behind rather than still accumulating.
+- Settled: **247** selections, 106 won, 8 returned the stake
+- Staked: 251.74 units
+- Profit: **+0.49 units** (+0.2% on turnover)
+- Still pending: 1
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -146,4 +151,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49396787955)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49479147270)

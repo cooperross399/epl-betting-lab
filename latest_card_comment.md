@@ -1,8 +1,8 @@
-## Tuesday 15 December, 06:32 UTC — scheduled run
+## Tuesday 15 December, 22:28 UTC — scheduled run
 
-Selections changed: 1 added.
+Already sent today; same selections (14 price move(s)).
 
-Provider quota: 4857692 (about 1349 days at the observed burn)
+Provider quota: 4849535 (about 1347 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -10,15 +10,11 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Man City v Hull | `total_2_5` | under | C | +179 | +7.1% | +210 | FanDuel | 0.6 |
+| Man City v Hull | `total_2_5` | under | C | +176 | +7.5% | +210 | FanDuel | 0.6 |
 
 ### Leans
 
 _None._
-
-### What changed
-
-- **Added:** Man City v Hull total_2_5 under
 
 
 ## Beyond the Premier League
@@ -75,8 +71,8 @@ The thinnest of the three. Only 24 Conference League ties survive club resolutio
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Ajax v Getafe | `total_2_5` | under | +101 | +5.2% | +125 | BetMGM | 1.0 |
-| Ajax v Getafe | `btts` | no | +102 | +5.1% | +105 | BetMGM | 1.0 |
+| Ajax v Getafe | `total_2_5` | under | +104 | +5.6% | +130 | BetMGM | 1.0 |
+| Ajax v Getafe | `btts` | no | -103 | +4.7% | -102 | BetMGM | 1.02 |
 
 - 90 fixture(s) dropped as already kicked off: AGF Aarhus v FC Twente Enschede, AGF Aarhus v KF Egnatia, AGF Aarhus v SC Braga, AS Monaco v FC Nordsjaelland, AS Monaco v SC Freiburg, Ajax v Atalanta BC, and 84 more.
 - 17 fixture(s) left out because a club has no rating in the pool: AS Monaco v Lincoln Red Imps FC, Atalanta BC v Mjällby AIF, FC Lugano v Sint Truiden, FC Midtjylland v Hajduk Split, FC Nordsjaelland v KuPS Kuopio, FC Twente Enschede v FC Kairat, FK Borac Banja Luka v Riga FC, FK Jablonec v FC Iberia 1999, FK Kauno Žalgiris v SC Freiburg, Gent v SK Brann, Inter Club d'Escaldes v AGF Aarhus, PFC CSKA Sofia v FC Thun, Pafos FC v Hearts, Panathinaikos FC v Brighton, Red Star Belgrade v Trabzonspor, SC Braga v KF Egnatia, Universitatea Craiova v FC Copenhagen.
@@ -94,11 +90,11 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +310 (BetMGM) |
-| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +190 (BetMGM) |
-| Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | -106 (BetRivers) |
+| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +280 (Fanatics) |
+| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +180 (BetMGM) |
+| Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +110 (BetMGM) |
 | Junior Kroupi | AFC Bournemouth | Coventry City | 2026-12-19 15:00 | 13 goals, 36% of apps | 9 (8) | 1 in 58 | — | not posted |
-| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +330 (Fanatics) |
+| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +340 (MyBookie.ag) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -151,4 +147,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49479147270)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/49662359535)

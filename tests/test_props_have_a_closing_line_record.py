@@ -181,3 +181,13 @@ def test_the_workflow_keeps_the_prices_privately_and_the_cards_in_state():
     assert "price_feed.csv price_feed_extra.csv price_feed_props.csv" in text
     assert 'REPLACING="price_feed.csv|price_feed|price_feed_props.csv|price_feed_props"' in text
     assert "record_props_prices.py --merge-from" in text
+
+
+def test_no_staked_prop_still_puts_a_line_on_the_card(tmp_path):
+    """From 2026-12-13 nothing cleared the props bar, and an absent line read
+    as a step that never ran."""
+    feed_path = tmp_path / "price_feed_props.csv"
+    _feed().to_csv(feed_path, index=False)
+    props_clv.save_props_clv_reports(tmp_path, feed_path=feed_path)
+    lines = closing_line_check(tmp_path)
+    assert any(line.startswith("- **Player props**") for line in lines)

@@ -370,6 +370,19 @@ jobs:
           ENTRIES=""
           SHRANK=""
           for FEED in price_feed.csv price_feed_extra.csv; do
+            # Onto the tip this commit parents on: another writer (Matchday
+            # Refresh) may have pushed since the restore above. On 2026-12-13
+            # one did, the guard below refused, and the 19:30 slot's 3,290
+            # prices were lost. Merging keeps every branch row and adds this
+            # run's, so the guard still runs and the race cannot trip it.
+            if [ -n "$PARENT" ] && [ -s "data/processed/$FEED" ]; then
+              TIP=$(mktemp)
+              if python scripts/price_feed_branch.py show "$PARENT" "$FEED" > "$TIP" 2>/dev/null && [ -s "$TIP" ]; then
+                python scripts/price_feed_branch.py merge "$TIP" "data/processed/$FEED" \
+                  || echo "::warning::$FEED could not be merged onto the tip; the shrink guard decides."
+              fi
+              rm -f "$TIP"
+            fi
             if [ -s "data/processed/$FEED" ]; then
               NOW_ROWS=$(wc -l < "data/processed/$FEED" | tr -d ' ')
               WAS_ROWS=0

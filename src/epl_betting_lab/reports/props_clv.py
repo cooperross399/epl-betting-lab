@@ -343,7 +343,10 @@ def props_verdicts(frame: pd.DataFrame) -> list[dict[str, Any]]:
     `MIN_PICKS_FOR_VERDICT` picks; under that it carries its running mean.
     """
     if frame.empty:
-        return []
+        # Said on the card rather than left out: an absent line reads as a
+        # step that did not run (it read that way from 2026-12-13, when the
+        # props bar moved to 3.5% on the blend and nothing cleared it).
+        return [{"market": ALL_PROPS, "picks": 0, "verdict": TOO_FEW}]
     captured = frame[frame["state"] == CAPTURED].copy()
     captured["clv_points_book"] = pd.to_numeric(captured["clv_points_book"], errors="coerce")
     captured = captured.dropna(subset=["clv_points_book"])
@@ -363,7 +366,7 @@ def render_props_verdicts(verdicts: Sequence[Mapping[str, Any]]) -> list[str]:
         return []
     if pooled["verdict"] == TOO_FEW:
         if not pooled.get("picks"):
-            return ["- **Player props**: no staked prop has a later price on file yet."]
+            return ["- **Player props**: no staked prop with a price before kick-off on file yet."]
         return [
             f"- **Player props** (same book's later price): {pooled['picks']} of "
             f"{MIN_PICKS_FOR_VERDICT} picks needed, running {pooled['clv_mean']:+.2f} "

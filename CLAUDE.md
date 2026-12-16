@@ -406,6 +406,23 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-16 (72-hour upgrade): a Closing Snapshot that loses the race to
+  Matchday Refresh still publishes.** On 2026-12-13 a Matchday Refresh
+  (19:22-19:31 UTC) pushed to the private feed between the 19:30 Closing
+  Snapshot's restore and its publish; the snapshot's copy was 2 lines short
+  of the new tip (1,025,172 against 1,025,174), the shrink guard refused, and
+  that slot's 3,290 near-kickoff prices never reached the feed (the only
+  failed snapshot of 95 since the token was fixed). The publish step now
+  merges its copy onto the tip it parents on (`price_feed_branch.py merge`:
+  every tip line kept, this run's new rows added) before the guard, which
+  still runs and still refuses a shrink. Also: the card's closing-line
+  section always carries a "Player props" line; with no staked prop on file
+  it said nothing, which read as a step that never ran (from 12-13 no prop
+  cleared the anchored 3.5% props bar; the props feed held 17,693 prices by
+  12-16). Record at the time: 247 settled, +0.49u (+0.2%) on 251.74u; team
+  CLV -1.31 points over 193 picks (95% -1.76 to -0.86), behind the close.
+  No bar, stake or market moved; no demonstrated edge.
+  `tests/test_a_feed_writer_race_loses_no_snapshot.py`.
 - **2026-12-13: props answer to the books, and the Due List stakes only
   where the props model agrees (Cooper: "evaluate the profitability of our
   props and due lists and find a way for those to make money").** Graded on

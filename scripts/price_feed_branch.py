@@ -21,6 +21,12 @@ and every reader reads that.
     entry PATH      split the local feed at PATH into day files, write them
                     and their tree into the object store, and print the
                     `git mktree` line naming that tree.
+    merge BRANCH LOCAL
+                    rewrite LOCAL as every line of BRANCH (a copy `show`
+                    printed) followed by each LOCAL row BRANCH does not
+                    already hold. Never drops a branch row, so a feed merged
+                    this way cannot shrink. Headers that differ: LOCAL is
+                    left alone and the command exits 1.
 
 Standard library only: the board's workflow runs it too.
 """
@@ -103,6 +109,28 @@ def entry(path: Path) -> str:
     return f"040000 tree {tree}\t{shard_dir(path.name)}"
 
 
+def merge(branch: Path, local: Path) -> tuple[int, int]:
+    """Branch rows, then the local rows the branch lacks. Returns (before, after) rows.
+
+    Two workflows write one branch. On 2026-12-13 a Matchday Refresh pushed
+    between the Closing Snapshot's restore and its publish, the snapshot's
+    feed was then 2 lines short of the new tip, the shrink guard refused, and
+    that slot's 3,290 near-kickoff prices were lost. Merging onto the tip the
+    publish step is about to parent on removes the race without loosening the
+    guard: it still runs, after this, and can no longer be tripped by it.
+    """
+    theirs = _lines(branch.read_bytes())
+    mine = _lines(local.read_bytes()) if local.is_file() else []
+    if not theirs:
+        return (max(len(mine) - 1, 0),) * 2
+    if mine and mine[0] != theirs[0]:
+        raise LookupError(f"{local} and {branch} have different headers; not merged")
+    held = set(theirs[1:])
+    extra = [line for line in mine[1:] if line not in held]
+    local.write_bytes(b"".join(theirs + extra))
+    return max(len(mine) - 1, 0), len(theirs) - 1 + len(extra)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -111,10 +139,16 @@ def main(argv: list[str] | None = None) -> int:
     shown.add_argument("name")
     entered = commands.add_parser("entry")
     entered.add_argument("path", type=Path)
+    merged = commands.add_parser("merge")
+    merged.add_argument("branch", type=Path)
+    merged.add_argument("local", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "show":
             sys.stdout.buffer.write(show(args.ref, args.name))
+        elif args.command == "merge":
+            before, after = merge(args.branch, args.local)
+            print(f"{args.local.name}: {before} local row(s) merged onto the tip, {after} now.")
         else:
             print(entry(args.path))
     except (LookupError, OSError) as exc:

@@ -1,8 +1,8 @@
-## Thursday 17 December, 11:03 UTC — scheduled run
+## Thursday 17 December, 12:02 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (3 price move(s)).
 
-Provider quota: 4835990 (about 1343 days at the observed burn)
+Provider quota: 4835625 (about 1343 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -10,7 +10,7 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Man City v Hull | `total_2_5` | under | C | +174 | +7.7% | +210 | FanDuel | 0.6 |
+| Man City v Hull | `total_2_5` | under | C | +175 | +7.6% | +210 | FanDuel | 0.6 |
 
 ### Leans
 
@@ -136,4 +136,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50036596572)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50047040213)

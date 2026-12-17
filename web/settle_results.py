@@ -333,6 +333,12 @@ def first_published(boards: list[dict], day: date) -> tuple[dict, str | None]:
     filed under its window start spans three dates here, and only the first of
     them could ever have matched even once the filing was consistent.
 
+    Since 2026-12-17 the PICK on that copy is the one the card held at
+    kick-off: `web/kickoff_picks.py` runs before this step and rewrites a
+    played fixture's pick from the archived cards, keeping the replaced one
+    as `firstPick`. What follows is the rule for the board copy and for the
+    price of a pick that stood.
+
     First publication wins, which is the convention `live_clv`'s
     `first_recommendations` already uses. The pick that was advertised first is
     the one the record owes an answer for, and a board frozen later -- after a
@@ -393,8 +399,9 @@ STAKE_RULE = (
 #: Bumped whenever the way a kept night is graded or counted changes, so every
 #: kept night is settled again rather than keeping its old units. 2: the 1u
 #: ladder and units on every record (2026-11-21). 3: one prop per player per
-#: match (2026-12-13).
-GRADING = 3
+#: match (2026-12-13). 4: team picks are the card's at kick-off, not the first
+#: board's (2026-12-17, `web/kickoff_picks.py`).
+GRADING = 4
 
 #: The four records the night and the season carry units for, plus the props
 #: and the Due List.

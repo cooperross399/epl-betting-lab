@@ -300,6 +300,9 @@ jobs:
         run: |
           python web/build_board_json.py --lab . --out dist/data
           python web/site_history.py --data dist/data
+          # A played fixture's frozen pick becomes the one the card held at
+          # kick-off (Cooper, 2026-12-17), read from the archived cards.
+          python web/kickoff_picks.py --lab . --data dist/data
           # Tackles props are graded from the props card's FPL logs, carried in
           # the matchday-state artifact; absent, those props stay ungraded.
           python web/settle_results.py --data dist/data --sport epl \

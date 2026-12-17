@@ -406,6 +406,26 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-17: the site grades the team pick the card held at kick-off
+  (Cooper, on a decision card: "Grade the kick-off card, restate past").** The
+  record graded only the board frozen the first time a round's date was
+  built, up to weeks before kick-off, while the card is rebuilt three times a
+  day. Checked against the card feed: of 54 graded team picks, 33 were not on
+  the card at kick-off (-4.97u) and 21 were (+0.79u); all 8 graded on 12-14
+  December had been dropped on 7 December by the anchored 3.5% bar.
+  `web/kickoff_picks.py` runs in Publish Board after `site_history.py` and
+  before settlement: for each played fixture the last archived card that
+  generated before kick-off (and whose window holds the fixture) decides the
+  pick, at the price on the first card of the unbroken run that named it; a
+  frozen pick that stood is untouched, a replaced one is kept as `firstPick`,
+  and a decided game carries `pickBasis` and is never decided again. No card
+  on file before kick-off: the frozen pick stands (`pickBasis: "first
+  board"`). `GRADING = 4` restates every kept night. Props and the Due List
+  keep the first-published rule. This supersedes "first publication wins"
+  for team picks on the site only; the card-feed record (`card_scoreboard`)
+  still scores every selection any card named, at its first price. No model,
+  bar, stake or market moved; no demonstrated edge.
+  `tests/test_the_site_grades_the_pick_the_card_held_at_kickoff.py`.
 - **2026-12-16 (72-hour upgrade): a Closing Snapshot that loses the race to
   Matchday Refresh still publishes.** On 2026-12-13 a Matchday Refresh
   (19:22-19:31 UTC) pushed to the private feed between the 19:30 Closing

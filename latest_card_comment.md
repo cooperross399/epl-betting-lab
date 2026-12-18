@@ -1,8 +1,8 @@
-## Friday 18 December, 09:04 UTC — scheduled run
+## Friday 18 December, 10:51 UTC — scheduled run
 
-Selections changed: 1 added.
+Already sent today; same selections (21 price move(s)).
 
-Provider quota: 4829119 (about 1341 days at the observed burn)
+Provider quota: 4828756 (about 1341 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -10,15 +10,11 @@ Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corner
 
 | Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
 |:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Man City v Hull | `total_2_5` | under | C | +179 | +7.1% | +210 | FanDuel | 0.6 |
+| Man City v Hull | `total_2_5` | under | C | +178 | +7.2% | +210 | FanDuel | 0.6 |
 
 ### Leans
 
 _None._
-
-### What changed
-
-- **Added:** Man City v Hull total_2_5 under
 
 
 ## Beyond the Premier League
@@ -94,7 +90,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | +600 (FanDuel) |
+| James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | +650 (FanDuel) |
 | Erling Haaland | Manchester City | Hull City | 2026-12-19 15:00 | 8 assists, 20% of apps | 16 (13) | 1 in 36 | — | not posted |
 | Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | +120 (FanDuel) |
 
@@ -140,4 +136,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50261461497)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50278734659)

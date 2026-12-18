@@ -1,16 +1,14 @@
-## Friday 18 December, 10:51 UTC — scheduled run
+## Friday 18 December, 15:46 UTC — scheduled run
 
-Already sent today; same selections (21 price move(s)).
+Already sent today; same selections (26 price move(s)).
 
-Provider quota: 4828756 (about 1341 days at the observed burn)
+Provider quota: 4826567 (about 1340 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
-|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Man City v Hull | `total_2_5` | under | C | +178 | +7.2% | +210 | FanDuel | 0.6 |
+_None._
 
 ### Leans
 
@@ -79,10 +77,10 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +320 (BetMGM) |
-| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +185 (BetMGM) |
+| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +180 (BetMGM) |
 | Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +145 (DraftKings) |
 | Junior Kroupi | AFC Bournemouth | Coventry City | 2026-12-19 15:00 | 13 goals, 36% of apps | 9 (8) | 1 in 58 | — | not posted |
-| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +370 (DraftKings) |
+| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +390 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -92,7 +90,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | +650 (FanDuel) |
 | Erling Haaland | Manchester City | Hull City | 2026-12-19 15:00 | 8 assists, 20% of apps | 16 (13) | 1 in 36 | — | not posted |
-| Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | +120 (FanDuel) |
+| Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | +125 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -136,4 +134,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50278734659)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50328954492)

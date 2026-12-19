@@ -406,6 +406,22 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-19 (72-hour upgrade): nothing on the card changed, because
+  nothing measured passed.** Every run since 12-16 was green, the 12-13
+  snapshot race fix held (two Closing Snapshots published), and the card
+  staked nothing new: the 12-18 card held no best bet and no lean, and its
+  one best-bet row (Man City v Hull under 2.5 at +198, +6.3% on the anchored
+  rule) ranked below the C tier on the under-2.5 caution, so 0u (it was
+  0.6u at +210 on 12-16, when its edge was +7.6%). No prop has cleared the
+  3.5% bar since 12-13. Record: 247 settled, +0.49u (+0.2%) on 251.74u, one
+  pending; Beyond 130 settled, -4.87u; team CLV -1.31 points over 193 picks
+  (95% -1.76 to -0.86), behind the close. Two pages were wrong and are
+  fixed: the Methods page's "bet down to" entry said a player prop needs 8
+  points (it is `PROPS_EDGE_THRESHOLD`, 3.5 on the blend, since 12-13), and
+  the hub's About page (cooperross399.github.io) said the EPL card picks
+  only the 2.5 line, BTTS and draw no bet and "never" the match result. No
+  bar, stake or market moved; no demonstrated edge.
+  `tests/test_the_methods_page_states_the_props_bar_the_card_uses.py`.
 - **2026-12-17: the site grades the team pick the card held at kick-off
   (Cooper, on a decision card: "Grade the kick-off card, restate past").** The
   record graded only the board frozen the first time a round's date was

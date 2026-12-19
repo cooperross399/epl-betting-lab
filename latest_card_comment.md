@@ -1,24 +1,20 @@
-## Saturday 19 December, 10:18 UTC — scheduled run
+## Saturday 19 December, 14:58 UTC — scheduled run
 
-Already sent today; same selections (6 price move(s)).
+Already sent today; same selections (19 price move(s)).
 
-Provider quota: 4819449 (about 1338 days at the observed burn)
+Provider quota: 4814011 (about 1337 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-_None._
+| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
+|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
+| Man City v Hull | `total_2_5` | under | C | +184 | +7.9% | +225 | FanDuel | 0.6 |
 
 ### Leans
 
 _None._
-
-### Player props
-
-- Nott'm Forest v Everton — **Vitaliy Mykolenko** `player_to_receive_card` Yes at +550 (DraftKings), bet down to +549, 0.4u
-
-_Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 
 ## Beyond the Premier League
@@ -48,7 +44,7 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Como v Paris SG | `draw_no_bet` | home | +141 | +6.2% | +158 | FanDuel | 1.0 |
-| Aston Villa v Dortmund | `draw_no_bet` | away | +149 | +5.8% | +164 | FanDuel | 1.0 |
+| Aston Villa v Dortmund | `draw_no_bet` | away | +148 | +5.9% | +164 | FanDuel | 1.0 |
 | Como v Paris SG | `btts` | no | +179 | +5.8% | +190 | FanDuel | 1.0 |
 | AEK v Roma | `btts` | no | +155 | +5.2% | +160 | DraftKings | 1.0 |
 
@@ -62,8 +58,8 @@ Same European ratings as the Champions League, and **thinner in both directions*
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Celtic v Marseille | `total_2_5` | over | -150 | +3.7% | -129 | BetRivers | 1.29 |
-| Anderlecht v Sunderland | `total_2_5` | under | -107 | +2.2% | +102 | BetRivers | 1.0 |
+| Celtic v Marseille | `draw_no_bet` | home | -160 | +7.3% | -148 | FanDuel | 1.48 |
+| Anderlecht v Sunderland | `total_2_5` | under | -110 | +2.9% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -82,7 +78,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +330 (Fanatics) |
+| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +340 (DraftKings) |
 | Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +185 (BetMGM) |
 | Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +145 (DraftKings) |
 | Junior Kroupi | AFC Bournemouth | Coventry City | 2026-12-19 15:00 | 13 goals, 36% of apps | 9 (8) | 1 in 58 | — | not posted |
@@ -96,7 +92,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | +650 (FanDuel) |
 | Erling Haaland | Manchester City | Hull City | 2026-12-19 15:00 | 8 assists, 20% of apps | 16 (13) | 1 in 36 | — | not posted |
-| Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | +120 (FanDuel) |
+| Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | +110 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -140,4 +136,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50474750342)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50501218484)

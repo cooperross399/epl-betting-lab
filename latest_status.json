@@ -2,10 +2,10 @@
   "date": "2026-12-20",
   "degraded": "false",
   "trigger": "schedule",
-  "run_url": "https://github.com/cooperross399/epl-betting-lab/actions/runs/50612534767",
+  "run_url": "https://github.com/cooperross399/epl-betting-lab/actions/runs/50641457158",
   "card": "rendered",
   "freshness": {
-    "checked": 31,
+    "checked": 17,
     "unchecked": 0,
     "faults": 0,
     "clean": true

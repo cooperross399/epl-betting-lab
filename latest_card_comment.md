@@ -1,10 +1,10 @@
-## Sunday 20 December, 10:26 UTC — scheduled run
+## Sunday 20 December, 15:13 UTC — scheduled run
 
-Already sent today; same selections (9 price move(s)).
+Already sent today; same selections (6 price move(s)).
 
-Provider quota: 4806213 (about 1335 days at the observed burn)
+Provider quota: 4803162 (about 1334 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_total_9_5, corners_total_10_5, team_total_home_1_5, team_total_home_2_5** (excluded: corners_1x2, team_total_home_0_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5)
 
 ### Best bets
 
@@ -78,15 +78,12 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +195 (BetMGM) |
 | Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +145 (DraftKings) |
-| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +425 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
 **Being due has meant assisting less often, not more.** Seasons 2022/23 to 2025/26: listed players had an assist in 10.3% of 448 next appearances, against 17.8% for the same qualifiers when not due (n = 2,484; difference -7.5%, 95% -10.7% to -4.3%). No price-based measurement exists: historical player-prop prices were never bought.
 
-| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
-|:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | +650 (FanDuel) |
+Nobody playing in this round is due.
 
 ### How the recommendations have done
 
@@ -122,7 +119,7 @@ Consensus CLV on each market's picks, judged once it has 50 with a closing price
 - `total_2_5`: 3 of 50 picks needed, running -1.71 points, not judged yet.
 - `team_total_home_0_5`: 2 of 50 picks needed, running +0.11 points, not judged yet.
 - `team_total_away_2_5`: 1 of 50 picks needed, running -0.35 points, not judged yet.
-- **Player props**: no staked prop with a price before kick-off on file yet.
+- **Player props** (same book's later price): 1 of 50 picks needed, running +0.00 points, not judged yet.
 
 ---
 
@@ -130,4 +127,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50612534767)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50641457158)

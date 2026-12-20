@@ -1,20 +1,22 @@
-## Saturday 19 December, 14:58 UTC — scheduled run
+## Sunday 20 December, 09:18 UTC — scheduled run
 
-Already sent today; same selections (19 price move(s)).
+Selections changed: 1 dropped.
 
-Provider quota: 4814011 (about 1337 days at the observed burn)
+Provider quota: 4806467 (about 1335 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
-|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
-| Man City v Hull | `total_2_5` | under | C | +184 | +7.9% | +225 | FanDuel | 0.6 |
+_None._
 
 ### Leans
 
 _None._
+
+### What changed
+
+- **Dropped:** Man City v Hull total_2_5 under
 
 
 ## Beyond the Premier League
@@ -58,8 +60,8 @@ Same European ratings as the Champions League, and **thinner in both directions*
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Celtic v Marseille | `draw_no_bet` | home | -160 | +7.3% | -148 | FanDuel | 1.48 |
-| Anderlecht v Sunderland | `total_2_5` | under | -110 | +2.9% | +102 | BetRivers | 1.0 |
+| Celtic v Marseille | `draw_no_bet` | home | -160 | +7.4% | -148 | FanDuel | 1.48 |
+| Anderlecht v Sunderland | `total_2_5` | under | -110 | +2.8% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -78,11 +80,9 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Fulham | 2026-12-19 15:00 | 10 goals, 28% of apps | 20 (8) | 1 in 671 | — | +340 (DraftKings) |
-| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +185 (BetMGM) |
+| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +195 (BetMGM) |
 | Viktor Gyökeres | Arsenal | Manchester United | 2026-12-20 16:30 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +145 (DraftKings) |
-| Junior Kroupi | AFC Bournemouth | Coventry City | 2026-12-19 15:00 | 13 goals, 36% of apps | 9 (8) | 1 in 58 | — | not posted |
-| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +390 (DraftKings) |
+| Zian Flemming | Ipswich Town | Brighton & Hove Albion | 2026-12-20 14:00 | 11 goals, 34% of apps | 8 (8) | 1 in 29 | — | +425 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -91,15 +91,13 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | James Garner | Everton | Nottingham Forest | 2026-12-20 14:00 | 7 assists, 18% of apps | 18 (13) | 1 in 39 | — | +650 (FanDuel) |
-| Erling Haaland | Manchester City | Hull City | 2026-12-19 15:00 | 8 assists, 20% of apps | 16 (13) | 1 in 36 | — | not posted |
-| Rayan Cherki | Manchester City | Hull City | 2026-12-19 15:00 | 12 assists, 27% of apps | 11 (8) | 1 in 33 | — | +110 (FanDuel) |
 
 ### How the recommendations have done
 
-- Settled: **247** selections, 106 won, 8 returned the stake
-- Staked: 251.74 units
-- Profit: **+0.49 units** (+0.2% on turnover)
-- Still pending: 1
+- Settled: **248** selections, 106 won, 8 returned the stake
+- Staked: 252.34 units
+- Profit: **-0.11 units** (-0.0% on turnover)
+- Still pending: 0
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -113,7 +111,7 @@ This is the only out-of-sample evidence this project has. It will take a long ti
 
 Consensus CLV on each market's picks, judged once it has 50 with a closing price. Cutting or raising a market is your call; this says where the evidence points.
 
-- **All markets together**: **behind the close**, -1.31 points over 193 picks (95% -1.76 to -0.86).
+- **All markets together**: **behind the close**, -1.31 points over 194 picks (95% -1.76 to -0.86).
 - `corners_1x2`: 35 of 50 picks needed, running -3.63 points, not judged yet.
 - `team_total_home_1_5`: 29 of 50 picks needed, running -0.73 points, not judged yet.
 - `team_total_away_1_5`: 23 of 50 picks needed, running -2.34 points, not judged yet.
@@ -125,8 +123,8 @@ Consensus CLV on each market's picks, judged once it has 50 with a closing price
 - `team_total_away_0_5`: 5 of 50 picks needed, running -2.86 points, not judged yet.
 - `btts`: 4 of 50 picks needed, running -0.77 points, not judged yet.
 - `team_total_home_2_5`: 3 of 50 picks needed, running -2.58 points, not judged yet.
+- `total_2_5`: 3 of 50 picks needed, running -1.71 points, not judged yet.
 - `team_total_home_0_5`: 2 of 50 picks needed, running +0.11 points, not judged yet.
-- `total_2_5`: 2 of 50 picks needed, running -1.69 points, not judged yet.
 - `team_total_away_2_5`: 1 of 50 picks needed, running -0.35 points, not judged yet.
 - **Player props**: no staked prop with a price before kick-off on file yet.
 
@@ -136,4 +134,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50501218484)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50605952536)

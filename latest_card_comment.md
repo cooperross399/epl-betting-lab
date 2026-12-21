@@ -1,8 +1,8 @@
-## Monday 21 December, 10:07 UTC — scheduled run
+## Monday 21 December, 12:19 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (10 price move(s)).
 
-Provider quota: 4797829 (about 1332 days at the observed burn)
+Provider quota: 4797503 (about 1332 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -16,7 +16,7 @@ _None._
 
 ### Player props
 
-- Chelsea v Aston Villa — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1500 (Fanatics), bet down to +1458, 0.4u
+- Chelsea v Aston Villa — **Jordan Henderson** `player_goal_scorer_anytime` Yes at +1500 (Fanatics), bet down to +1435, 0.4u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
@@ -83,7 +83,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +175 (FanDuel) |
+| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +200 (BetMGM) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -133,4 +133,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50775789455)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50797928671)

@@ -1,10 +1,10 @@
-## Monday 21 December, 18:55 UTC — scheduled run
+## Tuesday 22 December, 09:48 UTC — scheduled run
 
-Already sent today; same selections (10 price move(s)).
+First card of the day; the selections are unchanged.
 
-Provider quota: 4794038 (about 1331 days at the observed burn)
+Provider quota: 4788207 (about 1330 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5** (excluded: corners_1x2, corners_total_9_5, corners_total_10_5, team_total_away_2_5)
 
 ### Best bets
 
@@ -42,9 +42,9 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Como v Paris SG | `draw_no_bet` | home | +141 | +6.2% | +158 | FanDuel | 1.0 |
-| Aston Villa v Dortmund | `draw_no_bet` | away | +149 | +5.9% | +164 | FanDuel | 1.0 |
-| Como v Paris SG | `btts` | no | +179 | +5.8% | +190 | FanDuel | 1.0 |
-| AEK v Roma | `btts` | no | +155 | +5.2% | +160 | DraftKings | 1.0 |
+| Como v Paris SG | `btts` | no | +177 | +6.1% | +190 | FanDuel | 1.0 |
+| AEK v Roma | `btts` | no | +151 | +5.9% | +160 | DraftKings | 1.0 |
+| Inter v Liverpool | `draw_no_bet` | home | -140 | +5.2% | -130 | FanDuel | 1.3 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
@@ -56,9 +56,8 @@ Same European ratings as the Champions League, and **thinner in both directions*
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Celtic v Marseille | `draw_no_bet` | home | -160 | +7.4% | -148 | FanDuel | 1.48 |
-| Anderlecht v Sunderland | `btts` | no | +114 | +6.5% | +124 | FanDuel | 1.0 |
-| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.4% | +102 | BetRivers | 1.0 |
+| Celtic v Marseille | `draw_no_bet` | home | -157 | +5.0% | -148 | FanDuel | 1.48 |
+| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.5% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -77,13 +76,21 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Danny Welbeck | Chelsea | Aston Villa | 2026-12-21 20:00 | 13 goals, 27% of apps | 17 (8) | 1 in 212 | — | +185 (Fanatics) |
+| Harry Wilson | Leeds United | Aston Villa | 2026-12-26 12:30 | 10 goals, 28% of apps | 21 (8) | 1 in 929 | — | +380 (BetMGM) |
+| Danny Welbeck | Chelsea | Coventry City | 2026-12-27 14:00 | 13 goals, 27% of apps | 18 (8) | 1 in 290 | — | +160 (Fanatics) |
+| Viktor Gyökeres | Arsenal | Crystal Palace | 2026-12-27 19:00 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +170 (DraftKings) |
+| Junior Kroupi | AFC Bournemouth | Tottenham Hotspur | 2026-12-26 15:00 | 13 goals, 36% of apps | 10 (8) | 1 in 92 | — | not posted |
+| Zian Flemming | Ipswich Town | Brentford | 2026-12-26 15:00 | 11 goals, 34% of apps | 9 (8) | 1 in 45 | — | +310 (Fanatics) |
+| Antoine Semenyo | Manchester City | Newcastle United | 2026-12-26 20:00 | 17 goals, 41% of apps | 6 (6) | 1 in 23 | — | +290 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
 **Being due has meant assisting less often, not more.** Seasons 2022/23 to 2025/26: listed players had an assist in 10.3% of 448 next appearances, against 17.8% for the same qualifiers when not due (n = 2,484; difference -7.5%, 95% -10.7% to -4.3%). No price-based measurement exists: historical player-prop prices were never bought.
 
-Nobody playing in this round is due.
+| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
+|:--|:--|:--|:--|--:|:--|--:|:--|:--|
+| Rayan Cherki | Manchester City | Newcastle United | 2026-12-26 20:00 | 12 assists, 27% of apps | 12 (8) | 1 in 46 | — | +190 (FanDuel) |
+| Erling Haaland | Manchester City | Newcastle United | 2026-12-26 20:00 | 8 assists, 20% of apps | 17 (13) | 1 in 44 | — | not posted |
 
 ### How the recommendations have done
 
@@ -96,7 +103,7 @@ Nobody playing in this round is due.
 
 Each selection is scored at the first price a card offered it, and only rows the card staked are counted — a lean carries no stake and is not a recommendation.
 
-**Beyond the Premier League is not in these numbers.** 10 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 130 settled, 48 won, 9 returned the stake, -4.87 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
+**Beyond the Premier League is not in these numbers.** 9 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 130 settled, 48 won, 9 returned the stake, -4.87 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
 
 This is the only out-of-sample evidence this project has. It will take a long time to mean anything: separating a real 5% edge from zero needs roughly 1,500 settled bets.
 
@@ -119,7 +126,7 @@ Consensus CLV on each market's picks, judged once it has 50 with a closing price
 - `total_2_5`: 3 of 50 picks needed, running -1.71 points, not judged yet.
 - `team_total_home_0_5`: 2 of 50 picks needed, running +0.11 points, not judged yet.
 - `team_total_away_2_5`: 1 of 50 picks needed, running -0.35 points, not judged yet.
-- **Player props** (same book's later price): 1 of 50 picks needed, running +0.00 points, not judged yet.
+- **Player props** (same book's later price): 2 of 50 picks needed, running +0.21 points, not judged yet.
 
 ---
 
@@ -127,4 +134,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/50873046450)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/51024846586)

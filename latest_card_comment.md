@@ -1,8 +1,8 @@
-## Friday 25 December, 16:29 UTC — scheduled run
+## Saturday 26 December, 09:16 UTC — scheduled run
 
-Already sent today; same selections (8 price move(s)).
+First card of the day; the selections are unchanged.
 
-Provider quota: 4766992 (about 1324 days at the observed burn)
+Provider quota: 4764964 (about 1323 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5** (excluded: corners_1x2, corners_total_9_5, corners_total_10_5, team_total_away_2_5)
 
@@ -18,8 +18,8 @@ _Priced but not on the fixture slate yet, so not rated on this card: Everton v M
 
 ### Player props
 
-- Fulham v Brighton — **Sander Berge** `player_shots` Over@1.5 at +410 (FanDuel), bet down to +390, 0.6u
-- Crystal Palace v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +950 (DraftKings), bet down to +927, 0.4u
+- Fulham v Brighton — **Sander Berge** `player_shots` Over@1.5 at +420 (FanDuel), bet down to +392, 0.6u
+- Crystal Palace v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +950 (DraftKings), bet down to +944, 0.4u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
@@ -96,12 +96,12 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Aston Villa | 2026-12-26 12:30 | 10 goals, 28% of apps | 21 (8) | 1 in 929 | — | +400 (Fanatics) |
+| Harry Wilson | Leeds United | Aston Villa | 2026-12-26 12:30 | 10 goals, 28% of apps | 21 (8) | 1 in 929 | — | +400 (BetMGM) |
 | Danny Welbeck | Chelsea | Coventry City | 2026-12-27 14:00 | 13 goals, 27% of apps | 18 (8) | 1 in 290 | — | +160 (BetMGM) |
-| Viktor Gyökeres | Arsenal | Crystal Palace | 2026-12-27 19:00 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +160 (DraftKings) |
+| Viktor Gyökeres | Arsenal | Crystal Palace | 2026-12-27 19:00 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +160 (FanDuel) |
 | Junior Kroupi | AFC Bournemouth | Tottenham Hotspur | 2026-12-26 15:00 | 13 goals, 36% of apps | 10 (8) | 1 in 92 | — | not posted |
-| Zian Flemming | Ipswich Town | Brentford | 2026-12-26 15:00 | 11 goals, 34% of apps | 9 (8) | 1 in 45 | — | +270 (DraftKings) |
-| Antoine Semenyo | Manchester City | Newcastle United | 2026-12-26 20:00 | 17 goals, 41% of apps | 6 (6) | 1 in 23 | — | +350 (Fanatics) |
+| Zian Flemming | Ipswich Town | Brentford | 2026-12-26 15:00 | 11 goals, 34% of apps | 9 (8) | 1 in 45 | — | +255 (DraftKings) |
+| Antoine Semenyo | Manchester City | Newcastle United | 2026-12-26 20:00 | 17 goals, 41% of apps | 6 (6) | 1 in 23 | — | +310 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -109,7 +109,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Rayan Cherki | Manchester City | Newcastle United | 2026-12-26 20:00 | 12 assists, 27% of apps | 12 (8) | 1 in 46 | — | +190 (FanDuel) |
+| Rayan Cherki | Manchester City | Newcastle United | 2026-12-26 20:00 | 12 assists, 27% of apps | 12 (8) | 1 in 46 | — | +200 (FanDuel) |
 | Erling Haaland | Manchester City | Newcastle United | 2026-12-26 20:00 | 8 assists, 20% of apps | 17 (13) | 1 in 44 | — | not posted |
 
 ### How the recommendations have done
@@ -154,4 +154,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/51813709152)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/51926187176)

@@ -1,10 +1,10 @@
-## Sunday 27 December, 10:07 UTC — scheduled run
+## Sunday 27 December, 11:27 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (12 price move(s)).
 
-Provider quota: 4756728 (about 1321 days at the observed burn)
+Provider quota: 4756383 (about 1321 days at the observed burn)
 
-Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5** (excluded: corners_1x2, corners_total_9_5, corners_total_10_5, team_total_away_2_5)
+Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5** (excluded: team_total_away_2_5)
 
 ### Best bets
 
@@ -93,9 +93,9 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 | Harry Wilson | Leeds United | Hull City | 2026-12-29 19:30 | 10 goals, 28% of apps | 22 (8) | 1 in 1,286 | — | +280 (Fanatics) |
 | Danny Welbeck | Chelsea | Coventry City | 2026-12-27 14:00 | 13 goals, 27% of apps | 18 (8) | 1 in 290 | — | +185 (Fanatics) |
 | Junior Kroupi | AFC Bournemouth | Crystal Palace | 2026-12-30 19:30 | 13 goals, 36% of apps | 11 (8) | 1 in 144 | — | not posted |
-| Viktor Gyökeres | Arsenal | Crystal Palace | 2026-12-27 19:00 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +160 (FanDuel) |
-| Zian Flemming | Ipswich Town | Chelsea | 2026-12-30 20:15 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +240 (Fanatics) |
-| Antoine Semenyo | Manchester City | Everton | 2026-12-29 20:15 | 17 goals, 41% of apps | 7 (6) | 1 in 38 | — | +280 (DraftKings) |
+| Viktor Gyökeres | Arsenal | Crystal Palace | 2026-12-27 19:00 | 14 goals, 28% of apps | 15 (8) | 1 in 132 | — | +160 (DraftKings) |
+| Zian Flemming | Ipswich Town | Chelsea | 2026-12-30 20:15 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +375 (Caesars) |
+| Antoine Semenyo | Manchester City | Everton | 2026-12-29 20:15 | 17 goals, 41% of apps | 7 (6) | 1 in 38 | — | +280 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -103,7 +103,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Rayan Cherki | Manchester City | Everton | 2026-12-29 20:15 | 12 assists, 27% of apps | 13 (8) | 1 in 63 | — | not posted |
+| Rayan Cherki | Manchester City | Everton | 2026-12-29 20:15 | 12 assists, 27% of apps | 13 (8) | 1 in 63 | — | +185 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -147,4 +147,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52091537023)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52100846788)

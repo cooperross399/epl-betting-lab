@@ -1,8 +1,8 @@
-## Monday 28 December, 10:56 UTC — scheduled run
+## Monday 28 December, 13:43 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (13 price move(s)).
 
-Provider quota: 4751414 (about 1319 days at the observed burn)
+Provider quota: 4749972 (about 1319 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -17,7 +17,7 @@ _None._
 ### Player props
 
 - Fulham v Arsenal — **Noni Madueke** `player_to_receive_card` Yes at +1400 (DraftKings), bet down to +1177, 0.4u
-- Fulham v Arsenal — **William Saliba** `player_to_receive_card` Yes at +900 (DraftKings), bet down to +841, 0.4u
+- Fulham v Arsenal — **William Saliba** `player_to_receive_card` Yes at +900 (DraftKings), bet down to +878, 0.4u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
@@ -95,7 +95,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Hull City | 2026-12-29 19:30 | 10 goals, 28% of apps | 22 (8) | 1 in 1,286 | — | +320 (BetMGM) |
+| Harry Wilson | Leeds United | Hull City | 2026-12-29 19:30 | 10 goals, 28% of apps | 22 (8) | 1 in 1,286 | — | +285 (DraftKings) |
 | Danny Welbeck | Chelsea | Ipswich Town | 2026-12-30 20:15 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | — | +155 (BetMGM) |
 | Viktor Gyökeres | Arsenal | Fulham | 2026-12-30 19:30 | 14 goals, 28% of apps | 16 (8) | 1 in 183 | — | +170 (DraftKings) |
 | Junior Kroupi | AFC Bournemouth | Crystal Palace | 2026-12-30 19:30 | 13 goals, 36% of apps | 11 (8) | 1 in 144 | — | not posted |
@@ -152,4 +152,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52279042923)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52306145884)

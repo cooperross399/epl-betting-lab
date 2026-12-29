@@ -1,14 +1,16 @@
-## Monday 28 December, 20:01 UTC — scheduled run
+## Tuesday 29 December, 10:21 UTC — scheduled run
 
-Already sent today; same selections (25 price move(s)).
+Selections changed: 1 added.
 
-Provider quota: 4747398 (about 1318 days at the observed burn)
+Provider quota: 4743658 (about 1317 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
 ### Best bets
 
-_None._
+| Match | Market | Selection | Tier | Bet down to | Edge | Price | Book | Units |
+|:------|:-------|:----------|:-----|------------:|-----:|------:|:-----|------:|
+| Crystal Palace v Bournemouth | `draw_no_bet` | home | C | +175 | +3.8% | +178 | FanDuel | 1.0 |
 
 ### Leans
 
@@ -20,6 +22,10 @@ _None._
 - Fulham v Arsenal — **William Saliba** `player_to_receive_card` Yes at +900 (DraftKings), bet down to +896, 0.4u
 
 _Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
+
+### What changed
+
+- **Added:** Crystal Palace v Bournemouth draw_no_bet home
 
 
 ## Beyond the Premier League
@@ -59,10 +65,10 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Como v Paris SG | `draw_no_bet` | home | +141 | +6.5% | +160 | FanDuel | 1.0 |
+| Como v Paris SG | `draw_no_bet` | home | +142 | +6.4% | +160 | FanDuel | 1.0 |
 | AEK v Roma | `btts` | no | +150 | +6.0% | +160 | DraftKings | 1.0 |
-| Stuttgart v Club Brugge | `corners_1x2` | away | +138 | +5.6% | +150 | BetRivers | 1.0 |
-| Inter v Liverpool | `draw_no_bet` | home | -140 | +5.3% | -130 | FanDuel | 1.3 |
+| Stuttgart v Club Brugge | `corners_1x2` | away | +137 | +5.7% | +150 | BetRivers | 1.0 |
+| Inter v Liverpool | `draw_no_bet` | home | -140 | +5.2% | -130 | FanDuel | 1.3 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
@@ -74,9 +80,9 @@ Same European ratings as the Champions League, and **thinner in both directions*
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Anderlecht v Sunderland | `btts` | no | +114 | +6.6% | +124 | FanDuel | 1.0 |
-| Celtic v Marseille | `draw_no_bet` | home | -157 | +5.0% | -148 | FanDuel | 1.48 |
-| Anderlecht v Sunderland | `total_2_5` | under | -109 | +2.6% | +102 | BetRivers | 1.0 |
+| Celtic v Marseille | `draw_no_bet` | home | -160 | +7.6% | -148 | FanDuel | 1.48 |
+| Anderlecht v Sunderland | `btts` | no | +115 | +6.3% | +124 | FanDuel | 1.0 |
+| Anderlecht v Sunderland | `total_2_5` | under | -108 | +2.4% | +102 | BetRivers | 1.0 |
 
 - 107 fixture(s) dropped as already kicked off: AC Milan v Benfica, AC Milan v Ferencváros TC, AC Milan v Sunderland, AZ Alkmaar v Hapoel Be'er Sheva, AZ Alkmaar v Juventus, AZ Alkmaar v SK Sturm Graz, and 101 more.
 - 1 fixture(s) dropped because their kickoff could not be confirmed from the feed: Rennes v Olympiakos Piraeus.
@@ -95,11 +101,11 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Hull City | 2026-12-29 19:30 | 10 goals, 28% of apps | 22 (8) | 1 in 1,286 | — | +285 (DraftKings) |
-| Danny Welbeck | Chelsea | Ipswich Town | 2026-12-30 20:15 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | — | +155 (BetMGM) |
+| Harry Wilson | Leeds United | Hull City | 2026-12-29 19:30 | 10 goals, 28% of apps | 22 (8) | 1 in 1,286 | — | +320 (BetMGM) |
+| Danny Welbeck | Chelsea | Ipswich Town | 2026-12-30 20:15 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | — | +200 (Fanatics) |
 | Viktor Gyökeres | Arsenal | Fulham | 2026-12-30 19:30 | 14 goals, 28% of apps | 16 (8) | 1 in 183 | — | +175 (FanDuel) |
 | Junior Kroupi | AFC Bournemouth | Crystal Palace | 2026-12-30 19:30 | 13 goals, 36% of apps | 11 (8) | 1 in 144 | — | not posted |
-| Zian Flemming | Ipswich Town | Chelsea | 2026-12-30 20:15 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +375 (Caesars) |
+| Zian Flemming | Ipswich Town | Chelsea | 2026-12-30 20:15 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +360 (Caesars) |
 | Antoine Semenyo | Manchester City | Everton | 2026-12-29 20:15 | 17 goals, 41% of apps | 7 (6) | 1 in 38 | — | +270 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
@@ -115,7 +121,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 - Settled: **248** selections, 106 won, 8 returned the stake
 - Staked: 252.34 units
 - Profit: **-0.11 units** (-0.0% on turnover)
-- Still pending: 0
+- Still pending: 1
 
 - Stake returned (void): 8 — counted in the settled total above at zero profit, because a push is a bet
 
@@ -152,4 +158,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52373361843)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52498778034)

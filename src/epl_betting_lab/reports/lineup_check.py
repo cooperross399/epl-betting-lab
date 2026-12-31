@@ -238,9 +238,17 @@ def reprice(pick: Mapping[str, Any], feed: Any, now: datetime) -> dict[str, Any]
         p = p_model
     else:
         old_fair = pick.get("market_prob")
+        # At the weight the card blended at: the declared half, or what the
+        # market had learnt against the close (reports/model_learning.py).
+        try:
+            weight = float(pick.get("anchor_weight"))
+        except (TypeError, ValueError):
+            weight = anchor.ANCHOR_WEIGHT
+        if not 0 < weight <= 1:
+            weight = anchor.ANCHOR_WEIGHT
         if old_fair not in (None, "") and "anchored" in str(pick.get("market_prob_source", "")):
-            p_model = anchor.unblend(p_model, float(old_fair))
-        p = anchor.blend(p_model, fair)
+            p_model = anchor.unblend(p_model, float(old_fair), weight)
+        p = anchor.blend(p_model, fair, weight)
     edge = p - float(anchor.implied(best))
     out.update({
         "repriced_edge": round(edge, 4), "repriced_fair": round(fair, 4),

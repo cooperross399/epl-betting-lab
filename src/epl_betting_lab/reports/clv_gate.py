@@ -56,12 +56,37 @@ def markets_behind(frame: pd.DataFrame, *, min_picks: int = GATE_MIN_PICKS) -> d
     return out
 
 
-def load_markets_behind(path: Path | None) -> dict[str, dict[str, float]]:
-    """The gate read off this run's live CLV detail. Missing or unreadable: nothing set aside."""
+def _set_aside(path: Path | None) -> pd.DataFrame:
+    """Picks the gate itself took the stake from, scored against the close
+    (`reports/model_learning.py`). Without them a market set aside has no new
+    pick on its record and could never come back (found 2026-12-31)."""
+    if path is None or not Path(path).is_file():
+        return pd.DataFrame()
+    try:
+        frame = pd.read_csv(path)
+    except (OSError, UnicodeError, pd.errors.EmptyDataError, pd.errors.ParserError):
+        return pd.DataFrame()
+    needed = {"market", "clv_points_consensus", "staked", "set_aside"}
+    if not needed.issubset(frame.columns):
+        return pd.DataFrame()
+    truthy = lambda column: frame[column].astype(str).str.strip().str.lower().eq("true")  # noqa: E731
+    kept = frame[truthy("set_aside") & ~truthy("staked")]
+    return kept[[c for c in ("market", "state", "clv_points_consensus") if c in kept.columns]]
+
+
+def load_markets_behind(
+    path: Path | None, opinions_path: Path | None = None
+) -> dict[str, dict[str, float]]:
+    """The gate read off this run's live CLV detail, plus the picks it set
+    aside. Missing or unreadable: nothing set aside."""
     if path is None or not Path(path).is_file():
         return {}
     try:
         frame = pd.read_csv(path)
     except (OSError, UnicodeError, pd.errors.EmptyDataError, pd.errors.ParserError):
         return {}
+    extra = _set_aside(opinions_path)
+    if not extra.empty and {"market", "clv_points_consensus"}.issubset(frame.columns):
+        columns = [c for c in ("market", "state", "clv_points_consensus") if c in frame.columns]
+        frame = pd.concat([frame[columns], extra.reindex(columns=columns)], ignore_index=True)
     return markets_behind(frame)

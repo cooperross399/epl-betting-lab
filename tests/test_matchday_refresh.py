@@ -1517,6 +1517,7 @@ def test_every_report_the_refresh_produces_is_uploaded() -> None:
         "soccer_settle_preview_task": "soccer_settle_preview_task.md",
         "count_calibration": "count_calibration.md",
         "live_clv": "live_clv_report.md",
+        "model_learning": "model_learning.md",
     }
     text = _workflow()
     upload = text.split("name: matchday-reports", 1)[1].split("- name:", 1)[0]

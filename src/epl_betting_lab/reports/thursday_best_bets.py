@@ -50,6 +50,10 @@ REPORT_COLUMNS = [
     "market_prob",
     "market_prob_source",
     "anchor_lift",
+    # The weight on the model the published blend was made at: the declared
+    # half, or what the market has earned against the close since
+    # (reports/model_learning.py). Needed to recover the model's own number.
+    "anchor_weight",
 ]
 
 ARCHIVE_COLUMNS = [
@@ -467,7 +471,10 @@ def _apply_gate(df: pd.DataFrame, behind: dict[str, dict[str, float]]) -> pd.Dat
     return df
 
 
-def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.DataFrame:
+def _apply_anchor(
+    df: pd.DataFrame, market_odds: pd.DataFrame | None,
+    weights: dict[str, float] | None = None,
+) -> pd.DataFrame:
     """Every best bet answers to the market's fair price (models/anchor.py).
 
     The model's probability is blended halfway, in logit space, with the
@@ -478,14 +485,21 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
     side unpriced at every bettable book) is not staked. Without the per-book
     prices at all nothing is anchored, and the card says so upstream.
 
+    The weight on the model is the declared half unless the market's own
+    opinions have earned another against the close (`weights`, from
+    reports/model_learning.py, Cooper 2026-12-31): re-measured every run,
+    shrunk toward the half and bounded.
+
     Only best bets are read, and nothing here can add a stake.
     """
     if market_odds is None:
         return df
     from epl_betting_lab.models import anchor
 
+    weights = weights or {}
     table = anchor.consensus_table(market_odds)
     df = df.copy()
+    df["anchor_weight"] = df["anchor_weight"].astype(object)
     if "bet_down_to_american" in df.columns:
         # "" (no limit) sits beside whole prices in this column.
         df["bet_down_to_american"] = df["bet_down_to_american"].astype(object)
@@ -494,8 +508,29 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
         is_bet = row.get("section") == "Best bets"
         if market in anchor.ALREADY_ANCHORED or str(row.get("selection_rule", "")).strip() == "market_anchored":
             # Already a blend by its own rule: not blended twice, but held to
-            # the same raised bar against its posted price.
+            # the same raised bar against its posted price. Its rule blends at
+            # the declared half; a learnt weight re-reads that blend.
             edge = _float_value(row, "calibrated_edge")
+            df.at[index, "anchor_weight"] = anchor.ANCHOR_WEIGHT
+            learnt = weights.get(market)
+            fair = pd.to_numeric(row.get("market_prob"), errors="coerce")
+            price = anchor.implied(row.get("american_odds"))
+            if learnt is not None and fair == fair and 0 < fair < 1 and price is not None:
+                own = anchor.unblend(_float_value(row, "calibrated_model_prob"), float(fair))
+                p = anchor.blend(own, float(fair), learnt)
+                edge = p - price
+                df.at[index, "calibrated_model_prob"] = round(p, 4)
+                df.at[index, "calibrated_edge"] = round(edge, 4)
+                df.at[index, "anchor_lift"] = round(p - float(fair), 4)
+                df.at[index, "anchor_weight"] = learnt
+                if is_bet and edge < ANCHORED_MIN_EDGE:
+                    _to_lean(
+                        df, index,
+                        f"An edge of {edge:+.1%} once the model carries the "
+                        f"{learnt:.0%} weight this market has learnt against the "
+                        f"close, under the {ANCHORED_MIN_EDGE:.1%} bar.",
+                    )
+                continue
             if is_bet and edge < ANCHORED_MIN_EDGE:
                 _to_lean(
                     df, index,
@@ -507,7 +542,8 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
         p_model = _float_value(row, "calibrated_model_prob")
         shares = table.get((str(row.get("home_team", "")), str(row.get("away_team", "")), market), {})
         p_fair = shares.get(selection)
-        p, edge = anchor.anchored_edge(market, p_model, p_fair, row.get("american_odds"))
+        weight = weights.get(market, anchor.ANCHOR_WEIGHT)
+        p, edge = anchor.anchored_edge(market, p_model, p_fair, row.get("american_odds"), weight)
         if p is None:
             if is_bet:
                 _to_lean(
@@ -523,12 +559,19 @@ def _apply_anchor(df: pd.DataFrame, market_odds: pd.DataFrame | None) -> pd.Data
         df.at[index, "market_prob"] = round(float(p_fair), 4)
         df.at[index, "market_prob_source"] = CONSENSUS_ANCHORED
         df.at[index, "anchor_lift"] = round(p - float(p_fair), 4)
+        df.at[index, "anchor_weight"] = weight
         df.at[index, "calibrated_model_prob"] = round(p, 4)
         df.at[index, "calibrated_edge"] = round(edge, 4)
         judged = (
             f"The model says {p_model:.1%} and the bettable books' "
-            f"consensus says {p_fair:.1%}; blended halfway that is "
-            f"{p:.1%}, an edge of {edge:+.1%} at this price"
+            f"consensus says {p_fair:.1%}; "
+            + (
+                "blended halfway"
+                if market not in weights
+                else f"blended at the {weight:.0%} weight on the model this "
+                     "market has learnt against the close,"
+            )
+            + f" that is {p:.1%}, an edge of {edge:+.1%} at this price"
         )
         if edge <= 0:
             # No edge at all on the blend: not a lean, a pass.
@@ -627,6 +670,8 @@ def build_thursday_best_bets(
     price_feed_path: Path | None = None,
     market_odds: pd.DataFrame | None = None,
     clv_detail_path: Path | None = None,
+    learning_path: Path | None = None,
+    opinions_path: Path | None = None,
 ) -> pd.DataFrame:
     if candidates.empty:
         return pd.DataFrame(columns=REPORT_COLUMNS)
@@ -659,7 +704,7 @@ def build_thursday_best_bets(
     )
     # Only the anchored 2.5 rule carries these; every other market's rows are
     # blank for them rather than absent, so the column selection below holds.
-    for column in ("selection_rule", "market_prob", "market_prob_source", "anchor_lift"):
+    for column in ("selection_rule", "market_prob", "market_prob_source", "anchor_lift", "anchor_weight"):
         if column not in df.columns:
             df[column] = pd.NA
     df["suggested_wager_$"] = (df["suggested_units"] * BANKROLL_UNIT_DOLLARS).round(2)
@@ -667,8 +712,13 @@ def build_thursday_best_bets(
     # Cooper, 2026-12-07 ("do all 5"): a market behind the close is set
     # aside, and every other best bet is anchored to the bettable books'
     # fair price and must clear the raised bar on the blend.
-    df = _apply_gate(df, load_markets_behind(clv_detail_path))
-    df = _apply_anchor(df, market_odds)
+    # Anchor first, gate second (2026-12-31): "Set aside" then names only
+    # picks that cleared the bar, which are the ones the gate's own record
+    # scores so that a market set aside can come back.
+    from epl_betting_lab.reports.model_learning import load_weights
+
+    df = _apply_anchor(df, market_odds, load_weights(learning_path))
+    df = _apply_gate(df, load_markets_behind(clv_detail_path, opinions_path))
     df = _apply_trust(df, load_trust_weights(trust_weights_path), load_feed(price_feed_path))
     best = df[df["section"] == "Best bets"].sort_values(["ranking_score", "calibrated_edge"], ascending=False)
     # One match is one bet (the CBB lab's rule): draw-no-bet home and 1X2 home,

@@ -1087,6 +1087,8 @@ jobs:
             # with it. A measurement nobody can read is not a measurement.
             data/outputs/count_calibration.md
             data/outputs/live_clv_report.md
+            data/outputs/model_learning.md
+            data/outputs/model_learning.json
             # The Beyond section's closing-line value. For the international
             # pool this is the only evidence that will ever exist — nothing
             # backtests it — so losing it with the runner loses it for good.

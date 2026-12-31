@@ -860,11 +860,16 @@ def run_thursday_best_bets_report(
     # bet to the market's fair price, and this run's live CLV detail (written
     # earlier in the same refresh) sets aside a market behind the close.
     from epl_betting_lab.reports.clv_gate import DETAIL_FILENAME
+    from epl_betting_lab.reports.model_learning import OPINIONS_FILENAME, WEIGHTS_FILENAME
 
     report = build_thursday_best_bets(
         candidates,
         market_odds=market_odds,
         clv_detail_path=output_dir / DETAIL_FILENAME,
+        # What each market has learnt against the close, written earlier in
+        # the same refresh (reports/model_learning.py, 2026-12-31).
+        learning_path=output_dir / WEIGHTS_FILENAME,
+        opinions_path=output_dir / OPINIONS_FILENAME,
     )
     return save_thursday_best_bets(
         report,

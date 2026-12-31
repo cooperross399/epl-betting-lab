@@ -95,6 +95,17 @@ jobs:
           set -o pipefail
           python scripts/run_clv_review.py | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Show what the model has learnt from its own opinions
+        # Every best bet and lean against the close, and each market's
+        # learnt weight on the model (reports/model_learning.py). Aggregates
+        # only: no captured price is printed.
+        if: always()
+        env:
+          PYTHONPATH: src
+        run: |
+          set -o pipefail
+          python scripts/run_model_learning.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Upload the review
         if: always()
         uses: actions/upload-artifact@v4

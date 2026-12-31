@@ -212,6 +212,11 @@ def closing_line_check(outputs: Path) -> list[str]:
     except (OSError, ValueError):
         props = []
     props_lines = render_props_verdicts(props if isinstance(props, list) else [])
+    # What the card has learnt from every opinion it printed, staked or not
+    # (reports/model_learning.py, 2026-12-31).
+    from epl_betting_lab.reports.model_learning import card_lines
+
+    props_lines = list(props_lines) + card_lines(Path(outputs))
     if not props_lines:
         return lines
     if not lines:

@@ -1,8 +1,8 @@
-## Thursday 31 December, 12:21 UTC — scheduled run
+## Thursday 31 December, 13:35 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (4 price move(s)).
 
-Provider quota: 4724509 (about 1312 days at the observed burn)
+Provider quota: 4723218 (about 1312 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -13,6 +13,12 @@ _None._
 ### Leans
 
 _None._
+
+### Player props
+
+- Chelsea v Newcastle — **Moises Caicedo** `player_goal_scorer_anytime` Yes at +1400 (Fanatics), bet down to +1375, 0.4u
+
+_Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 
 ## Beyond the Premier League
@@ -83,21 +89,26 @@ _Fitted but not bet: UEFA Europa Conference League (0 of 0 fixtures rateable). T
 
 Context only: nothing here is a selection, and no edge is shown. Being due has meant scoring less, so an entry is tracked with units only where the props card itself cleared its bar on that player (marked *staked*).
 
-138 played match(es) could not be read from ESPN and are left out, so a drought crossing one is understated, never overstated.
-
 **Anytime goalscorer, over 0.5.** Listed: 10+ Premier League goals last season and a run of league appearances without a goal at the bar his total sets (20+ goals -> 4, 15-19 goals -> 6, 10-14 goals -> 8 straight games).
 
 **Being due has meant scoring less often, not more.** Seasons 2022/23 to 2025/26: listed players had a goal in 18.7% of 380 next appearances, against 28.8% for the same qualifiers when not due (n = 2,270; difference -10.2%, 95% -14.5% to -5.8%). No price-based measurement exists: historical player-prop prices were never bought.
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Everton | 2027-01-01 20:00 | 10 goals, 28% of apps | 11 (8) | 1 in 36 | — | not posted |
+| Harry Wilson | Leeds United | Everton | 2027-01-01 20:00 | 10 goals, 28% of apps | 23 (8) | 1 in 1,781 | — | +290 (BetMGM) |
+| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +165 (BetMGM) |
+| Viktor Gyökeres | Arsenal | Ipswich Town | 2027-01-02 15:00 | 14 goals, 28% of apps | 17 (8) | 1 in 253 | — | +115 (DraftKings) |
+| Junior Kroupi | AFC Bournemouth | Aston Villa | 2027-01-02 17:30 | 13 goals, 36% of apps | 12 (8) | 1 in 227 | — | not posted |
+| Zian Flemming | Ipswich Town | Arsenal | 2027-01-02 15:00 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +500 (FanDuel) |
+| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +275 (DraftKings) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
 **Being due has meant assisting less often, not more.** Seasons 2022/23 to 2025/26: listed players had an assist in 10.3% of 448 next appearances, against 17.8% for the same qualifiers when not due (n = 2,484; difference -7.5%, 95% -10.7% to -4.3%). No price-based measurement exists: historical player-prop prices were never bought.
 
-Nobody playing in this round is due.
+| Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
+|:--|:--|:--|:--|--:|:--|--:|:--|:--|
+| Rayan Cherki | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 12 assists, 27% of apps | 14 (8) | 1 in 86 | — | +180 (FanDuel) |
 
 ### How the recommendations have done
 
@@ -110,7 +121,7 @@ Nobody playing in this round is due.
 
 Each selection is scored at the first price a card offered it, and only rows the card staked are counted — a lean carries no stake and is not a recommendation.
 
-**Beyond the Premier League is not in these numbers.** 12 staked selection(s) from that section are on this card. Its own record (`beyond_record.md`) has nothing settled yet. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
+**Beyond the Premier League is not in these numbers.** 12 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 130 settled, 48 won, 9 returned the stake, -4.87 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
 
 This is the only out-of-sample evidence this project has. It will take a long time to mean anything: separating a real 5% edge from zero needs roughly 1,500 settled bets.
 
@@ -141,4 +152,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52963005260)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52973323565)

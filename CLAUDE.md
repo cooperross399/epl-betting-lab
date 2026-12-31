@@ -406,6 +406,36 @@ Use the repo, the reports, and GitHub.
   log loss on 2025/26-2026/27 (440 matches) 1.0322 without, 1.0323 with. The
   tuning-season effects ran the wrong way for fatigue (a home side on short
   rest conceded 6% fewer than expected) and did not hold. Not shipped.
+- **2026-12-31: the card learns from every opinion it prints (Cooper: "make
+  sure the model is learning from itself after each matchweek and
+  self-improving").** The ratings, form, home edge, absences and referee
+  factor already refit every run from every final. What had stopped: live CLV
+  scored only STAKED picks, and the anchored 3.5% bar had staked almost
+  nothing since 12-07 (195 captured picks on 12-31, 193 on 12-15); a market
+  the CLV gate set aside became leans nothing scored, so it could never come
+  back (the gate's docstring said they were scored; they were not); and the
+  weight on the model in the blend was a constant half. Now
+  `reports/model_learning.py` (refresh step `model_learning`, after
+  `live_clv`, before the card) scores every best bet and lean at its first
+  printed price against the last consensus before kick-off
+  (`model_learning_opinions.csv`), and re-measures each market's weight:
+  the least-squares share of the model's logit disagreement with the books'
+  fair price that the close confirmed, shrunk toward 0.5 as 50 opinions
+  (`PRIOR_PICKS`), set from 20 (`MIN_OPINIONS`), held in [0.1, 0.75]. The
+  card blends at that weight (`_apply_anchor(weights=)`, column
+  `anchor_weight` on every row; the 2.5 line and corner totals are re-read
+  from their own half blend), the Lineup Check recovers the model at the
+  row's weight, and the gate reads staked picks plus the picks it set aside
+  (anchor now runs before the gate, so "Set aside:" names only picks that
+  cleared the bar). The floor is above zero so the model stays recoverable
+  from a published blend. Selection biases the share low, the safe side. A
+  weight above 0.5 cannot promote a lean; it only spares a best bet a
+  demotion. The card's closing-line section adds a "What the model learnt"
+  line; `model_learning.md` is in `matchday-reports` and printed by Market
+  Review (`scripts/run_model_learning.py`, buys nothing). Constants fixed
+  before any learnt weight was read. Not changed: `CARD_RATINGS`, the 3.5%
+  bar, stakes, markets, the frozen props correction. No demonstrated edge.
+  `tests/test_the_model_learns_from_each_round.py`.
 - **2026-12-19 (72-hour upgrade): nothing on the card changed, because
   nothing measured passed.** Every run since 12-16 was green, the 12-13
   snapshot race fix held (two Closing Snapshots published), and the card

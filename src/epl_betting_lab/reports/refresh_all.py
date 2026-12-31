@@ -60,6 +60,13 @@ def _beyond_records() -> list[dict[str, Any]]:
     return load_beyond_records(OUTPUTS_DIR / "archive" / "extra_cards")
 
 
+def _learn(outputs: Path) -> Any:
+    from epl_betting_lab.reports.model_learning import save_model_learning
+    from epl_betting_lab.reports.price_feed import load_feed
+
+    return save_model_learning(_archived_cards(), load_feed(PROCESSED_DIR / "price_feed.csv"), outputs)
+
+
 def _steps() -> list[tuple[str, str, Callable[[Path], Any]]]:
     """Steps in dependency order: each reads what the previous produced."""
     from epl_betting_lab.reports.automated_card import save_automated_card
@@ -101,6 +108,11 @@ def _steps() -> list[tuple[str, str, Callable[[Path], Any]]]:
             lambda outputs: save_live_clv_reports(
                 _archived_cards(), load_feed(PROCESSED_DIR / "price_feed.csv"), outputs
             ),
+        ),
+        (
+            "model_learning",
+            "Score every opinion against the close and re-measure each market's weight",
+            lambda outputs: _learn(outputs),
         ),
         (
             "beyond_clv",

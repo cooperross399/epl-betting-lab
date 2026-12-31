@@ -116,7 +116,8 @@ def consensus_table(market_odds: pd.DataFrame | None) -> dict[tuple[str, str, st
 
 
 def anchored_edge(
-    market: str, p_model: float, p_fair: float | None, american: object
+    market: str, p_model: float, p_fair: float | None, american: object,
+    weight: float = ANCHOR_WEIGHT,
 ) -> tuple[float | None, float | None]:
     """(anchored probability, its edge against the posted price).
 
@@ -130,5 +131,5 @@ def anchored_edge(
         return float(p_model), float(p_model) - price
     if p_fair is None or not 0 < p_fair < 1:
         return None, None
-    p = blend(float(p_model), float(p_fair))
+    p = blend(float(p_model), float(p_fair), weight)
     return p, p - price

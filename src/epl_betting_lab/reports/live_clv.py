@@ -179,12 +179,16 @@ def build_live_clv(
     feed: pd.DataFrame,
     *,
     now: pd.Timestamp | None = None,
+    picks: Sequence[Mapping[str, Any]] | None = None,
 ) -> pd.DataFrame:
-    """One row per staked recommendation, with whatever the feed can say."""
+    """One row per staked recommendation, with whatever the feed can say.
+
+    `picks` scores another list by the same arithmetic: every opinion the
+    card printed, staked or not (`reports/model_learning.py`)."""
     moment = now or pd.Timestamp.now(tz="UTC")
     keyed = _feed_keys(feed) if not feed.empty else pd.DataFrame()
     rows = []
-    for pick in first_recommendations(cards):
+    for pick in (first_recommendations(cards) if picks is None else picks):
         identity, market, selection = _key(pick)
         opened = pd.to_datetime(pick.get("first_seen"), errors="coerce", utc=True)
         kickoff = pd.to_datetime(pick.get("kickoff_time"), errors="coerce", utc=True)
@@ -201,6 +205,12 @@ def build_live_clv(
             "calibrated_model_prob": pick.get("calibrated_model_prob"),
             "calibrated_edge": pick.get("calibrated_edge"),
             "market_prob_source": pick.get("market_prob_source") or "",
+            # The fair price and the weight the published blend was made at,
+            # so the model's own number can be recovered from it.
+            "market_prob": pick.get("market_prob"),
+            "anchor_weight": pick.get("anchor_weight"),
+            **({"staked": bool(pick.get("staked")), "set_aside": bool(pick.get("set_aside"))}
+               if picks is not None else {}),
             "opening_american_odds": pick.get("american_odds"),
             "opening_implied": _implied(pick.get("american_odds")),
             "first_seen": pick.get("first_seen"),

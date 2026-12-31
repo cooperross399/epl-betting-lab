@@ -51,10 +51,11 @@ def _observed_moment(window: pd.DataFrame, at: pd.Timestamp) -> pd.DataFrame:
 
 
 def live_replay(
-    cards: Sequence[Mapping[str, Any]], feed: pd.DataFrame, *, now: pd.Timestamp | None = None
+    cards: Sequence[Mapping[str, Any]], feed: pd.DataFrame, *, now: pd.Timestamp | None = None,
+    picks: Sequence[Mapping[str, Any]] | None = None,
 ) -> pd.DataFrame:
     """The card's captured picks with what each rule needs to replay them."""
-    frame = live_clv.build_live_clv(cards, feed, now=now)
+    frame = live_clv.build_live_clv(cards, feed, now=now, picks=picks)
     if frame.empty:
         return frame
     frame = frame[frame["state"] == live_clv.CAPTURED].copy()

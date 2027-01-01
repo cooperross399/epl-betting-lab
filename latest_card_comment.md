@@ -1,8 +1,8 @@
-## Thursday 31 December, 13:35 UTC — scheduled run
+## Friday 01 January, 10:33 UTC — scheduled run
 
-Already sent today; same selections (4 price move(s)).
+First card of the day; the selections are unchanged.
 
-Provider quota: 4723218 (about 1312 days at the observed burn)
+Provider quota: 4999434 (about 1388 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -14,11 +14,7 @@ _None._
 
 _None._
 
-### Player props
-
-- Chelsea v Newcastle — **Moises Caicedo** `player_goal_scorer_anytime` Yes at +1400 (Fanatics), bet down to +1375, 0.4u
-
-_Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
+_Priced but not on the fixture slate yet, so not rated on this card: Arsenal v Brentford (2027-01-05), Brighton v Bournemouth (2027-01-05), Everton v Aston Villa (2027-01-05), Nott'm Forest v Hull (2027-01-05), Sunderland v Liverpool (2027-01-05), Crystal Palace v Chelsea (2027-01-06), Fulham v Tottenham (2027-01-06), Ipswich v Coventry (2027-01-06), Leeds v Man City (2027-01-06), Man United v Newcastle (2027-01-07). They return once the fixtures feed lists them._
 
 
 ## Beyond the Premier League
@@ -47,7 +43,6 @@ Priced on the unified English ratings. Measured out of sample, a club's rating d
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Everton v Man City | `btts` | no | +118 | +4.9% | +120 | BetMGM | 1.0 |
 | Everton v Man City | `total_2_5` | under | +104 | +2.5% | +115 | BetMGM | 1.0 |
 
 - 18 fixture(s) dropped as already kicked off: Bournemouth v Aston Villa, Bradford City v Peterborough United, Coventry v Aston Villa, Everton v Newcastle, Everton v Wolves, Fleetwood Town v Arsenal, and 12 more.
@@ -60,13 +55,13 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
 | Inter v Liverpool | `draw_no_bet` | home | -152 | +7.4% | -130 | FanDuel | 1.3 |
-| Como v Paris SG | `draw_no_bet` | home | +142 | +6.4% | +160 | FanDuel | 1.0 |
 | AEK v Roma | `btts` | no | +151 | +5.9% | +160 | DraftKings | 1.0 |
 | Stuttgart v Club Brugge | `corners_1x2` | away | +137 | +5.7% | +150 | BetRivers | 1.0 |
+| Aston Villa v Dortmund | `draw_no_bet` | away | +151 | +5.4% | +164 | FanDuel | 1.0 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
-- 8 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
+- 7 further selection(s) qualified and are not shown: this section prints at most 4 per competition, the highest edges first.
 
 ### UEFA Europa League
 
@@ -95,12 +90,12 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Everton | 2027-01-01 20:00 | 10 goals, 28% of apps | 23 (8) | 1 in 1,781 | — | +290 (BetMGM) |
-| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +165 (BetMGM) |
-| Viktor Gyökeres | Arsenal | Ipswich Town | 2027-01-02 15:00 | 14 goals, 28% of apps | 17 (8) | 1 in 253 | — | +115 (DraftKings) |
+| Harry Wilson | Leeds United | Everton | 2027-01-01 20:00 | 10 goals, 28% of apps | 23 (8) | 1 in 1,781 | — | +333 (BetMGM) |
+| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +160 (Bovada) |
+| Viktor Gyökeres | Arsenal | Ipswich Town | 2027-01-02 15:00 | 14 goals, 28% of apps | 17 (8) | 1 in 253 | — | +190 (Fanatics) |
 | Junior Kroupi | AFC Bournemouth | Aston Villa | 2027-01-02 17:30 | 13 goals, 36% of apps | 12 (8) | 1 in 227 | — | not posted |
-| Zian Flemming | Ipswich Town | Arsenal | 2027-01-02 15:00 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +500 (FanDuel) |
-| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +275 (DraftKings) |
+| Zian Flemming | Ipswich Town | Arsenal | 2027-01-02 15:00 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +550 (FanDuel) |
+| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +280 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -121,7 +116,7 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 Each selection is scored at the first price a card offered it, and only rows the card staked are counted — a lean carries no stake and is not a recommendation.
 
-**Beyond the Premier League is not in these numbers.** 12 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 130 settled, 48 won, 9 returned the stake, -4.87 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
+**Beyond the Premier League is not in these numbers.** 11 staked selection(s) from that section are on this card. It is graded on a record of its own (`beyond_record.md`): 130 settled, 48 won, 9 returned the stake, -4.87 units. The rule above is stated by stake, so without this line the only way to notice would be to total the card by hand.
 
 This is the only out-of-sample evidence this project has. It will take a long time to mean anything: separating a real 5% edge from zero needs roughly 1,500 settled bets.
 
@@ -145,6 +140,7 @@ Consensus CLV on each market's picks, judged once it has 50 with a closing price
 - `team_total_home_0_5`: 2 of 50 picks needed, running +0.11 points, not judged yet.
 - `team_total_away_2_5`: 1 of 50 picks needed, running -0.35 points, not judged yet.
 - **Player props** (same book's later price): 7 of 50 picks needed, running +1.57 points, not judged yet.
+- **What the model learnt**: 857 opinions (best bets and leans, 202 staked) scored against the close, -0.94 points on average; the close confirmed +7% of the model's disagreement with the books. Trusted less from here: 1x2 (0.23), btts (0.24), corners_1x2 (0.14), corners_total_10_5 (0.29), corners_total_9_5 (0.28), double_chance (0.31), draw_no_bet (0.28), team_total_away_0_5 (0.25), team_total_away_1_5 (0.21), team_total_home_0_5 (0.36), team_total_home_1_5 (0.25), team_total_home_2_5 (0.33), total_2_5 (0.27). Not evidence of an edge.
 
 ---
 
@@ -152,4 +148,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/52973323565)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/53125374056)

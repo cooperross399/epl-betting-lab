@@ -1,8 +1,8 @@
-## Friday 01 January, 13:14 UTC — scheduled run
+## Friday 01 January, 17:20 UTC — scheduled run
 
-Already sent today; same selections (11 price move(s)).
+Already sent today; same selections (21 price move(s)).
 
-Provider quota: 4998367 (about 1388 days at the observed burn)
+Provider quota: 4997152 (about 1388 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5, team_total_away_2_5** (excluded: none)
 
@@ -15,6 +15,12 @@ _None._
 _None._
 
 _Priced but not on the fixture slate yet, so not rated on this card: Arsenal v Brentford (2027-01-05), Brighton v Bournemouth (2027-01-05), Everton v Aston Villa (2027-01-05), Nott'm Forest v Hull (2027-01-05), Sunderland v Liverpool (2027-01-05), Crystal Palace v Chelsea (2027-01-06), Fulham v Tottenham (2027-01-06), Ipswich v Coventry (2027-01-06), Leeds v Man City (2027-01-06), Man United v Newcastle (2027-01-07). They return once the fixtures feed lists them._
+
+### Player props
+
+- Chelsea v Newcastle — **Moises Caicedo** `player_goal_scorer_anytime` Yes at +1400 (Fanatics), bet down to +1377, 0.4u
+
+_Props are staked on the same ladder as every other pick (1u, or to win 1u on a minus price, less from +200). The standing measurement demonstrates no edge, and books reprice on the team sheet after this card is built._
 
 
 ## Beyond the Premier League
@@ -91,11 +97,11 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
 | Harry Wilson | Leeds United | Everton | 2027-01-01 20:00 | 10 goals, 28% of apps | 23 (8) | 1 in 1,781 | — | +333 (BetMGM) |
-| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +160 (Bovada) |
+| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +160 (Fanatics) |
 | Viktor Gyökeres | Arsenal | Ipswich Town | 2027-01-02 15:00 | 14 goals, 28% of apps | 17 (8) | 1 in 253 | — | +185 (Fanatics) |
 | Junior Kroupi | AFC Bournemouth | Aston Villa | 2027-01-02 17:30 | 13 goals, 36% of apps | 12 (8) | 1 in 227 | — | not posted |
-| Zian Flemming | Ipswich Town | Arsenal | 2027-01-02 15:00 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +550 (FanDuel) |
-| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +270 (DraftKings) |
+| Zian Flemming | Ipswich Town | Arsenal | 2027-01-02 15:00 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +600 (FanDuel) |
+| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +280 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -148,4 +154,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/53142505202)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/53171271777)

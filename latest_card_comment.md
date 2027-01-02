@@ -1,8 +1,8 @@
-## Saturday 02 January, 09:49 UTC — scheduled run
+## Saturday 02 January, 11:45 UTC — scheduled run
 
-First card of the day; the selections are unchanged.
+Already sent today; same selections (20 price move(s)).
 
-Provider quota: 4993721 (about 1387 days at the observed burn)
+Provider quota: 4992218 (about 1386 days at the observed burn)
 
 Markets: **1x2, total_2_5, btts, double_chance, draw_no_bet, corners_1x2, corners_total_9_5, corners_total_10_5, team_total_home_0_5, team_total_home_1_5, team_total_home_2_5, team_total_away_0_5, team_total_away_1_5** (excluded: team_total_away_2_5)
 
@@ -54,10 +54,10 @@ Priced on the European ratings, where 868 European ties bridge eleven leagues on
 
 | Match | Market | Selection | Bet down to | Edge | Price | Book | Units |
 |:--|:--|:--|--:|--:|--:|:--|--:|
-| Inter v Liverpool | `draw_no_bet` | home | -153 | +7.4% | -130 | FanDuel | 1.3 |
+| Inter v Liverpool | `draw_no_bet` | home | -153 | +7.0% | -132 | FanDuel | 1.32 |
+| Aston Villa v Dortmund | `draw_no_bet` | away | +152 | +6.9% | +176 | FanDuel | 1.0 |
 | AEK v Roma | `btts` | no | +151 | +5.9% | +160 | DraftKings | 1.0 |
 | Stuttgart v Club Brugge | `corners_1x2` | away | +137 | +5.7% | +150 | BetRivers | 1.0 |
-| Aston Villa v Dortmund | `draw_no_bet` | away | +151 | +5.4% | +164 | FanDuel | 1.0 |
 
 - 90 fixture(s) dropped as already kicked off: AEK Athens v Galatasaray, AEK Athens v Real Madrid, AS Roma v Real Madrid, AS Roma v Sporting Lisbon, AS Roma v ŠK Slovan Bratislava, Arsenal v Borussia Dortmund, and 84 more.
 - 7 fixture(s) left out because a club has no rating in the pool: Bodø/Glimt v Ath Madrid, Lille v ŠK Slovan Bratislava, Porto v Slavia Praha, RB Leipzig v Shakhtar Donetsk, Real Madrid v LASK, Sabah FK v Napoli, Viking FK v PSV Eindhoven.
@@ -90,12 +90,12 @@ Context only: nothing here is a selection, and no edge is shown. Being due has m
 
 | Player | Team | Opp | Kickoff (UTC) | Last season | Drought (bar) | 1 in N for him | Status | Price |
 |:--|:--|:--|:--|--:|:--|--:|:--|:--|
-| Harry Wilson | Leeds United | Manchester City | 2027-01-06 20:15 | 10 goals, 28% of apps | 24 (8) | 1 in 2,465 | — | +400 (Fanatics) |
-| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +160 (Bovada) |
+| Harry Wilson | Leeds United | Manchester City | 2027-01-06 20:15 | 10 goals, 28% of apps | 24 (8) | 1 in 2,465 | — | +425 (Fanatics) |
+| Danny Welbeck | Chelsea | Newcastle United | 2027-01-03 14:00 | 13 goals, 27% of apps | 19 (8) | 1 in 398 | not in Chelsea's squad for their last league match | +160 (BetRivers) |
 | Viktor Gyökeres | Arsenal | Ipswich Town | 2027-01-02 15:00 | 14 goals, 28% of apps | 17 (8) | 1 in 253 | — | +165 (DraftKings) |
 | Junior Kroupi | AFC Bournemouth | Aston Villa | 2027-01-02 17:30 | 13 goals, 36% of apps | 12 (8) | 1 in 227 | — | not posted |
 | Zian Flemming | Ipswich Town | Arsenal | 2027-01-02 15:00 | 11 goals, 34% of apps | 10 (8) | 1 in 69 | — | +700 (FanDuel) |
-| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +350 (Fanatics) |
+| Antoine Semenyo | Manchester City | Tottenham Hotspur | 2027-01-03 16:30 | 17 goals, 41% of apps | 8 (6) | 1 in 64 | — | +330 (Fanatics) |
 
 **1+ assist, over 0.5.** Listed: 7+ Premier League assists last season and a run of league appearances without an assist at the bar his total sets (12+ assists -> 8, 9-11 assists -> 10, 7-8 assists -> 13 straight games).
 
@@ -148,4 +148,4 @@ Recommendations only. No bet was placed and no settlement was applied.
 
 You get one card a day while the schedule runs, plus a message whenever a run goes wrong. So **a day with no message at all means a run did not happen.**
 
-[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/53279741028)
+[Full run summary](https://github.com/cooperross399/epl-betting-lab/actions/runs/53292014389)
